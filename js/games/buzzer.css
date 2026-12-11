@@ -1,0 +1,9 @@
+.game-module .buzzer-pad{display:block;width:min(100%,340px);aspect-ratio:1;border-radius:50%;margin:24px auto;background:var(--petrol);color:var(--bg);font-size:2rem;font-weight:700;touch-action:manipulation;}
+.game-module .buzzer-pad:disabled{background:var(--border);color:var(--text-muted);opacity:.7;}
+.buzzer-answer{display:flex;gap:12px;justify-content:center;}
+.buzzer-answer button{width:80px;height:64px;touch-action:manipulation;}
+.buzzer-answer svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:3;}
+.buzzer-answer .buzzer-correct{background:#31855b;color:white;}
+.buzzer-answer .buzzer-wrong{background:#ab4444;color:white;}
+.buzzer-setup input{width:100%;min-width:0;font-size:16px;box-sizing:border-box;}
+.buzzer-setup label{display:block;margin:12px 0;}

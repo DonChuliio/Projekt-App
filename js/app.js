@@ -1,3 +1,4 @@
+import { initBuzzer } from './games/buzzer-admin.js?v=1.118';
 import { initReminders } from './reminders/reminders.js?v=1.109';
 import { initBirthdays } from './birthdays/birthdays.js?v=1.113';
 import { initImposter } from "./games/admin.js?v=1.105";
@@ -54,6 +55,7 @@ if (versionEl) {
 
     // Feature-Module initialisieren
     initDashboard();
+    initBuzzer();
     initImposter();
     initCelebrity();
     initSieve();
