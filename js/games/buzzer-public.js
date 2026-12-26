@@ -1,12 +1,15 @@
 import { buzzerRpc as gameRpc } from './buzzer-api.js?v=1.118';
 import { watchBuzzer } from './buzzer-live.js?v=1.118';
+import { createGameEffects } from './effects.js?v=1.119';
 const root=document.getElementById('buzzer-public'),token=new URL(location.href).searchParams.get('game');
 const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
 let state=null,player=null,choice='',busy=false,connected=false,fresh=false,error='',stop=()=>{},generation=0,reading=false,again=false;
 const key='dock-buzzer-player:'+token;
 try{player=localStorage.getItem(key);}catch{}
 const rpc=(action,args={})=>gameRpc('buzzer_play',{p_token:token,p_action:action,p_player:player,...args});
+const effects=createGameEffects('buzzer',()=>({p_token:token,p_player:player}));
 function paint(){
+ effects.update(player&&state&&state.state!=='ended',state?.effects_anchor);
  root.replaceChildren(el('h1',state?.name||'Buzzer'));
  if(error){const p=el('p',error);p.setAttribute('role','status');const retry=el('button','Erneut verbinden');retry.onclick=start;root.append(p,retry);}
  if(!state)return;

@@ -1,11 +1,14 @@
 import { bindHold } from './hold.js?v=1.104';
 import { gameRpc } from './api.js?v=1.104';
-import { createCelebrityGame } from './celebrity-controller.js?v=1.104';
+import { createCelebrityGame } from './celebrity-controller.js?v=1.119';
+import { createGameEffects } from './effects.js?v=1.119';
 const root=document.getElementById('celebrity-public'),area=document.getElementById('celebrity-reveal'),content=document.getElementById('celebrity-reveal-content'),hold=document.getElementById('celebrity-reveal-hold'),notesArea=document.getElementById('celebrity-notes'),notes=document.getElementById('celebrity-note-input'),outcome=document.getElementById('celebrity-outcomes'),token=new URL(location.href).searchParams.get('game');
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
 const button=(text,action)=>{const b=el('button',text);b.type='button';b.addEventListener('click',action);return b;};
 let controller,draft='',selection='',lastRound=null,polling=false,timer;
+const effects=createGameEffects('celebrity',()=>controller?.effectCredentials());
 function paint(s){
+ effects.update(s.claimed&&s.status?.state!=='unavailable',s.status?.effects_anchor);
  const form=root.querySelector('.celebrity-entry-form'),focused=document.activeElement,focusInput=form&&focused===form.querySelector('input'),caret=focused?.selectionStart;if(form)draft=form.querySelector('input').value;const picker=root.querySelector('select');if(picker)selection=picker.value;
  if(lastRound!==s.status?.round_id){draft='';selection='';lastRound=s.status?.round_id;}
  root.replaceChildren(el('h1',s.status?.name||'Dock Promi-Raten'));outcome.replaceChildren();content.replaceChildren();content.className='';

@@ -1,0 +1,11 @@
+# Dock
+
+Persönliche Web-App mit Supabase-Anbindung. Produktiver Einstieg: https://donchuliio.github.io/Projekt-App/
+
+- [Aktueller Backlog und Status aller Issues](BACKLOG.md)
+- [Code-/Datenbankabgleich und Testnachweise vom 26.12.2026](docs/code-backlog-audit-2026-12-26.md)
+- [Einzelstatus mit Dateien und Tests als JSON](docs/issue-status.json)
+
+Aktive lokale Tests: `node scripts/test.cjs`. Die archivierten Rotes-Sieb-Tests sind absichtlich ausgeschlossen. SQL-, Live-API- und physische Geräteprüfungen müssen separat und mit synthetischen Testdaten durchgeführt werden; ein lokaler Testlauf behauptet keine echte Push-Zustellung oder iPhone-Abnahme.
+
+`database/` enthält historisch angewandte SQL-Skripte, keinen automatisch ausführbaren Neuinstallationslauf. Vorhandene Migrationen niemals blind erneut auf die Produktivdatenbank anwenden. Insbesondere Rotes Sieb ist entfernt; seine alten Erstellungsskripte dürfen es nicht wieder aktivieren.

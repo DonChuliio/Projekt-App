@@ -16,5 +16,6 @@ export function createPublicGame({token,rpc,changed,storage}){
  async function refresh(){if(busy)return;hide();await poll();}
  const hide=()=>{version++;held=false;result=null;emit();};
  function close(){version++;clear();status=null;emit();}
- return {poll,select,show,host,refresh,hide,suspend:hide,close};
+ const effectCredentials=()=>({p_token:token,p_player:claim?.player_id,p_secret:claim?.secret});
+ return {poll,select,show,host,refresh,hide,suspend:hide,close,effectCredentials};
 }

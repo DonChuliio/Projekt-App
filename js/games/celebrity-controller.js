@@ -25,5 +25,6 @@ export function createCelebrityGame({token,rpc,changed,storage,makeSecret=()=>Ar
  const setNotes=text=>{if(!claim||!status?.notes_enabled)return;notes=text.slice(0,5000);save();};
  const refresh=async()=>{if(busy)return;hide();await poll();};
  const close=()=>{version++;clear();status=null;lastPlacement=null;emit();};
- return {poll,select,action,show,hide,setNotes,refresh,suspend:hide,close};
+ const effectCredentials=()=>({p_token:token,p_player:claim?.player_id,p_secret:claim?.secret});
+ return {poll,select,action,show,hide,setNotes,refresh,suspend:hide,close,effectCredentials};
 }

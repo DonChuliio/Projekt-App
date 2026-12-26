@@ -3,8 +3,7 @@ import { initReminders } from './reminders/reminders.js?v=1.109';
 import { initBirthdays } from './birthdays/birthdays.js?v=1.113';
 import { initImposter } from "./games/admin.js?v=1.105";
 import { initCelebrity } from "./games/celebrity-admin.js?v=1.105";
-import { initSieve } from "./games/sieve-admin.js?v=1.105";
-import { initNavigation } from './navigation.js?v=1.105';
+import { initNavigation } from './navigation.js?v=1.119';
 import { initDocuments } from "./documents/documents.js?v=1.71";
 // js/app.js
 import { initPushRouting } from "./push/push-routing.js?v=1.105";
@@ -58,7 +57,6 @@ if (versionEl) {
     initBuzzer();
     initImposter();
     initCelebrity();
-    initSieve();
     initTodo();
     initNotes();
     initCalendar();

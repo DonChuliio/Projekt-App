@@ -1,0 +1,745 @@
+{
+  "date": "2026-12-26",
+  "version": "1.119",
+  "sourceBase": "9afaf3604ca4883e9655aafbb913a616f7ec5a77",
+  "localTests": {
+    "passed": 46,
+    "total": 46
+  },
+  "sqlRollbackTests": [
+    {
+      "path": "tests/game-effects.sql",
+      "passed": true
+    },
+    {
+      "path": "tests/buzzer.sql",
+      "passed": true
+    },
+    {
+      "path": "tests/imposter.sql",
+      "passed": true
+    },
+    {
+      "path": "tests/celebrity.sql",
+      "passed": true
+    },
+    {
+      "path": "tests/recipe-nutrition-manual.sql",
+      "passed": true
+    },
+    {
+      "path": "tests/reminder-archive.sql",
+      "passed": true
+    },
+    {
+      "path": "tests/routine-grid-storage.sql",
+      "passed": true
+    }
+  ],
+  "issues": [
+    {
+      "number": 1,
+      "title": "Caching/Versionsverwaltung verbessern",
+      "previousState": "closed",
+      "state": "closed",
+      "status": "Abgeschlossen",
+      "note": "Versionierte Einstiegspunkte/Asset-URLs und Service Worker ohne App-Asset-Cache vorhanden. Frühere Safari-Abnahme wird nicht neu behauptet.",
+      "files": [
+        "index.html",
+        "service-worker.js",
+        "js/app.js"
+      ],
+      "tests": [
+        "tests/navigation.test.cjs"
+      ]
+    },
+    {
+      "number": 2,
+      "title": "KW-Aufgaben automatisch in die normale To-do-Liste übertragen.",
+      "previousState": "closed",
+      "state": "closed",
+      "status": "Abgeschlossen",
+      "note": "Routine-Synchronisation erzeugt wichtige To-dos; bestehender deduplizierter Datenbestand wird weiterverwendet.",
+      "files": [
+        "js/data/routine-todos-data.js",
+        "database/integrate_week_routines_into_todos.sql"
+      ],
+      "tests": [
+        "tests/routine-sync.test.cjs",
+        "tests/routine-todos.sql"
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Eigene KW-Aufgabentypen flexibel hinzufügen können.",
+      "previousState": "closed",
+      "state": "closed",
+      "status": "Abgeschlossen",
+      "note": "Eigene Routinen-Aufgaben sind anlegbar. Die spätere flache KW-Rasterdarstellung wird unter #36 separat verfolgt.",
+      "files": [
+        "js/calendar/routine-editor.js",
+        "js/data/routine-templates-data.js"
+      ],
+      "tests": [
+        "tests/dynamic-routines.test.cjs"
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Übersichtlichkeit",
+      "previousState": "closed",
+      "state": "closed",
+      "status": "Abgeschlossen",
+      "note": "Orga-/Reisen-/Aquarium-Bereiche sind im bestehenden Navigationsbaum vorhanden.",
+      "files": [
+        "index.html",
+        "js/navigation.js"
+      ],
+      "tests": [
+        "tests/navigation.test.cjs"
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Packlisten Dialog",
+      "previousState": "closed",
+      "state": "closed",
+      "status": "Abgeschlossen",
+      "note": "Packlisten verwenden Schaltflächen und eigene Editor-/Durchlaufansichten.",
+      "files": [
+        "js/packlists/packlist-editor.js",
+        "js/packlists/packlist-run.js"
+      ],
+      "tests": [
+        "tests/navigation.test.cjs"
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Benachrichtugungen",
+      "previousState": "closed",
+      "state": "closed",
+      "status": "Abgeschlossen",
+      "note": "Vorhandener Morgen-Push mit To-dos/Routine-To-dos und Finanzregeln; Geburtstagstext ist in dieselbe 09-Uhr-Verarbeitung integriert. Keine echte Geräte-Zustellung neu behauptet.",
+      "files": [
+        "supabase/functions/swift-processor/send-push.ts",
+        "service-worker.js"
+      ],
+      "tests": [
+        "tests/push-edge.test.cjs",
+        "tests/push-routing.test.cjs"
+      ]
+    },
+    {
+      "number": 7,
+      "title": "style css spliten",
+      "previousState": "closed",
+      "state": "open",
+      "status": "Teilweise",
+      "note": "Einzelne Module besitzen eigene Stylesheets; style.css umfasst weiterhin 1755 Zeilen. Eine vollständige Zerlegung in einen CSS-Ordner ist nicht umgesetzt. Deshalb wieder geöffnet.",
+      "files": [
+        "style.css",
+        "js/documents/documents.css",
+        "js/games/games.css"
+      ],
+      "tests": []
+    },
+    {
+      "number": 8,
+      "title": "Speicherung",
+      "previousState": "closed",
+      "state": "closed",
+      "status": "Abgeschlossen",
+      "note": "Fachdatenzugriffe erfolgen über Supabase. Auth-Sitzung, Spielkennung und lokale Anzeigepräferenzen bleiben absichtlich im Browser; keine vollständige Abschaffung von localStorage behauptet.",
+      "files": [
+        "js/data",
+        "js/auth/auth.js"
+      ],
+      "tests": [
+        "tests/auth-security.test.cjs",
+        "tests/documents-data.test.cjs"
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Routinen: Spalten und Aufgaben dynamisch verwalten",
+      "previousState": "closed",
+      "state": "closed",
+      "status": "Abgeschlossen",
+      "note": "Dynamische Routinen-Definitionen und Daten erhalten. Die frühere Spalten-/Unteraufgaben-UI ist durch die spätere Anforderung #36 abgelöst; keine Rückkehr zu dieser alten Oberfläche geplant.",
+      "files": [
+        "database/dynamic_annual_routines.sql",
+        "js/calendar/routine-editor.js"
+      ],
+      "tests": [
+        "tests/dynamic-routines.test.cjs"
+      ]
+    },
+    {
+      "number": 10,
+      "title": "Routinen: Jahresübergreifende Wiederverwendung ermöglichen",
+      "previousState": "closed",
+      "state": "closed",
+      "status": "Abgeschlossen",
+      "note": "Jahresunabhängige Vorlagen, ISO-Jahre mit 52/53 KWs und getrennte To-do-Erledigungsstände vorhanden.",
+      "files": [
+        "js/data/routine-templates-data.js",
+        "js/utils/date.js"
+      ],
+      "tests": [
+        "tests/dynamic-routines.test.cjs",
+        "tests/routine-grid-storage.sql"
+      ]
+    },
+    {
+      "number": 11,
+      "title": "Sparpläne: Notgroschen ergänzen und Pläne einklappbar machen",
+      "previousState": "closed",
+      "state": "closed",
+      "status": "Abgeschlossen",
+      "note": "Notgroschen und separat aufklappbare Sparpläne vorhanden; historische Berechnungslogik erhalten.",
+      "files": [
+        "js/finances/savings-calculator.js",
+        "js/finances/savings-model.js",
+        "database/add_savings_reserve.sql"
+      ],
+      "tests": [
+        "tests/dashboard-savings.test.cjs"
+      ]
+    },
+    {
+      "number": 12,
+      "title": "Rezepte: manuelle Nährwertberechnung mit persönlicher Lebensmittelbibliothek",
+      "previousState": "open",
+      "state": "closed",
+      "status": "Abgeschlossen",
+      "note": "Manuelle vier Nährwerte, 100 g/100 ml/Stück, automatische persönliche Bibliothek, Rezeptmenge und dauerhafte Portionen implementiert. Externe Suche liefert HTTP 410; keine Gewichtsschätzungen. Funktionale Tests einschließlich echtem SQL-Rollback bestanden; physische iPhone-Bedienung nicht behauptet.",
+      "files": [
+        "js/recipes/nutrition.js",
+        "js/recipes/nutrition-model.js",
+        "js/data/nutrition-data.js",
+        "database/recipe_nutrition_manual.sql",
+        "docs/nutrition-manual-issue-12.md"
+      ],
+      "tests": [
+        "tests/nutrition-ui.test.cjs",
+        "tests/nutrition-model.test.cjs",
+        "tests/recipe-nutrition-manual.sql"
+      ]
+    },
+    {
+      "number": 13,
+      "title": "Zukunftsfeature: KI-Unterstützung im Dokumentenmodul",
+      "previousState": "open",
+      "state": "open",
+      "status": "Zukunft",
+      "note": "Bewusste Zukunftsidee. Keine Dokumenten-KI/OCR-Analyse implementiert; keine Dokumentinhalte für diese Bestandsprüfung übertragen. Datenschutz-/Kostenplanung vor Umsetzung erforderlich.",
+      "files": [
+        "js/documents/documents.js"
+      ],
+      "tests": []
+    },
+    {
+      "number": 14,
+      "title": "Hobby Angeln: Fischarten & PBs, Ausrüstungskombinationen und Bedarfslisten",
+      "previousState": "open",
+      "state": "open",
+      "status": "Offen",
+      "note": "Nur die Angeln-Einstiegsansicht existiert. PB-/Fischartenverwaltung, sichere Bilder, Ausrüstung/Kombinationen und zwei Freitextlisten fehlen. Keine begonnene vollständige Implementierung gefunden.",
+      "files": [
+        "index.html"
+      ],
+      "tests": []
+    },
+    {
+      "number": 15,
+      "title": "Hauptdashboard: Fehlende Piktogramme auf allen Kacheln ergänzen",
+      "previousState": "closed",
+      "state": "closed",
+      "status": "Abgeschlossen",
+      "note": "Dashboard-Piktogramme vorhanden. Historischer Schließstatus bleibt erhalten; der alte Text, das Issue bleibe offen, ist überholt. Eigener physischer iPhone-Test weiterhin nicht behauptet.",
+      "files": [
+        "index.html",
+        "style.css"
+      ],
+      "tests": [
+        "tests/dashboard-savings.test.cjs"
+      ]
+    },
+    {
+      "number": 16,
+      "title": "Dokumente: Neue Ablage nur innerhalb von Ordnern erstellen",
+      "previousState": "closed",
+      "state": "closed",
+      "status": "Abgeschlossen",
+      "note": "Neue Ablage nur innerhalb zulässiger Ordner; nicht im Posteingang. Historische Benutzerabnahme bleibt maßgeblich.",
+      "files": [
+        "js/documents/documents.js"
+      ],
+      "tests": [
+        "tests/documents-ui.test.cjs",
+        "tests/documents-layout.test.cjs"
+      ]
+    },
+    {
+      "number": 17,
+      "title": "Dokumente: Notwendigkeit von „Neu laden“ prüfen und ggf. als Piktogramm darstellen",
+      "previousState": "closed",
+      "state": "closed",
+      "status": "Abgeschlossen",
+      "note": "Reload-Piktogramm als Fehler-/Mehrgerätehilfe beibehalten, im Papierkorb ausgeblendet. Historische Benutzerabnahme dokumentiert.",
+      "files": [
+        "js/documents/documents.js"
+      ],
+      "tests": [
+        "tests/documents-ui.test.cjs"
+      ]
+    },
+    {
+      "number": 18,
+      "title": "Dokumente: Papierkorb-Schaltfläche als Piktogramm darstellen",
+      "previousState": "closed",
+      "state": "closed",
+      "status": "Abgeschlossen",
+      "note": "Papierkorb als zugänglich beschriftetes Piktogramm implementiert; historische Benutzerabnahme vorhanden.",
+      "files": [
+        "js/documents/documents.js"
+      ],
+      "tests": [
+        "tests/documents-ui.test.cjs"
+      ]
+    },
+    {
+      "number": 19,
+      "title": "Dokumente: Unpassende Aktionsknöpfe im Papierkorb entfernen",
+      "previousState": "closed",
+      "state": "closed",
+      "status": "Abgeschlossen",
+      "note": "Papierkorb ohne Upload-/Posteingang-/Reload-Erstellaktionen, Wiederherstellen bleibt erhalten.",
+      "files": [
+        "js/documents/documents.js"
+      ],
+      "tests": [
+        "tests/documents-ui.test.cjs"
+      ]
+    },
+    {
+      "number": 20,
+      "title": "Dokumente: Zurück aus dem Papierkorb korrekt navigieren",
+      "previousState": "closed",
+      "state": "closed",
+      "status": "Abgeschlossen",
+      "note": "Zurück aus Papierkorb zur Dokumentenebene, Home zum Dashboard; historische Benutzerabnahme vorhanden.",
+      "files": [
+        "js/documents/documents.js",
+        "js/navigation.js"
+      ],
+      "tests": [
+        "tests/documents-ui.test.cjs",
+        "tests/navigation.test.cjs"
+      ]
+    },
+    {
+      "number": 21,
+      "title": "Dokumente: „Dokument hinzufügen“ in „Neues Dokument“ umbenennen",
+      "previousState": "closed",
+      "state": "closed",
+      "status": "Abgeschlossen",
+      "note": "Aktion heißt Neues Dokument in Posteingang und Ablage; Uploadfunktion erhalten.",
+      "files": [
+        "js/documents/documents.js"
+      ],
+      "tests": [
+        "tests/documents-ui.test.cjs"
+      ]
+    },
+    {
+      "number": 22,
+      "title": "Dokumente: Unterordner ausschließlich unter „Sonstiges“ erlauben",
+      "previousState": "closed",
+      "state": "closed",
+      "status": "Abgeschlossen",
+      "note": "Unterordner nur unter Sonstiges; Regeln in UI und Datenzugriff abgesichert. Historische Benutzerfreigabe zum Entfernen früherer Unterordner beachtet.",
+      "files": [
+        "js/documents/folder-rules.js",
+        "js/data/documents-data.js",
+        "database/limit_document_subfolders_to_other.sql"
+      ],
+      "tests": [
+        "tests/document-folder-rules.test.mjs",
+        "tests/documents-data.test.cjs"
+      ]
+    },
+    {
+      "number": 23,
+      "title": "Dokumente: Standardordner nicht bearbeitbar, Sonstiges-Unterordner editierbar",
+      "previousState": "closed",
+      "state": "closed",
+      "status": "Abgeschlossen",
+      "note": "Standardordner geschützt, Sonstiges-Unterordner bearbeitbar; keine neue Datenlöschung durch diesen Abgleich.",
+      "files": [
+        "js/documents/folder-rules.js",
+        "js/documents/documents.js"
+      ],
+      "tests": [
+        "tests/document-folder-rules.test.mjs",
+        "tests/documents-ui.test.cjs"
+      ]
+    },
+    {
+      "number": 24,
+      "title": "Dokumente: Ordneransicht nur mit „Neue Ablage“, Upload nur in Posteingang oder Ablage",
+      "previousState": "closed",
+      "state": "closed",
+      "status": "Abgeschlossen",
+      "note": "Ordner bieten Neue Ablage; Upload nur in Posteingang/Ablage. Bestehende Dokumente können weiterhin direkt Ordnern zugeordnet werden.",
+      "files": [
+        "js/documents/documents.js"
+      ],
+      "tests": [
+        "tests/documents-ui.test.cjs"
+      ]
+    },
+    {
+      "number": 25,
+      "title": "Spiele: Imposter mit dauerhaftem WhatsApp-Gruppenlink und wechselndem Spielleiter",
+      "previousState": "closed",
+      "state": "closed",
+      "status": "Abgeschlossen",
+      "note": "Imposter mit aktuellem Konfigurations-/Rundenleitungsablauf, dauerhaftem Gruppenlink und Halteanzeige implementiert. Ursprüngliche Neuauswahl je Runde und alte Spielleiterregeln sind durch spätere Nutzerwünsche ersetzt. Wiederbeitrittslücken separat #34; persönliche Geräteabnahme #37.",
+      "files": [
+        "js/games/public.js",
+        "js/games/public-controller.js",
+        "js/games/admin.js",
+        "database/imposter_finish_delete.sql"
+      ],
+      "tests": [
+        "tests/imposter-controller.test.cjs",
+        "tests/imposter-public-ui.test.cjs",
+        "tests/imposter.sql"
+      ]
+    },
+    {
+      "number": 26,
+      "title": "Spiele: Promi-Raten mit eigenem Link, Zufallszuordnung, Platzierungen und Statistik",
+      "previousState": "closed",
+      "state": "closed",
+      "status": "Abgeschlossen",
+      "note": "Promi-Raten mit automatischer neuer Runde, erhaltenen Namen, Vorplatzierungen und Gebername implementiert. Runde beenden erhält bisherige Platzierungen; ursprüngliches Verwerfen/Neuauswählen ist abgelöst. Browserwechsel/Notizwiederherstellung fehlen separat #34; Faktenhilfe #33 nicht enthalten.",
+      "files": [
+        "js/games/celebrity-public.js",
+        "js/games/celebrity-controller.js",
+        "database/celebrity_round_finish.sql"
+      ],
+      "tests": [
+        "tests/celebrity-controller.test.cjs",
+        "tests/celebrity-public.test.cjs",
+        "tests/celebrity.sql"
+      ]
+    },
+    {
+      "number": 27,
+      "title": "Spiele: Rotes Sieb mit Wortpool, Teams, Kategorien, 60-Sekunden-Timer und Jokerwertung",
+      "previousState": "closed",
+      "state": "closed",
+      "status": "Abgeschlossen",
+      "note": "Historische Implementierung von Rotes Sieb; inzwischen ausdrücklich durch #43 entfernt. Nicht erneut aktivieren. Historische Migrationen und archivierte Tests dienen nur der Nachvollziehbarkeit.",
+      "files": [
+        "sieve.html",
+        "tests/archive/red-sieve/README.md"
+      ],
+      "tests": [
+        "tests/retired-game.test.cjs"
+      ]
+    },
+    {
+      "number": 28,
+      "title": "Fitness & Ernährung: Trainingstage, tägliche Häkchen, Statistik und 20-Uhr-Push",
+      "previousState": "open",
+      "state": "open",
+      "status": "Offen",
+      "note": "Fitness besitzt nur eine Einstiegsansicht. Trainingstagschema, Tageshäkchen, Historie/Statistik und 20-Uhr-Push fehlen; keine Vermischung mit vorhandenen Rezeptnährwerten.",
+      "files": [
+        "index.html"
+      ],
+      "tests": []
+    },
+    {
+      "number": 29,
+      "title": "Planner: Eigene Erinnerungs-Kachel mit Morgenmaske und Push-Benachrichtigungen",
+      "previousState": "closed",
+      "state": "closed",
+      "status": "Abgeschlossen",
+      "note": "Doppeltes Vorgänger-Issue der Erinnerungen; aktuelle Implementierung und spätere Regeln unter #31/#32/#39. Keine zusätzliche parallele Erinnerungsfunktion erforderlich.",
+      "files": [
+        "js/reminders/reminders.js"
+      ],
+      "tests": [
+        "tests/reminders-ui.test.cjs"
+      ]
+    },
+    {
+      "number": 30,
+      "title": "Planner: Erinnerungs-Kachel mit Morgenmaske und Push-Benachrichtigungen",
+      "previousState": "closed",
+      "state": "closed",
+      "status": "Abgeschlossen",
+      "note": "Doppeltes Vorgänger-Issue der Erinnerungen; #31 ist der technische Hauptauftrag, #32 das dauerhafte Archiv. Alte Kachel-/Lösch-/Zeitzonenregeln sind durch spätere Nutzerwünsche ersetzt.",
+      "files": [
+        "js/reminders/reminders.js"
+      ],
+      "tests": [
+        "tests/reminders-ui.test.cjs"
+      ]
+    },
+    {
+      "number": 31,
+      "title": "Planner: eigenständige Erinnerungen mit Morgenmaske und Push-Benachrichtigungen",
+      "previousState": "closed",
+      "state": "closed",
+      "status": "Abgeschlossen",
+      "note": "Erinnerungen, Berlin-Zeit, Uhrzeit standardmäßig 09:00, neutrale Bearbeiten-/Löschen-Icons ohne Löschrückfrage, Titel/Kommentar im Push implementiert. Kein Vorschautext auf der Planer-Kachel, kein Null-Zähler in der Morgenmaske. Archiv #32 ersetzt die frühere automatische Löschung.",
+      "files": [
+        "js/reminders/reminders.js",
+        "js/reminders/model.js",
+        "supabase/functions/swift-processor/reminders.ts"
+      ],
+      "tests": [
+        "tests/reminders-ui.test.cjs",
+        "tests/reminder-push.test.cjs"
+      ]
+    },
+    {
+      "number": 32,
+      "title": "Planner-Erinnerungen: nach Push-Auslösung automatisch archivieren",
+      "previousState": "open",
+      "state": "open",
+      "status": "Abnahme offen",
+      "note": "Dauerhaftes Archiv nach Annahme durch mindestens einen Push-Dienst implementiert; Fehler/fehlende Subscription bleiben nachvollziehbar. Kein automatisches Löschen mehr, keine Empfangs-/Lesegarantie. Echter SQL-Rollback erneut bestanden; reale iPhone-Push→Archiv-Abnahme offen.",
+      "files": [
+        "js/reminders/reminders.js",
+        "js/data/reminders-data.js",
+        "database/planner_reminders_archive.sql",
+        "docs/reminders-archive-issues-31-32-2026-10-17.md"
+      ],
+      "tests": [
+        "tests/reminder-archive-push.test.cjs",
+        "tests/reminder-archive.sql"
+      ]
+    },
+    {
+      "number": 33,
+      "title": "Promi-Raten: Fragezeichen mit kostenloser KI-Faktenhilfe für Spieler",
+      "previousState": "open",
+      "state": "open",
+      "status": "Offen",
+      "note": "Keine aktive Faktenhilfe, kein Fragezeichen-Dialog und kein serverseitiger Wissensproxy gefunden. Früher erwähnte lokale Entwurfsdateien sind im wiederhergestellten Arbeitsbestand nicht vorhanden; kein fertiges Feature behaupten.",
+      "files": [
+        "js/games/celebrity-public.js"
+      ],
+      "tests": []
+    },
+    {
+      "number": 34,
+      "title": "Spiele: Wiedereinstieg nach Browser-Schließen für Imposter und Promi-Raten",
+      "previousState": "open",
+      "state": "open",
+      "status": "Teilweise",
+      "note": "Imposter merkt die Kennung in localStorage. Promi-Raten verwendet sessionStorage und lokale Notizen. Belegte Namen sind in beiden Auswahlen gesperrt; Wiederübernahme ohne Browserkennung und serverseitige Notizwiederherstellung fehlen. Keine Änderung dieser Spielregeln im Bestandsabgleich.",
+      "files": [
+        "js/games/public.js",
+        "js/games/public-controller.js",
+        "js/games/celebrity-public.js",
+        "js/games/celebrity-controller.js"
+      ],
+      "tests": [
+        "tests/imposter-controller.test.cjs",
+        "tests/celebrity-controller.test.cjs"
+      ]
+    },
+    {
+      "number": 35,
+      "title": "Taschengeld: Eingabefenster für Ausgabe ist zu breit",
+      "previousState": "open",
+      "state": "open",
+      "status": "Abnahme offen",
+      "note": "CSS-Korrektur ist bereits in main: begrenzte Form-/Inputbreiten, schrumpfende Betragsfelder, umbrochene Aktionen. CSS-Vertrag bei 320–1280 px geprüft; echter mobiler Rendering-/Bedientest fehlt.",
+      "files": [
+        "style.css",
+        "js/finances/pocket-money.js"
+      ],
+      "tests": [
+        "tests/pocket-money-layout.test.cjs"
+      ]
+    },
+    {
+      "number": 36,
+      "title": "Routinen: ursprüngliche KW-Checkbox-Tabelle ohne Unteraufgaben wiederherstellen",
+      "previousState": "open",
+      "state": "open",
+      "status": "Abnahme offen",
+      "note": "Flaches KW-Raster, feste linke Aufgaben-Spalte, Checkbox-Zellen, 52/53 KWs, Aufgaben hinzufügen/umbenennen/archivieren sind bereits in main. Keine Unteraufgaben im Raster; Checkboxen planen jährliche Fälligkeit, erledigt wird bei To-dos. Speicherung/Fehler-Rollback geprüft; physische mobile Sichtprüfung offen.",
+      "files": [
+        "js/calendar/routine-editor.js",
+        "js/data/routine-templates-data.js",
+        "style.css"
+      ],
+      "tests": [
+        "tests/dynamic-routines.test.cjs",
+        "tests/routine-grid-storage.sql"
+      ]
+    },
+    {
+      "number": 37,
+      "title": "Testing: Imposter und Promi-Raten vollständig testen",
+      "previousState": "open",
+      "state": "open",
+      "status": "Persönlicher Test offen",
+      "note": "Ausdrücklich persönliche Durchspiel-/Erinnerungsaufgabe. Automatisierte Tests ersetzen weder den eigenen Mehrhandy-/WhatsApp-Test noch Browser-Schließen/anderer Browser. Rotes Sieb bleibt ausgeschlossen; keine Kästchen ohne tatsächlichen Test abgehakt.",
+      "files": [
+        "docs/imposter-issue-25-2026-10-09.md",
+        "docs/celebrity-issue-26-2026-10-10.md"
+      ],
+      "tests": [
+        "tests/imposter.sql",
+        "tests/celebrity.sql"
+      ]
+    },
+    {
+      "number": 38,
+      "title": "Planer: Geburtstage verwalten und in der Guten-Morgen-Maske anzeigen",
+      "previousState": "open",
+      "state": "closed",
+      "status": "Abgeschlossen",
+      "note": "Geburtstage mit Name und TT.MM.-Texteingabe, automatischen Punkten ohne Kalender und ohne Pflichtjahr implementiert; Datum in Übersicht nur einmal. Morgenfenster gemäß #39 drei Kalendertage. Geburtstage am Geburtstag sind in den bestehenden 09:00-Push integriert. Reale Geräteanzeige nicht behauptet.",
+      "files": [
+        "js/birthdays/birthdays.js",
+        "js/birthdays/model.js",
+        "supabase/functions/swift-processor/send-push.ts"
+      ],
+      "tests": [
+        "tests/birthdays-ui.test.cjs",
+        "tests/birthdays-morning.test.cjs",
+        "tests/push-edge.test.cjs"
+      ]
+    },
+    {
+      "number": 39,
+      "title": "Guten-Morgen-Maske: To-dos, Erinnerungen und Geburtstage nur bei anstehenden Einträgen anzeigen (3 Tage)",
+      "previousState": "open",
+      "state": "closed",
+      "status": "Abgeschlossen",
+      "note": "Leere To-do-/Erinnerungs-/Geburtstagsabschnitte verborgen; heute bis übermorgen, Sortierung/Jahreswechsel geprüft. Manueller Aufruf im Einstellungsmenü vorhanden; zusammengefasste Zählerzeile entfernt.",
+      "files": [
+        "js/morning/morning.js",
+        "js/morning/model.js",
+        "docs/morning-issue-39.md"
+      ],
+      "tests": [
+        "tests/morning-window.test.cjs",
+        "tests/reminders-morning.test.cjs",
+        "tests/birthdays-morning.test.cjs"
+      ]
+    },
+    {
+      "number": 40,
+      "title": "Planer: Arbeitszeiterfassung mit Kontierungen und KW-Übersicht",
+      "previousState": "open",
+      "state": "open",
+      "status": "Offen",
+      "note": "Keine Arbeitszeiterfassungs-Kachel, Kontierungsverwaltung oder Zeitdaten-Implementierung gefunden. Nicht mit vorhandenen Finanzkontierungen gleichsetzen.",
+      "files": [
+        "index.html",
+        "js/app.js"
+      ],
+      "tests": []
+    },
+    {
+      "number": 41,
+      "title": "Spiel: Buzzer mit Live-Punkteliste",
+      "previousState": "open",
+      "state": "open",
+      "status": "Abnahme offen",
+      "note": "Buzzer seit v1.118 veröffentlicht: atomare Annahme, Realtime-Invalidierung, Sperren, Punkte, Runde/Versuch gegen Duplikate. API-/WebSocket-Tests vom 11.12 dokumentiert, SQL erneut bestanden. Echter Mehrhandy-/iPhone-Test und gemessene End-to-End-Latenz bleiben offen.",
+      "files": [
+        "js/games/buzzer-public.js",
+        "js/games/buzzer-live.js",
+        "database/buzzer.sql",
+        "docs/buzzer-issues-41-42.md"
+      ],
+      "tests": [
+        "tests/buzzer-public.test.cjs",
+        "tests/buzzer.sql",
+        "tests/buzzer-api-smoke.mjs"
+      ]
+    },
+    {
+      "number": 42,
+      "title": "Spiel: Liederspiel mit Buzzer und Spotify-Anbindung",
+      "previousState": "open",
+      "state": "open",
+      "status": "Blockiert / teilweise",
+      "note": "Gemeinsame Buzzer-Basis vorhanden; Developer-App/Client-ID inzwischen vom Nutzer genannt. OAuth, serverseitige Tokens, Geräte-/Playlistwahl, Musiksteuerung und Liederspiel fehlen. Secret-Konfiguration/Freigabe nicht verifiziert; keine Spotify-Function/RPC vorhanden. Frühere Aussage „noch keine App/ID“ korrigiert.",
+      "files": [
+        "docs/buzzer-issues-41-42.md",
+        "js/games/buzzer-api.js"
+      ],
+      "tests": []
+    },
+    {
+      "number": 43,
+      "title": "Spiele: Rotes Sieb vollständig entfernen",
+      "previousState": "open",
+      "state": "closed",
+      "status": "Abgeschlossen",
+      "note": "Supabase-Entfernung war am 11.12 bereits angewandt, Frontend war zurückgeblieben. Jetzt Menü/Ansicht/Bootstrap/exklusive JS-/CSS-Logik entfernt; alter Link liefert statische Hinweisseite ohne Spiel-API. Historische Tests archiviert. Keine erneute destruktive Migration/Datenlöschung.",
+      "files": [
+        "index.html",
+        "js/app.js",
+        "sieve.html",
+        "tests/archive/red-sieve/README.md"
+      ],
+      "tests": [
+        "tests/retired-game.test.cjs",
+        "tests/navigation.test.cjs"
+      ]
+    },
+    {
+      "number": 44,
+      "title": "Spiele: Automatisches Erfolgs-Konfetti",
+      "previousState": "open",
+      "state": "open",
+      "status": "Teilweise",
+      "note": "Konfetti für Imposter, Promi-Raten und Buzzer implementiert und jetzt gesichert. Serverseitige Empfänger/Deduplizierung, Reset, unmittelbarer Rundenwechsel, 1/2 Imposter sowie letzter Promi-Spieler per echtem SQL/DOM geprüft. HTTP-Timing-Smoketest am 11.12 nicht vollständig bestanden (Timeout/10-s-Altersgrenze); kein vollständiger Mehrgeräte-Nachweis. Liederspiel-/Spotify-Teil fehlt mit #42.",
+      "files": [
+        "js/games/effects.js",
+        "database/effects_20261211132420_personal_success_confetti_issue_44.sql",
+        "tests/game-effects.sql"
+      ],
+      "tests": [
+        "tests/effects.test.cjs",
+        "tests/game-effects.sql",
+        "tests/effects-api-smoke.mjs"
+      ]
+    },
+    {
+      "number": 45,
+      "title": "Spiele: Persönliche Live-Emoji-Reaktionen zwischen Mitspielern",
+      "previousState": "open",
+      "state": "open",
+      "status": "Teilweise",
+      "note": "Persönliche Reaktionen für drei bestehende Spiele: Empfänger zuerst, Suche/Kategorien, 3781 lokal gebündelte Unicode-16-Sequenzen, Hauttöne/ZWJ, gezieltes Realtime, kurzlebiger Regen und Spam-Schutz. API-/Mehrclient-Nachweis vom 11.12 für alle drei vorhanden; heutige lokale Tests bestanden. Physische iPhones und Liederspiel-Anbindung #42 fehlen.",
+      "files": [
+        "js/games/effects.js",
+        "js/games/effects-live.js",
+        "js/games/emoji-data.js",
+        "vendor/UNICODE-LICENSE.txt"
+      ],
+      "tests": [
+        "tests/effects-live.test.cjs",
+        "tests/emoji-data.test.mjs",
+        "tests/effects-api-smoke.mjs"
+      ]
+    }
+  ]
+}

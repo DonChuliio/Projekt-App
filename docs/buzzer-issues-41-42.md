@@ -17,8 +17,10 @@ Tests bestanden:
 - Public-DOM-Test: Namensauswahl und Browserkennung, Verbindungsverlust, nur eigene Antwort-Controls, Runden-/Versuchsnummern und Ende. Bestehende automatisierte Tests ohne Fehler, Syntax- und Navigationstest bestanden.
 - Real-Browser-Test vorbereitet, aber Chromium startet in dieser Umgebung nicht (Binary fehlt). Physische Mehrhandy-/iPhone-Prüfung bleibt offen. Keine gemessene End-to-End-Latenz zugesichert.
 
-## Issue 42 – offen
+## Issue 42 – offen (Abgleich 26.12.2026)
 
-Gemeinsame Buzzer-Basis ist vorhanden. Liederspiel und Spotify-Verbindung wurden nicht veröffentlicht: Der Nutzer hat bestätigt, dass noch keine Spotify-Developer-App/Client-ID existiert. Das normale Spotify-Premium-Konto reicht für OAuth-Integration und Wiedergabesteuerung nicht aus. Eine freigegebene Developer-App mit Redirect-Konfiguration und sicher hinterlegtem Client-Secret wird zuerst benötigt. Keine Tokens abgerufen oder gespeichert, keine Spotify-Wiedergabe gestartet. Manuelle Musiksteuerung wurde als Alternative angeboten, aber bislang nicht gewählt.
+Die Buzzer-Basis ist vorhanden, das Liederspiel und die Spotify-Verbindung sind nicht implementiert. Die frühere Aussage, es gebe noch keine Developer-App/Client-ID, ist überholt: Der Benutzer hat inzwischen eine App angelegt und eine Client-ID genannt. Das ist noch kein Nachweis einer besonderen Spotify-Freigabe oder einer funktionierenden OAuth-Verbindung.
 
-Die aktuelle offizielle Developer Policy schließt Spiele/Trivia aus: https://developer.spotify.com/personal/documentation/policy . Eine tatsächliche Freigabe und iPhone-Prüfung der Musiksteuerung dürfen daher nicht behauptet werden. Es gibt keine funktionslosen Spotify-Schaltflächen und keinen vermeintlich fertigen Liederspiel-Modus.
+Es fehlen OAuth-Callback/Verbindungsverwaltung, sichere serverseitige Tokenablage und Erneuerung, Playlist-/Geräteauswahl, Wiedergabesteuerung sowie der eigentliche Liederspiel-Ablauf. In Supabase sind aktuell weder eine Spotify-Edge-Function noch entsprechende öffentliche RPCs vorhanden. Ob ein Client-Secret in den Projekteinstellungen hinterlegt wurde, wurde nicht ausgelesen und wird nicht behauptet. Keine Tokens abgerufen, keine Musik geladen oder abgespielt.
+
+Die im Issue dokumentierte Einschränkung der Spotify-Nutzungsbedingungen und die offene iPhone-Latenz-/Geräteabnahme bleiben zu klären. Die manuelle Musiksteuerung ist eine besprochene Alternative, aber keine bereits implementierte Lösung. #42 bleibt offen; die Liederspiel-Anteile von #44 und #45 hängen davon ab.

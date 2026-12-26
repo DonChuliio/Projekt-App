@@ -11,7 +11,6 @@ for(let i=0;i<matches.length;i++){
  if(Object.hasOwn(attributes,'data-reminder-navigation')||Object.hasOwn(attributes,'data-nutrition-navigation'))back.addEventListener('click',()=>ctx.showView(attributes['data-view-back']));
  if(name==='watertest-entry')back.addEventListener('click',()=>ctx.showView('watertest'));
  if(name==='celebrity')back.addEventListener('click',()=>ctx.showView('games'));
- if(name==='sieve')back.addEventListener('click',()=>ctx.showView('games'));
  if(name==='imposter')back.addEventListener('click',()=>ctx.showView('games'));
  if(name==='documents')back.addEventListener('click',()=>ctx.showView('documents'));
 }

@@ -1,6 +1,7 @@
 import { bindHold } from './hold.js?v=1.104';
 import { gameRpc } from './api.js?v=1.104';
-import { createPublicGame } from './public-controller.js?v=1.104';
+import { createPublicGame } from './public-controller.js?v=1.119';
+import { createGameEffects } from './effects.js?v=1.119';
 const root=document.getElementById('public-game'),token=new URL(location.href).searchParams.get('game');
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
 const button=(text,action)=>{const b=el('button',text);b.type='button';b.addEventListener('click',action);return b;};
@@ -14,7 +15,9 @@ function paintRole(s){
  else{const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('class','game-eye-off');svg.setAttribute('aria-hidden','true');const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d','M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.8 5.2A12 12 0 0 1 12 5c5.5 0 9 7 9 7a17 17 0 0 1-4 4.7M6.2 6.2C3.5 8.1 2 12 2 12s3.5 7 10 7a12 12 0 0 0 4.2-.8');svg.append(path);roleContent.append(svg,el('p','Rolle und Wort verborgen'));}
 }
 let controller,timer,inFlight=false,lastRound=null,draftWord='',draftHint='',draftSelection='';
+const effects=createGameEffects('imposter',()=>controller?.effectCredentials());
 function render(s){
+ effects.update(s.claimed&&s.status?.state!=='unavailable',s.status?.effects_anchor);
  outcomeArea.replaceChildren();
  paintRole(s);
  const currentForm=root.querySelector('.host-word-form');const focused=document.activeElement,focusField=currentForm&&focused===currentForm.querySelector('input')?'input':currentForm&&focused===currentForm.querySelector('textarea')?'textarea':null,caret=focused?.selectionStart;if(currentForm){draftWord=currentForm.querySelector('input').value;draftHint=currentForm.querySelector('textarea').value;}
