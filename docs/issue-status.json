@@ -1,7 +1,7 @@
 {
   "date": "2026-12-27",
-  "version": "1.120",
-  "sourceBase": "fd230eb5be2b870a240233169ce13ca44eebe9aa",
+  "version": "1.120.1",
+  "sourceBase": "a0be183687dbe4714d88835d434328043c5ab564",
   "localTests": {
     "passed": 50,
     "total": 50
@@ -37,6 +37,10 @@
     },
     {
       "path": "tests/celebrity.sql",
+      "passed": true
+    },
+    {
+      "path": "tests/fitness-atomic-check.sql",
       "passed": true
     }
   ],
@@ -477,7 +481,8 @@
         "js/features/fitness-model.js",
         "js/features/fitness-morning.js",
         "database/fitness_push_testable_clock.sql",
-        "supabase/functions/swift-processor/fitness.ts"
+        "supabase/functions/swift-processor/fitness.ts",
+        "database/fitness_atomic_check.sql"
       ],
       "tests": [
         "tests/fitness-push.test.cjs",

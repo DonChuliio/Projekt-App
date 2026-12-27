@@ -1,6 +1,6 @@
 # Dock – aktueller Backlog
 
-Stand: **27.12.2026 · v1.120**. 32 Issues geschlossen, 14 offen. „Implementiert / Abnahme offen“ bezeichnet vorhandenen, technisch geprüften Code mit noch ausstehender echter Geräteprüfung. Fehlende Implementierungen bleiben davon getrennt.
+Stand: **27.12.2026 · v1.120.1**. 32 Issues geschlossen, 14 offen. „Implementiert / Abnahme offen“ bezeichnet vorhandenen, technisch geprüften Code mit noch ausstehender echter Geräteprüfung. Fehlende Implementierungen bleiben davon getrennt.
 
 ## Aktuelle Umsetzung
 
