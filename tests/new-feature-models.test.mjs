@@ -1,0 +1,9 @@
+import a from 'node:assert/strict';
+import fs from 'node:fs';import vm from 'node:vm';
+const ctx={Date,Intl,Map,Set,Number};vm.createContext(ctx);for(const file of ['core','fitness-model','work','fishing'])vm.runInContext(fs.readFileSync('js/features/'+file+'.js','utf8').replace(/^import .*\n/gm,'').replace(/export /g,''),ctx);vm.runInContext('this.model={duration,validateGear,fitnessDay,stats,berlinDay,shiftDay,isoWeek}',ctx);const {duration,validateGear,fitnessDay,stats,berlinDay,shiftDay,isoWeek}=ctx.model;
+a.equal(duration('08:15','09:45'),90);a.equal(duration('00:00','00:01'),1);for(const [x,y] of [['09:00','08:00'],['24:00','25:00'],['08:00','08:00'],['xx','09:00']])a.throws(()=>duration(x,y));
+a.deepEqual(JSON.parse(JSON.stringify(isoWeek('2027-01-01'))),{year:2026,week:53});a.equal(shiftDay('2026-12-31',1),'2027-01-01');a.equal(berlinDay(new Date('2026-07-01T22:30Z')),'2026-07-02');
+const schedules=[{effective_from:'2026-12-27',days:[7]},{effective_from:'2026-12-28',days:[]}];a.equal(fitnessDay(schedules,[],'2026-12-26'),null);a.equal(fitnessDay(schedules,[],'2026-12-27').planned,true);a.equal(fitnessDay(schedules,[],'2026-12-28').planned,false);
+const saved={day:'2026-12-28',planned:true,training:true,protein:false,water:true};a.equal(fitnessDay(schedules,[saved],saved.day),saved);a.deepEqual(JSON.parse(JSON.stringify(stats([saved,{planned:false,training:false,protein:true,water:true}]))),{days:2,planned:1,trained:1,protein:1,water:2});
+a.throws(()=>validateGear({test_lbs:3,casting_min:5},true));a.throws(()=>validateGear({casting_min:20,casting_max:10},true));a.throws(()=>validateGear({diameter_mm:-1}));a.throws(()=>validateGear({line_m:0}));a.doesNotThrow(()=>validateGear({test_lbs:3},true));
+console.log('PASS: work duration/invalid intervals/ISO-year, Berlin dates, immutable fitness plans/statistics, rod systems and positive gear measurements.');

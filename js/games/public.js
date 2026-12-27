@@ -1,7 +1,7 @@
 import { bindHold } from './hold.js?v=1.104';
 import { gameRpc } from './api.js?v=1.104';
 import { createPublicGame } from './public-controller.js?v=1.119';
-import { createGameEffects } from './effects.js?v=1.119';
+import { createGameEffects } from './effects.js?v=1.120';
 const root=document.getElementById('public-game'),token=new URL(location.href).searchParams.get('game');
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
 const button=(text,action)=>{const b=el('button',text);b.type='button';b.addEventListener('click',action);return b;};
@@ -18,7 +18,7 @@ let controller,timer,inFlight=false,lastRound=null,draftWord='',draftHint='',dra
 const effects=createGameEffects('imposter',()=>controller?.effectCredentials());
 function render(s){
  effects.update(s.claimed&&s.status?.state!=='unavailable',s.status?.effects_anchor);
- outcomeArea.replaceChildren();
+ outcomeArea.replaceChildren();if(s.status?.selection_blocked)outcomeArea.append(el('p','Die nächste Runde ist blockiert. In Dock können die Auswahlgewichte bewusst zurückgesetzt werden.'));
  paintRole(s);
  const currentForm=root.querySelector('.host-word-form');const focused=document.activeElement,focusField=currentForm&&focused===currentForm.querySelector('input')?'input':currentForm&&focused===currentForm.querySelector('textarea')?'textarea':null,caret=focused?.selectionStart;if(currentForm){draftWord=currentForm.querySelector('input').value;draftHint=currentForm.querySelector('textarea').value;}
  const select=root.querySelector('select');if(select)draftSelection=select.value;

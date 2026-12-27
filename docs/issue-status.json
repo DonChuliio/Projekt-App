@@ -1,12 +1,28 @@
 {
-  "date": "2026-12-26",
-  "version": "1.119",
-  "sourceBase": "9afaf3604ca4883e9655aafbb913a616f7ec5a77",
+  "date": "2026-12-27",
+  "version": "1.120",
+  "sourceBase": "fd230eb5be2b870a240233169ce13ca44eebe9aa",
   "localTests": {
-    "passed": 46,
-    "total": 46
+    "passed": 50,
+    "total": 50
   },
   "sqlRollbackTests": [
+    {
+      "path": "tests/new-features.sql",
+      "passed": true
+    },
+    {
+      "path": "tests/imposter-weighted.sql",
+      "passed": true
+    },
+    {
+      "path": "tests/feature-isolation.sql",
+      "passed": true
+    },
+    {
+      "path": "tests/fitness-push.sql",
+      "passed": true
+    },
     {
       "path": "tests/game-effects.sql",
       "passed": true
@@ -21,18 +37,6 @@
     },
     {
       "path": "tests/celebrity.sql",
-      "passed": true
-    },
-    {
-      "path": "tests/recipe-nutrition-manual.sql",
-      "passed": true
-    },
-    {
-      "path": "tests/reminder-archive.sql",
-      "passed": true
-    },
-    {
-      "path": "tests/routine-grid-storage.sql",
       "passed": true
     }
   ],
@@ -244,12 +248,21 @@
       "title": "Hobby Angeln: Fischarten & PBs, Ausrüstungskombinationen und Bedarfslisten",
       "previousState": "open",
       "state": "open",
-      "status": "Offen",
-      "note": "Nur die Angeln-Einstiegsansicht existiert. PB-/Fischartenverwaltung, sichere Bilder, Ausrüstung/Kombinationen und zwei Freitextlisten fehlen. Keine begonnene vollständige Implementierung gefunden.",
+      "status": "Implementiert / Bild- und Geräteabnahme offen",
+      "note": "Alle vier Bereiche implementiert: eindeutige Fischarten mit optionalem PB, Fisch-Piktogramm/eigenem Bild, Ruten/Rollen mit aktueller Schnur, exklusive Kombinationen und freie Ausrüstung sowie zwei unabhängige Freitextnotizen. Löschen belegter Ausrüstung durch FK/Bedienung verhindert. Neuer privater Bild-Bucket, authentifizierter Abruf, eigene UUID-Pfade, JPEG/PNG/WebP bis 8 MB, keine öffentlichen URLs. SQL-/DOM-Tests und Storage-RLS-Metadatenprüfung bestanden. Tatsächlicher Storage-API-Bildupload mit zwei echten Konten und physische iPhone-Abnahme wurden nicht durchgeführt.",
       "files": [
-        "index.html"
+        "js/features/fishing.js",
+        "js/features/core.js",
+        "database/work_fitness_fishing.sql",
+        "database/fishing_validation.sql"
       ],
-      "tests": []
+      "tests": [
+        "tests/new-feature-ui.test.cjs",
+        "tests/new-feature-models.test.mjs",
+        "tests/new-features.sql",
+        "tests/feature-isolation.sql"
+      ],
+      "updated": "2026-12-27"
     },
     {
       "number": 15,
@@ -457,12 +470,22 @@
       "title": "Fitness & Ernährung: Trainingstage, tägliche Häkchen, Statistik und 20-Uhr-Push",
       "previousState": "open",
       "state": "open",
-      "status": "Offen",
-      "note": "Fitness besitzt nur eine Einstiegsansicht. Trainingstagschema, Tageshäkchen, Historie/Statistik und 20-Uhr-Push fehlen; keine Vermischung mit vorhandenen Rezeptnährwerten.",
+      "status": "Implementiert / Push-Geräteabnahme offen",
+      "note": "Eigenständige Fitness-Tabellen, Trainingstagschema, heutige und vergangene Check-ins, Wochen-/Monatsübersicht und Morgenhinweis implementiert. Europe/Berlin; erste Einrichtung heute, spätere Schemaänderungen ab morgen, historische Sollwerte geschützt. 20:00-Push verwendet bestehende Subscription-/VAPID-/Ledger-Infrastruktur; bei irgendeinem Tageshäkchen kein Versand, keine verspätete Nachholung, atomare Deduplizierung. swift-processor v31 bereitgestellt. Reale Datenbank- und Mock-Transporttests bestanden; tatsächliche iPhone-Push-Zustellung bleibt offen.",
       "files": [
-        "index.html"
+        "js/features/fitness.js",
+        "js/features/fitness-model.js",
+        "js/features/fitness-morning.js",
+        "database/fitness_push_testable_clock.sql",
+        "supabase/functions/swift-processor/fitness.ts"
       ],
-      "tests": []
+      "tests": [
+        "tests/fitness-push.test.cjs",
+        "tests/fitness-push.sql",
+        "tests/new-feature-ui.test.cjs",
+        "tests/new-features.sql"
+      ],
+      "updated": "2026-12-27"
     },
     {
       "number": 29,
@@ -645,14 +668,20 @@
       "number": 40,
       "title": "Planer: Arbeitszeiterfassung mit Kontierungen und KW-Übersicht",
       "previousState": "open",
-      "state": "open",
-      "status": "Offen",
-      "note": "Keine Arbeitszeiterfassungs-Kachel, Kontierungsverwaltung oder Zeitdaten-Implementierung gefunden. Nicht mit vorhandenen Finanzkontierungen gleichsetzen.",
+      "state": "closed",
+      "status": "Abgeschlossen",
+      "note": "Arbeitszeiterfassung im Planer implementiert: Kontierungen als Text mit führenden Nullen, Umbenennen/Deaktivieren mit historischem Snapshot, Zeitart, Dauer, CRUD und ISO-KW-Navigation. Überschneidungen einschließlich Reise-/Effektivzeit werden in der Datenbank verhindert. Grenzen über Mitternacht abgewiesen; Einträge separat je Datum erfassen. SQL-/DOM-/Modelltests bestanden; kein physischer iPhone-Test behauptet.",
       "files": [
-        "index.html",
-        "js/app.js"
+        "js/features/work.js",
+        "js/features/core.js",
+        "database/work_fitness_fishing.sql"
       ],
-      "tests": []
+      "tests": [
+        "tests/new-feature-ui.test.cjs",
+        "tests/new-feature-models.test.mjs",
+        "tests/new-features.sql"
+      ],
+      "updated": "2026-12-27"
     },
     {
       "number": 41,
@@ -709,37 +738,57 @@
       "title": "Spiele: Automatisches Erfolgs-Konfetti",
       "previousState": "open",
       "state": "open",
-      "status": "Teilweise",
-      "note": "Konfetti für Imposter, Promi-Raten und Buzzer implementiert und jetzt gesichert. Serverseitige Empfänger/Deduplizierung, Reset, unmittelbarer Rundenwechsel, 1/2 Imposter sowie letzter Promi-Spieler per echtem SQL/DOM geprüft. HTTP-Timing-Smoketest am 11.12 nicht vollständig bestanden (Timeout/10-s-Altersgrenze); kein vollständiger Mehrgeräte-Nachweis. Liederspiel-/Spotify-Teil fehlt mit #42.",
+      "status": "Implementiert / Geräteabnahme offen",
+      "note": "Der bestätigte Umfang sind Imposter, Promi-Raten und Buzzer; Liederspiel bleibt separat #42. Persönliche Realtime-Erfolgshinweise lösen den serverseitig geprüften Erfolgsabruf frühzeitig aus; keine ungeprüfte Animation allein durch Broadcast. Neue echte API-/Realtime-Mehrclient-Prüfung für alle drei Spiele bestanden, einschließlich sofortigem Rundenwechsel, Host-/Verliererausschluss und Doppelklick. Früherer HTTP-Timing-Prüfrückstand damit durch aktuellen erfolgreichen Lauf ergänzt. Physische iPhone-Animations-/Mehrhandy-Sichtprüfung bleibt offen.",
       "files": [
         "js/games/effects.js",
-        "database/effects_20261211132420_personal_success_confetti_issue_44.sql",
-        "tests/game-effects.sql"
+        "js/games/effects-live.js",
+        "database/effects_success_hints.sql"
       ],
       "tests": [
+        "tests/effects-realtime-api.mjs",
         "tests/effects.test.cjs",
-        "tests/game-effects.sql",
-        "tests/effects-api-smoke.mjs"
-      ]
+        "tests/game-effects.sql"
+      ],
+      "updated": "2026-12-27"
     },
     {
       "number": 45,
       "title": "Spiele: Persönliche Live-Emoji-Reaktionen zwischen Mitspielern",
       "previousState": "open",
       "state": "open",
-      "status": "Teilweise",
-      "note": "Persönliche Reaktionen für drei bestehende Spiele: Empfänger zuerst, Suche/Kategorien, 3781 lokal gebündelte Unicode-16-Sequenzen, Hauttöne/ZWJ, gezieltes Realtime, kurzlebiger Regen und Spam-Schutz. API-/Mehrclient-Nachweis vom 11.12 für alle drei vorhanden; heutige lokale Tests bestanden. Physische iPhones und Liederspiel-Anbindung #42 fehlen.",
+      "status": "Implementiert / Geräteabnahme offen",
+      "note": "Empfängerwahl, lokale Unicode-Suche/Kategorien, vollständige Hauttöne/ZWJ und gezielter Regen sind für die drei bestehenden Spiele implementiert. Aktueller echter API-/Realtime-Test beweist Empfängertrennung, vollständige Sequenz und Wiederverbindung ohne Replay in allen drei Spielen. Liederspiel-Anbindung bleibt gemäß bestätigtem Umfang bei #42; physische iPhone-Sicht-/Bedienprüfung bleibt offen.",
       "files": [
         "js/games/effects.js",
         "js/games/effects-live.js",
-        "js/games/emoji-data.js",
-        "vendor/UNICODE-LICENSE.txt"
+        "js/games/emoji-data.js"
       ],
       "tests": [
+        "tests/effects-realtime-api.mjs",
         "tests/effects-live.test.cjs",
-        "tests/emoji-data.test.mjs",
-        "tests/effects-api-smoke.mjs"
-      ]
+        "tests/emoji-data.test.mjs"
+      ],
+      "updated": "2026-12-27"
+    },
+    {
+      "number": 46,
+      "state": "closed",
+      "status": "Abgeschlossen",
+      "note": "Rundenleitung in ursprünglicher Namensreihenfolge mit Umlauf; Auswahlgewichte 100/67/34/0, serverseitige Stufen 0–3, Host unverändert, einmalige Aktualisierung je bestätigter Runde. Laufende alte Runde unverändert, danach Startstufen 0; keine Rückwirkung alter Runden. Bei zu wenigen berechtigten Spielern wird der Rundenwechsel sichtbar blockiert, Dock bietet einen bewussten Gewichte-Reset ohne Statistikverlust. SQL prüft Rotation, Umlauf, ein-/zweimalige Wertung, Hostausnahme, vollständigen Stufenabbau, Alt-Runden-Grenze und Zugriffsschutz.",
+      "files": [
+        "database/imposter_weighted_rotation.sql",
+        "database/imposter_original_seat_order.sql",
+        "database/imposter_blocked_status.sql",
+        "js/games/admin.js",
+        "js/games/admin-data.js"
+      ],
+      "tests": [
+        "tests/imposter-weighted.sql",
+        "tests/imposter-admin.test.cjs"
+      ],
+      "title": "Imposter: Spielleiter reihum und gewichtete Imposter-Auswahl",
+      "updated": "2026-12-27"
     }
   ]
 }

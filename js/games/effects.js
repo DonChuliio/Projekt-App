@@ -1,5 +1,5 @@
 import {gameRpc} from './api.js?v=1.119';
-import {watchEffects} from './effects-live.js?v=1.119';
+import {watchEffects} from './effects-live.js?v=1.120';
 const groups={'Smileys & Emotion':'Gesichter & Gefühle','People & Body':'Menschen & Körper','Component':'Bestandteile','Animals & Nature':'Tiere & Natur','Food & Drink':'Essen & Trinken','Travel & Places':'Reisen & Orte','Activities':'Aktivitäten','Objects':'Objekte','Symbols':'Symbole','Flags':'Flaggen'};
 const synonyms={'lachen':'laugh grin smile joy','herz':'heart love','kuss':'kiss','feuer':'fire','traurig':'sad cry','daumen':'thumb','applaus':'clap','party':'party confetti','sonne':'sun','hund':'dog','katze':'cat','bier':'beer','glück':'luck clover','augen':'eyes','winken':'wave','schlafen':'sleep','cool':'sunglasses','essen':'food','deutschland':'germany'};
 const node=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
@@ -72,7 +72,7 @@ export function createGameEffects(kind,credentials){
  function update(enabled,snapshot){
   if(closed)return;wanted=Boolean(enabled);active=wanted&&!document.hidden;const c=credentials(),next=active&&c?.p_player?kind+':'+c.p_player:'';
   if(next!==identity){stop();stop=()=>{};identity=next;connected=false;open.hidden=true;menuVersion++;generation++;cursor=null;epoch=null;anchor=snapshot||null;if(dialog.open)dialog.close();overlay.replaceChildren();
-   if(next)stop=watchEffects(()=>gameRpc('game_reactions',args()),receive,value=>{connected=value;open.hidden=!value||!active;if(!value&&dialog.open)close();});
+   if(next)stop=watchEffects(()=>gameRpc('game_reactions',args()),p=>p.type==='success-hint'?success():receive(p),value=>{connected=value;open.hidden=!value||!active;if(!value&&dialog.open)close();});
   }open.hidden=!active||!connected;
   if(active){anchor??=snapshot||null;success();}
  }

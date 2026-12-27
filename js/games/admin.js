@@ -1,5 +1,5 @@
 import { imposterStats } from './stats.js?v=1.104';
-import { manageGame } from './admin-data.js?v=1.104';
+import { manageGame,manageWeights } from './admin-data.js?v=1.120';
 import { showView } from '../router.js';
 import { getSession } from '../auth/auth.js';
 export function initImposter(){
@@ -25,7 +25,7 @@ export function initImposter(){
    const create=el('form',undefined,'game-create-form'),name=field(create,'Spielname');name.maxLength=100;name.required=true;const submit=el('button','Spiel erstellen');submit.type='submit';create.append(submit);create.addEventListener('submit',e=>{e.preventDefault();if(name.value.trim())run(async()=>{gameId=(await manageGame('create',null,{name:name.value.trim()})).id;screen='game';playersReturn='list';});});root.append(create);
    if(games.length){root.append(el('h3','Meine Spiele'));const list=el('div',undefined,'game-list');for(const g of games){const b=button(g.name+(g.state==='ended'?' · Beendet':g.state==='active'?' · Läuft':' · Einrichtung'),()=>run(async()=>{gameId=g.id;screen='open';}));if(g.state==='ended')b.className='game-ended';list.append(b);}root.append(list);}return;
   }
-  const next=await manageGame('view',gameId);if(!active()||generation!==epoch||serial!==loadSerial||owner!==getSession()?.user?.id)return;data=next;if(screen==='open')screen='game';redraw();
+  const next=await manageGame('view',gameId);if(next.game.state==='active')next.weights=await manageWeights(gameId);if(!active()||generation!==epoch||serial!==loadSerial||owner!==getSession()?.user?.id)return;data=next;if(screen==='open')screen='game';redraw();
  }
  function drawPlayers(target=root){
   const draft=data.game.state==='draft',list=el('div',undefined,'game-player-list');
@@ -36,6 +36,7 @@ export function initImposter(){
 
  function drawGame(){
   const g=data.game,people=data.players.filter(p=>p.active!==false);root.append(el('h3',g.name));
+  if(data.weights?.blocked)root.append(el('p','Die nächste Runde ist blockiert: Zu wenige Spieler haben ein positives Auswahlgewicht.'),button('Auswahlgewichte zurücksetzen',()=>confirm('Nur die Auswahlgewichte zurücksetzen und die nächste Runde starten? Die Statistiken bleiben erhalten.',()=>manageWeights(gameId,true))));
   const removeGame=()=>run(async()=>{await manageGame('delete',gameId);gameId=null;data=null;screen='list';expanded.clear();});
 
   if(g.state==='active'&&g.token){const url=new URL('imposter.html',location.href);url.searchParams.set('game',g.token);const link=el('input');link.readOnly=true;link.value=url.href;link.setAttribute('aria-label','Gruppenlink');root.append(link);const share=el('div',undefined,'game-actions');share.append(button('Link kopieren',async()=>{try{await navigator.clipboard.writeText(url.href);status('Link kopiert.',root,false,true);}catch{link.focus();link.select();status('Bitte markierten Link kopieren.');}}));root.append(share);}

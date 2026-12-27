@@ -3,7 +3,8 @@
 Persönliche Web-App mit Supabase-Anbindung. Produktiver Einstieg: https://donchuliio.github.io/Projekt-App/
 
 - [Aktueller Backlog und Status aller Issues](BACKLOG.md)
-- [Code-/Datenbankabgleich und Testnachweise vom 26.12.2026](docs/code-backlog-audit-2026-12-26.md)
+- [Umsetzung und Testnachweise für v1.120 vom 27.12.2026](docs/issues-14-28-40-44-45-46-2026-12-27.md)
+- [Historischer Code-/Datenbankabgleich vom 26.12.2026](docs/code-backlog-audit-2026-12-26.md)
 - [Einzelstatus mit Dateien und Tests als JSON](docs/issue-status.json)
 
 Aktive lokale Tests: `node scripts/test.cjs`. Die archivierten Rotes-Sieb-Tests sind absichtlich ausgeschlossen. SQL-, Live-API- und physische Geräteprüfungen müssen separat und mit synthetischen Testdaten durchgeführt werden; ein lokaler Testlauf behauptet keine echte Push-Zustellung oder iPhone-Abnahme.

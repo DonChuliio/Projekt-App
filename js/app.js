@@ -1,15 +1,19 @@
+import {initFitnessMorning} from './features/fitness-morning.js?v=1.120';
+import {initWork} from './features/work.js?v=1.120';
+import {initFitness} from './features/fitness.js?v=1.120';
+import {initFishing} from './features/fishing.js?v=1.120';
 import { initBuzzer } from './games/buzzer-admin.js?v=1.118';
 import { initReminders } from './reminders/reminders.js?v=1.109';
 import { initBirthdays } from './birthdays/birthdays.js?v=1.113';
-import { initImposter } from "./games/admin.js?v=1.105";
+import { initImposter } from "./games/admin.js?v=1.120";
 import { initCelebrity } from "./games/celebrity-admin.js?v=1.105";
-import { initNavigation } from './navigation.js?v=1.119';
+import { initNavigation } from './navigation.js?v=1.120';
 import { initDocuments } from "./documents/documents.js?v=1.71";
 // js/app.js
-import { initPushRouting } from "./push/push-routing.js?v=1.105";
+import { initPushRouting } from "./push/push-routing.js?v=1.120";
 import { initRoutineTodos } from "./data/routine-todos-data.js?v=1.59";
 
-import { initMorning } from "./morning/morning.js?v=1.116";
+import { initMorning } from "./morning/morning.js?v=1.120";
 
 import { initDashboard } from "./dashboard.js?v=1.54";
 import { initNotes } from "./notes/notes.js?v=1.54";
@@ -54,6 +58,7 @@ if (versionEl) {
 
     // Feature-Module initialisieren
     initDashboard();
+    initWork();initFitness();initFishing();initFitnessMorning();
     initBuzzer();
     initImposter();
     initCelebrity();

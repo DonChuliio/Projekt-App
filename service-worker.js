@@ -1,5 +1,5 @@
 // Push-Ziele bleiben auf bekannte App-Ansichten beschränkt.
-const PUSH_TARGETS = new Set(["todo", "expenses-overview", "dashboard", "reminders"]);
+const PUSH_TARGETS = new Set(["todo", "expenses-overview", "dashboard", "reminders", "fitness"]);
 const validReminder = id => typeof id==="string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
 const targetView = value => PUSH_TARGETS.has(value) ? value : "dashboard";
 self.addEventListener("install", () => self.skipWaiting());

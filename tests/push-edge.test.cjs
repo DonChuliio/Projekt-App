@@ -1,4 +1,5 @@
 const fs=require('node:fs'),vm=require('node:vm'),a=require('node:assert/strict'),{stripTypeScriptTypes}=require('node:module');
+const sendFitnessPushes=async()=>0;
 const source=stripTypeScriptTypes(fs.readFileSync('supabase/functions/swift-processor/send-push.ts','utf8').replace(/^import .*\n/gm,''));
 let withSubscriptions=true;let now,handler,open=0,finance=false,sends=[],claims=new Set(),syncs=0,queries=[],syncAdds=0;
 let birthdays=[],birthdayError=false;
@@ -15,7 +16,7 @@ class Query {
  if(this.table==='push_deliveries'&&this.mode==='insert'){const k=this.value.subscription_id+':'+this.value.local_date;if(claims.has(k))result.error={code:'23505'};else claims.add(k);}
  return Promise.resolve(result).then(resolve,reject);}
 }
-const ctx={Date:Clock,Intl,Set,Map,JSON,Response,Headers,URL,console,sendReminderPushes:async()=>0,webpush:{setVapidDetails(){},async sendNotification(sub,payload){sends.push(JSON.parse(payload));}},createClient:()=>({from:t=>new Query(t),rpc:async(name)=>{if(name==='verify_push_cron_token')return {data:true,error:null};syncs++;open+=syncAdds;syncAdds=0;return {error:null};}}),Deno:{env:{get:key=>key==='SUPABASE_SECRET_KEYS'?'{"default":"secret"}':'configured'},serve:fn=>handler=fn}};
+const ctx={Date:Clock,Intl,Set,Map,JSON,Response,Headers,URL,console,sendReminderPushes:async()=>0,sendFitnessPushes:async()=>0,webpush:{setVapidDetails(){},async sendNotification(sub,payload){sends.push(JSON.parse(payload));}},createClient:()=>({from:t=>new Query(t),rpc:async(name)=>{if(name==='verify_push_cron_token')return {data:true,error:null};syncs++;open+=syncAdds;syncAdds=0;return {error:null};}}),Deno:{env:{get:key=>key==='SUPABASE_SECRET_KEYS'?'{"default":"secret"}':'configured'},serve:fn=>handler=fn}};
 vm.createContext(ctx);vm.runInContext(source,ctx);
 async function run(time){now=time;return (await handler({method:'POST',headers:new Headers({'x-dock-cron-token':'a'.repeat(64)})})).json();}
 function reset(){sends=[];claims=new Set();open=2;finance=false;syncAdds=0;queries=[];birthdays=[];birthdayError=false;}

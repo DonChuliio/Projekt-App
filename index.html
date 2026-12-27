@@ -19,10 +19,10 @@
 
     <link
         rel="manifest"
-        href="manifest.json?v=1.119"
+        href="manifest.json?v=1.120"
     >
 
-    <link rel="apple-touch-icon" sizes="180x180" href="dock-icon-180.png?v=1.119">
+    <link rel="apple-touch-icon" sizes="180x180" href="dock-icon-180.png?v=1.120">
 
     <meta
         name="theme-color"
@@ -36,23 +36,23 @@
 
     <link
         rel="stylesheet"
-        href="style.css?v=1.119"
+        href="style.css?v=1.120"
     >
 
     <script
         type="module"
         id="app-script"
-        src="js/app.js?v=1.119"
+        src="js/app.js?v=1.120"
     ></script>
 
     <link rel="stylesheet" href="js/documents/documents.css?v=1.71">
     <title>Dock</title>
 
-    <link rel="stylesheet" href="js/games/games.css?v=1.119">
-    <link rel="stylesheet" href="js/reminders/reminders.css?v=1.119">
-    <link rel="stylesheet" href="js/birthdays/birthdays.css?v=1.119">
-    <link rel="stylesheet" href="js/recipes/nutrition.css?v=1.119">
-<link rel="stylesheet" href="js/games/buzzer.css?v=1.119"></head>
+    <link rel="stylesheet" href="js/games/games.css?v=1.120">
+    <link rel="stylesheet" href="js/reminders/reminders.css?v=1.120">
+    <link rel="stylesheet" href="js/birthdays/birthdays.css?v=1.120">
+    <link rel="stylesheet" href="js/recipes/nutrition.css?v=1.120">
+<link rel="stylesheet" href="js/games/buzzer.css?v=1.120"><link rel="stylesheet" href="js/features/features.css?v=1.120"></head>
 
 
 <body>
@@ -202,6 +202,7 @@
             <div class="tile" data-tile="calendar-edit">Routinen</div>
             <div class="tile" data-tile="reminders">Erinnerungen</div>
             <div class="tile" data-tile="birthdays">Geburtstage</div>
+            <div class="tile" data-tile="worktime">Arbeitszeiterfassung</div>
         </div>
     </div>
 
@@ -218,6 +219,7 @@
     <div data-view="reminder-detail" class="hidden"><button id="reminder-detail-back" class="back-button" data-view-back="reminders" data-reminder-navigation>Zurück</button><h2>Erinnerung</h2><div id="reminder-detail-content" class="reminder-module"></div></div>
     <div data-view="reminder-edit" class="hidden"><button id="reminder-edit-back" class="back-button" data-view-back="reminders" data-reminder-navigation>Zurück</button><h2>Erinnerung bearbeiten</h2><div id="reminder-edit-content" class="reminder-module"></div></div>
 
+    <div data-view="worktime" class="hidden"><button class="back-button" data-view-back="planner" data-feature-navigation>Zurück</button><h2>Arbeitszeiterfassung</h2><div id="worktime-content" class="feature-module"></div></div>
     <div data-view="birthdays" class="hidden"><button class="back-button" data-view-back="planner">Zurück</button><h2>Geburtstage</h2><div id="birthdays-content" class="birthday-module"></div></div>
     <div data-view="birthday-edit" class="hidden"><button class="back-button" data-view-back="birthdays">Zurück</button><h2 id="birthday-edit-title">Geburtstag bearbeiten</h2><div id="birthday-edit-content" class="birthday-module"></div></div>
 
@@ -550,13 +552,13 @@
     </div>
 
     <div data-view="fishing" class="hidden">
-        <button class="back-button" data-view-back="hobby">Zurück</button>
-        <h2>Angeln</h2>
+        <button class="back-button" data-view-back="hobby" data-feature-navigation>Zurück</button>
+        <h2>Angeln</h2><div id="fishing-content" class="feature-module"></div>
     </div>
 
     <div data-view="fitness" class="hidden">
-        <button class="back-button" data-view-back="hobby">Zurück</button>
-        <h2>Fitness</h2>
+        <button class="back-button" data-view-back="hobby" data-feature-navigation>Zurück</button>
+        <h2>Fitness & Ernährung</h2><div id="fitness-content" class="feature-module"></div>
     </div>
 
 

@@ -15,9 +15,9 @@ export function watchEffects(authorize,receive,connection){
    if(m.topic==='phoenix'&&m.event==='phx_reply'){awaiting=false;return;}
    if(m.topic!==topic)return;
    if(m.event==='phx_reply'&&m.payload?.status==='ok'){clearTimeout(deadline);connection(true);heartbeat=setInterval(()=>{if(awaiting){ws.close();return;}awaiting=true;send('heartbeat',{},'phoenix');},25000);}
-   else if(m.event==='broadcast'&&m.payload?.event==='reaction'){
+   else if(m.event==='broadcast'&&['reaction','success'].includes(m.payload?.event)){
     const p=m.payload.payload,at=Number(p?.at),now=boundary+Date.now()-local;
-    if(at>=boundary&&at<=now+2000&&now-at<5000)receive({...p,type:'reaction',sender:p.from});
+    if(at>=boundary&&at<=now+2000&&now-at<5000)receive({...p,type:m.payload.event==='success'?'success-hint':'reaction',sender:p.from});
    }else if(['phx_error','phx_close'].includes(m.event))ws.close();
   };
   ws.onerror=()=>ws.close();ws.onclose=()=>{if(stopped||socket!==ws)return;clearInterval(heartbeat);clearTimeout(deadline);connection(false);retry=setTimeout(connect,2000);};

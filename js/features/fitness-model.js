@@ -1,0 +1,3 @@
+export function planFor(schedules,day){return schedules.filter(s=>s.effective_from<=day).sort((a,b)=>b.effective_from.localeCompare(a.effective_from))[0]||null;}
+export function fitnessDay(schedules,entries,day){const saved=entries.find(e=>e.day===day),plan=planFor(schedules,day);if(!plan)return null;return saved||{day,planned:plan.days.includes(new Date(day+'T12:00Z').getUTCDay()||7),training:false,protein:false,water:false};}
+export function stats(days){return {days:days.length,planned:days.filter(d=>d.planned).length,trained:days.filter(d=>d.planned&&d.training).length,protein:days.filter(d=>d.protein).length,water:days.filter(d=>d.water).length};}

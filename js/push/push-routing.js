@@ -1,6 +1,6 @@
 import { isLoggedIn } from "../auth/auth.js";
 import { showView } from "../router.js";
-const allowed = new Set(["todo", "expenses-overview", "dashboard", "reminders"]);
+const allowed = new Set(["todo", "expenses-overview", "dashboard", "reminders", "fitness"]);
 let pendingTarget = null;
 let pendingReminder = null;
 const validReminder = id => typeof id==='string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);

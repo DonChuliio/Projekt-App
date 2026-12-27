@@ -1,3 +1,4 @@
+import { sendFitnessPushes } from './fitness.ts';
 import { sendReminderPushes } from './reminders.ts';
 import webpush from "npm:web-push@3.6.7";
 import { createClient } from "npm:@supabase/supabase-js@2";
@@ -317,6 +318,7 @@ const reminderByUser =
 
 
         let sent = await sendReminderPushes(supabase, webpush, subscriptions || []);
+        try { sent += await sendFitnessPushes(supabase,webpush,subscriptions || [],now); } catch { console.warn('Fitness-Push konnte nicht verarbeitet werden.'); }
 
         if (
             !subscriptions ||
