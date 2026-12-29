@@ -1,0 +1,706 @@
+{
+  "baseline": "e9ac9478c05bf1c72074a4c93f768e8b092b5447",
+  "version": "1.122",
+  "date": "2026-12-29",
+  "order": [
+    49,
+    50,
+    51,
+    52,
+    59,
+    54,
+    53,
+    55,
+    56,
+    57,
+    58
+  ],
+  "issues": [
+    {
+      "number": 49,
+      "title": "UI-Review: Finanzen – Ladefehler und fehlende Berechnungsergebnisse",
+      "state": "in_progress",
+      "items": [
+        {
+          "id": "49.1",
+          "requirement": "Sparen auf aktuellem Stand reproduzieren, Ursache in Datenabruf/Initialisierung/Rendering und ggf. Supabase prüfen; vorhandene Sparrechnung zuverlässig anzeigen.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "49.2",
+          "requirement": "Ausgabenübersicht bei Kaltstart sowie wiederholter Navigation prüfen und Ursache eines möglichen Race Conditions/Ladefehlers beheben.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "49.3",
+          "requirement": "Hausrechner mit gültigen Eingaben prüfen: berechnetes Ergebnis muss klar angezeigt werden; falls Ausgabe erst bei einer Eingabeaktion erwartet wird, diese erkennbar machen.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "49.4",
+          "requirement": "Laden, tatsächliche Nullwerte, fehlende Daten und Fehler unterscheiden; keine scheinbaren Nullwerte bei fehlgeschlagenem Abruf.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "49.5",
+          "requirement": "Funktionierende Wiederholungsmöglichkeit für Abruf; keine bestehende Finanzkonfiguration überschreiben.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "49.6",
+          "requirement": "Test jeweils nach Kaltstart und Navigation; Ergebnis und Fehlerursache dokumentieren. Berechnung mit bekannten Testwerten verifizieren.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "49.7",
+          "requirement": "Bestehendes Taschengeld-Layout-Issue #35 separat prüfen; keine komplette Finanz-Neukonzeption vorziehen.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "number": 50,
+      "title": "UI-Review: Gemeinsames Dock-Designsystem für Buttons, Formulare und Typografie",
+      "state": "in_progress",
+      "items": [
+        {
+          "id": "50.1",
+          "requirement": "Wiederverwendbare Styles/Komponenten bzw. CSS-Tokens für Farben, Typografie, Radien, Abstände und Formularbreiten definieren, vorhandene sinnvolle Komponenten bevorzugen.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "50.2",
+          "requirement": "Primäre Aktion türkis (z. B. Speichern), sekundäre Aktion neutral (z. B. Abbrechen), destruktive Aktion rot (z. B. Löschen), positive Erledigt-Aktion passend positiv; Zustände zusätzlich durch Symbol/Text erkennbar, nicht nur Farbe.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "50.3",
+          "requirement": "Formulare: gleiche Beschriftung, sinnvolle Abstände, einheitliche Feldhöhen und Abstände; Dropdowns, Datum/Uhrzeit, Text-, Zahlenfelder, Checkboxen auch im Dark Mode konsistent gestalten. Weiße Browser-Dropdowns u. a. bei Arbeitszeit, Dokumenten und wiederkehrenden Ausgaben adressieren.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "50.4",
+          "requirement": "Lesbare sekundäre Texte, Fokus-/Hover-/Pressed-/Disabled-Zustände; lesbarer Kontrast auch bei markierten und deaktivierten Elementen. WCAG 2.2 AA als Ziel, Touch-Flächen möglichst 44×44 CSS-Pixel.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "50.5",
+          "requirement": "Deutsche Datums-/Zeitdarstellung für eigene UI-Elemente (TT.MM.JJJJ, 24h); native Eingabeelemente und Geräteeinstellungen berücksichtigen.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "50.6",
+          "requirement": "Formulare bei schmalen iPhone-Viewports ohne unbeabsichtigtes horizontales Überlaufen; absichtlich horizontal scrollende KW-Tabelle ausgenommen.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "50.7",
+          "requirement": "Repräsentative Ansichten aus jedem Modul im Desktop- und iPhone-Viewport prüfen, auch Tastaturfokus. Keine Geschäftslogik ändern.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "50.8",
+          "requirement": "Kurze Dokumentation der zentralen UI-Regeln im Repo erstellen, damit weitere Features konsistent umgesetzt werden.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "number": 51,
+      "title": "UI-Review: Einheitliche Navigation, Kacheln und Piktogramme",
+      "state": "in_progress",
+      "items": [
+        {
+          "id": "51.1",
+          "requirement": "Bestehendes Home-Dashboard als optische Referenz nehmen; Icons aus vorhandenem Piktogrammstil verwenden. Keine Emojis.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "51.2",
+          "requirement": "Untermenüs (Notizen, Planer, Finanzen, Hobby inkl. Angeln und Aquaristik, Spiele etc.) als einheitliche Navigationskacheln mit geeigneten Piktogrammen gestalten; nicht jede Navigationsoption als primären türkisfarbenen Aktionsbutton anzeigen.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "51.3",
+          "requirement": "Bestehende „Zurück“ und „Home“-Navigation in allen Unterebenen beibehalten; Zurück führt genau eine Ebene zurück, Home zum Dashboard. Keine doppelten Navigationsbuttons ohne Zweck.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "51.4",
+          "requirement": "Touch-Flächen, einheitliche Ausrichtung und Abstände; verständliche Namen und zugängliche Beschriftungen auch für Icon-only-Buttons.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "51.5",
+          "requirement": "Auf-/Zuklappen-Pfeile als konsistente Chevron-Piktogramme statt rohem >; Zustände auch für Assistenztechnik erkennbar.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "51.6",
+          "requirement": "Dokument-Unterebenen und Spielverwaltung mit ihren spezifischen Anforderungen aus den jeweiligen Detail-Issues abstimmen.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "51.7",
+          "requirement": "Abnahme: alle sieben Hauptbereiche und ihre Untermenüs durchlaufen, Zurück/Home aus mindestens zwei Ebenen prüfen, keine Navigation in eine falsche Ansicht; Desktop/iPhone-Viewport.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "number": 52,
+      "title": "UI-Review: Ladezustände, Speicherfeedback, Fehlermeldungen und Leerzustände vereinheitlichen",
+      "state": "in_progress",
+      "items": [
+        {
+          "id": "52.1",
+          "requirement": "Einheitlicher erkennbarer Ladezustand bei asynchronen Ansichten (keine nur leere Seite mit Überschrift beim Abruf).",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "52.2",
+          "requirement": "Erfolgreiches Laden, leere Liste, Abruffehler und echte Nullwerte klar unterscheiden; neutrale hilfreiche Leerzustände und bei Abruffehlern eine passende Wiederholen-Aktion.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "52.3",
+          "requirement": "Speicherstatus bei explizitem Speichern und Autosave sichtbar machen (z. B. Speichert/Gespeichert/Speichern fehlgeschlagen); keine falsche Erfolgsmeldung.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "52.4",
+          "requirement": "Validierung erst nach Interaktion bzw. Speicherversuch, dann konkret am Feld; keine sofortige Fehlermeldung im unberührten Formular.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "52.5",
+          "requirement": "Während Requests Doppelaktionen verhindern; bei Fehler Eingaben erhalten und erneuten Versuch ermöglichen; Abbrechen/Zurück sauber behandeln.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "52.6",
+          "requirement": "Datenschutz: keine vertraulichen Inhalte, Tokens oder internen Fehlerdetails in Nutzerfeedback/Logs.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "52.7",
+          "requirement": "Abnahme mit langsamem Netz, Fehlerfall, leerer Liste, Autosave und Speicherversuch in repräsentativen Modulen. Finanzfehler separat beheben, nicht nur kosmetisch kaschieren.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "number": 59,
+      "title": "UI-Review: Detailoptimierungen Home-Dashboard und Einstellungen",
+      "state": "in_progress",
+      "items": [
+        {
+          "id": "59.1",
+          "requirement": "Bestehendes Home-Dashboard mit sieben Hauptkacheln und Schnellzugriffen Taschengeld/Schnellnotiz/Einstellungen beibehalten, keine globale Suche.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "59.2",
+          "requirement": "Versionsnummer dezent in Einstellungen anzeigen statt als Badge direkt neben „Home“; bei Bedarf für Fehlerberichte leicht auffindbar.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "59.3",
+          "requirement": "Manuelle Morgenansicht vom Dashboard über einen zusätzlichen dezenten, beschrifteten Schnellzugriff (Piktogramm Sonne) erreichbar machen; bisheriges automatisches Erscheinen unverändert. Bestehenden Einstieg in Einstellungen optional als sekundären Weg behalten.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "59.4",
+          "requirement": "Einstellungen: klare Gruppen Konto und Benachrichtigungen (und ggf. Versionsinfo), sinnvoller Abstand; Abmelden sekundär und nicht mit anderen Hauptaktionen verwechselbar.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "59.5",
+          "requirement": "Benachrichtigungsstatus ausdrücklich als Status dieses Geräts/Browsers anzeigen; Test-Benachrichtigung nur verfügbar, wenn Voraussetzungen erfüllt; neutrale Erklärung wenn nicht verfügbar. Keine Berechtigung ungefragt anfordern und keine Push-Zeitpläne verändern.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "59.6",
+          "requirement": "Abnahme: alle vorhandenen Schnellzugriffe und Morgenansicht öffnen, Kontogruppierung, Status bei erlaubten/nicht erlaubten Pushs in Testumgebung prüfen, mobile Navigation und Platzbedarf. Passwort-Reset #48 bleibt separat.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "number": 54,
+      "title": "UI-Review: Detailoptimierungen Planer und Guten-Morgen-Maske",
+      "state": "in_progress",
+      "items": [
+        {
+          "id": "54.1",
+          "requirement": "To-Do: Erledigt-Haken nicht rot; klar positiv/neutral entsprechend Designsystem. Wichtig/Später und bestehende Übergabe aus Routinen unverändert erhalten.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "54.2",
+          "requirement": "Routinen: aktuelle ISO-KW in Tabelle hervorheben und mit Schnellaktion „Aktuelle KW“ erreichbar machen; fixierte Aufgabenspalte, eine Zeile pro Aufgabe, horizontale KW-Liste erhalten (#36 abstimmen). Monatliche Erinnerungen optisch sauber gruppieren, Checkbox und Text ausrichten.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "54.3",
+          "requirement": "Erinnerungen: Überschrift beim Neuanlegen „Neue Erinnerung“, beim Bearbeiten „Erinnerung bearbeiten“; vorhandene kommende Liste und Archiv erhalten (#32). Uhrzeitoptionalität wie definiert erhalten, Standardzeit klar machen; keine Änderung an Push-Verhalten.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "54.4",
+          "requirement": "Geburtstage: übersichtliche Reihenfolge und Bearbeiten/Löschen erhalten, Eingabe TT.MM. verständlich.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "54.5",
+          "requirement": "Arbeitszeit: kompakte Wochensteuerung mit sichtbarer KW/Jahr und eindeutigen Prev/Next-Aktionen; Kontierung mit Klartext, Zeitart und Von/Bis erhalten; Dropdowns dark, keine voreilige Validierung.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "54.6",
+          "requirement": "Guten Morgen: „Weiter zum Dashboard“ dauerhaft einfach erreichbar (z. B. mobile sticky Aktion mit Safe-Area und ausreichendem Inhaltsabstand); lange Listen dürfen Aktion nicht verstecken. Separate To-do-, Erinnerungs-, Geburtstags- und Fitness-Hinweise wie definiert, keine leeren Abschnitte.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "54.7",
+          "requirement": "Abnahme: Routinentabelle auf KW 1/52/53 sowie Wechsel ISO-Jahr, Erinnerungsformular öffnen/abbrechen, Archiv, Geburtstags-/Arbeitszeitformular und Morgenansicht bei vielen/wenigen/keinen Terminen testen. Bestehende Termin- und Aufgabenlogik nicht ändern.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "number": 53,
+      "title": "UI-Review: Detailoptimierungen Notizen, Rezepte und Lebensmittelbibliothek",
+      "state": "in_progress",
+      "items": [
+        {
+          "id": "53.1",
+          "requirement": "Allgemeine Notizen: Beim Klick auf „Neue Notiz“ nur Entwurf öffnen; leeren Entwurf bei Verlassen nicht dauerhaft anlegen. Bestehende Notizen/Autosave erhalten; leere Alt-Einträge nicht automatisch löschen.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "53.2",
+          "requirement": "Autosave-Rückmeldung in allgemeinen Notizen sowie freien Textfeldern Wünsche/Empfehlungen; keine unnötigen zusätzlichen Speicherschritte.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "53.3",
+          "requirement": "Rezept-Kontextmenü beibehalten, „Anzeigen“ als Hauptaktion hervorheben; Bearbeiten, Nährwerte ermitteln und Bring!-Export sekundär, Löschen klar destruktiv.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "53.4",
+          "requirement": "Zutaten und Beschreibung/Nährwerte weiterhin getrennt; unnötige doppelte Navigation entfernen, falls Zurück/Home ausreichen.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "53.5",
+          "requirement": "Rezepte- und persönliche Lebensmittel-Suche beibehalten; Formulare und Bibliotheksaktionen an Designsystem angleichen. Keine globale Suche oder automatische Nährwertberechnung hinzufügen.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "53.6",
+          "requirement": "Abnahme: alle Notizunterordner, Entwurf ohne Text verlassen (kein leerer Datensatz), vorhandene Notiz öffnen, Rezept-Kontextmenü/Anzeige/Bibliothek/Suche prüfen. Keine echten Rezepte löschen oder exportieren.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "53.7",
+          "requirement": "Unter Notizen → Wünsche sowie Notizen → Empfehlungen dynamische, selbst verwaltbare Oberkacheln (auf der Ebene der bisherigen Kacheln wie Ich/Family bzw. Filme / Serien/Sonstiges) anbieten.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "53.8",
+          "requirement": "Je Bereich eine neue Kachel mit frei wählbarem Namen erstellen können; vorhandene Kachel umbenennen/bearbeiten und löschen können. Aktionen zur Verwaltung über Bearbeitungsmodus oder Kontextmenü, nicht dauerhaft als zusätzliche Buttons auf jeder Kachel anzeigen.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "53.9",
+          "requirement": "Jede Kachel führt weiterhin zum eigenen freien Textfeld wie bisher, mit bestehender Autosave-Logik. Wünsche und Empfehlungen getrennt halten.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "53.10",
+          "requirement": "Bestehende festen Kacheln und deren Inhalte verlustfrei in die verwaltbare Struktur übernehmen; stabile IDs statt Name als Datensatzschlüssel, sodass Umbenennen den Inhalt nicht verändert.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "53.11",
+          "requirement": "Löschen ausdrücklich bestätigen und auf eventuell vorhandene Inhalte hinweisen; Abbrechen darf keine Daten ändern. Keine automatischen Löschungen. Leere/ungültige Namen verhindern; Dubletten im selben Bereich sinnvoll behandeln.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "53.12",
+          "requirement": "Ergänzende Abnahme: in beiden Bereichen mit Testdaten Kachel erstellen, öffnen, Text speichern, umbenennen (Inhalt bleibt), löschen/Abbrechen prüfen; nach Reload weiterhin korrekt. Bestand vollständig erhalten.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "number": 55,
+      "title": "UI-Review: Detailoptimierungen Dokumente",
+      "state": "in_progress",
+      "items": [
+        {
+          "id": "55.1",
+          "requirement": "Alle Standardordner mit passenden Piktogrammen im vorhandenen Stil, schwarze/dunkle Dropdowns, ausreichender Kontrast der Ablage-Metadaten auch bei Hover/Focus/Auswahl.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "55.2",
+          "requirement": "Wiederholte Angaben vermeiden: z. B. „Altersvorsorge · 1 Dokumente · Altersvorsorge“ → einmal Kategorie und korrekt „1 Dokument“/„0 Dokumente“.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "55.3",
+          "requirement": "Tiefe Ablagen mit kompaktem, verständlichem Pfad/übergeordnetem Ordner anzeigen; Zurück und Home unverändert.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "55.4",
+          "requirement": "Papierkorb: optional vorhandenes Löschdatum und ursprünglichen Ablageort (nur wenn Daten zuverlässig vorhanden) darstellen; keine scheinbaren Werte erfinden. Suche im Papierkorb passend beschriften, Wiederherstellen/Löschen klar unterscheiden.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "55.5",
+          "requirement": "Dokumentaufnahme: Fotografieren, Foto/Screenshot, PDF, mehrseitigen Scan beibehalten; Hinweis auf Dateigrößenlimit und Komprimierung sinnvoll platzieren, keinen alten pauschalen Speicher/Sicherheits-Hinweis wieder einführen. Doppelte zugängliche Bedienelemente für Datei-Buttons vermeiden.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "55.6",
+          "requirement": "Bestehende Regeln erhalten: Neue Dokumente nur Posteingang oder konkrete Ablage, neue Ablagen nur innerhalb von Ordnern; Unterordnerverwaltung nur bei Sonstiges; keine unnötigen Aktionsbuttons im Papierkorb.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "55.7",
+          "requirement": "Vorlagenfelder/individuelle Felder weiterhin vollständig funktionsfähig. Keine RLS-/Storage-/Zugriffsänderung; keine KI-Erweiterung (#13).",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "55.8",
+          "requirement": "Abnahme: alle Standardordner, Sonstiges-Unterordner, Ablageanlage ohne Speichern, Papierkorb-Zurück zum Posteingang, Datei-Auswahl UI und mobile Ansicht prüfen. Nur autorisierte Testdaten für Upload/Papierkorb.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "number": 56,
+      "title": "UI-Review: Detailoptimierungen Hobby (Aquaristik, MTG, Angeln)",
+      "state": "in_progress",
+      "items": [
+        {
+          "id": "56.1",
+          "requirement": "Aquaristik: schnelle Wassertest-Eingabe mit vorgegebenen Werten beibehalten; Auswahlzustand klar sichtbar/zugänglich, Beschriftungen und Dezimaldarstellung konsistent, einheitliche Touch-Flächen.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "56.2",
+          "requirement": "MTG: im Review war nur eine Überschrift sichtbar; prüfen, ob bewusst leer/Platzhalter oder Ladefehler. Wenn noch nicht umgesetzt, neutralen Leerzustand statt leerem Screen anzeigen; keine neuen MTG-Funktionen erfinden.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "56.3",
+          "requirement": "Angeln: vier Unterbereiche (PBs & Fischarten, Ausrüstung, Hochseeangeln, Forellensee) als konsistente Navigationskacheln statt gleichrangiger kleiner Primärbuttons.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "56.4",
+          "requirement": "PBs: sinnvoller Leerzustand mit Aktion Fischart hinzufügen; bestehende optionale PBs/Bilder erhalten.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "56.5",
+          "requirement": "Ausrüstung: Ruten/Rollen/Kombinationen und freie Ausrüstung klar gruppieren; Frei/Zugeordnet gut erkennbar (nicht allein durch Farbe). Bearbeiten/Löschen konsistent ausrichten; bei gesperrtem Löschen Grund verständlich machen. Bestehende Zuordnungslogik und Schutzzustände erhalten (#14).",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "56.6",
+          "requirement": "Hochsee/Forellensee: freie Notizfelder ohne erzwungene Checklisten; Speichern primär, Abbrechen sekundär.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "56.7",
+          "requirement": "Abnahme: alle Hobby-Untermenüs und Formulare öffnen, keine Testwerte speichern; bestehende Kombinationen nicht auflösen. Fitness-Visualisierung in separatem Issue.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "56.8",
+          "requirement": "„Meine Ausrüstung“ nicht mehr als eine lange Ansicht mit allen Daten zu Ruten, Rollen und Kombinationen darstellen. Stattdessen eigene Navigationspunkte/Kacheln „Ruten“, „Rollen“ und „Kombinationen“ anbieten. Freie und zugeordnete Ausrüstung in den jeweiligen Listen eindeutig kennzeichnen bzw. gruppieren, ohne redundante zusätzliche lange Listen.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "56.9",
+          "requirement": "In jeder Liste zunächst nur kompakte, standardmäßig eingeklappte Einträge mit Bezeichnung/Überschrift und Chevron anzeigen. Optional knapper Frei/Zugeordnet-Status, wenn dies die Orientierung verbessert.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "56.10",
+          "requirement": "Erst beim Aufklappen Details (Länge, Wurfgewicht, Rolle/Spule, Schnur, Kommentare, Zuordnung etc. je nach Typ) sowie zugehörige Aktionen Bearbeiten, Löschen bzw. Kombination auflösen anzeigen. Kein vollständiger Datensatz und keine Bearbeiten-/Löschen-Buttons in geschlossenen Einträgen.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "56.11",
+          "requirement": "Je Unteransicht passende Aktion zum Hinzufügen (Rute, Rolle oder Kombination) anbieten; vorhandene Sperrregeln für zugeordnete Ausrüstung und bestehende Kombinationen erhalten. Zurück/Home und vorhandenes Designsystem einhalten.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "56.12",
+          "requirement": "Ergänzende Abnahme: alle drei Unteransichten, standardmäßig eingeklappte Einträge, Öffnen/Schließen, richtige Detailfelder und Aktionen, Status sowie Schutz vor Löschen zugeordneter Gegenstände prüfen. Keine Migration mit Datenverlust, keine Änderung bestehender Ausrüstungszuordnung.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "number": 57,
+      "title": "UI-Review: Visuelle Fortschrittsanzeigen für Fitness und Packlisten",
+      "state": "in_progress",
+      "items": [
+        {
+          "id": "57.1",
+          "requirement": "Packlisten: numerischen Gesamtfortschritt (erledigt/gesamt) durch dezenten Fortschrittsbalken ergänzen; bei jeder Kategorie zusätzlich eigene Fortschrittsanzeige (Anzahl erledigt/gesamt), sinnvoller Zustand bei leerer Kategorie; konsistente Aufklapp-Pfeile.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "57.2",
+          "requirement": "Fitness: Wochen- und Monatsfortschritt visuell in kompakten, getrennten Reihen für Training, Eiweißziel und Trinken darstellen (Piktogramm, erreicht/geplant, dezenter Balken oder Segmente).",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "57.3",
+          "requirement": "Keine neuen Ziele, Kalorienvorgaben, Streaks, Bestrafung oder komplexe Motivationslogik. Drei bzw. zwei tägliche Häkchen und bestehende Trainingstage/Push-Regeln unverändert (#28).",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "57.4",
+          "requirement": "Nenner anhand der bestehenden fachlichen Zählregeln (geplante Trainingstage bzw. relevante Tage für Ziele); Monatslogik bei Teilmonaten und fehlenden Einträgen prüfen, nicht stillschweigend neu definieren. Null-Nenner korrekt behandeln und keine Fortschrittswerte erfinden.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "57.5",
+          "requirement": "Farben nicht allein als Information nutzen; Zahlen bleiben lesbar. Keine automatische Änderung von Häkchen oder Historie durch die Anzeige.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "57.6",
+          "requirement": "Abnahme: leer, teilweise erledigt, voll erledigt; Packlisten fortsetzen/neu starten nur mit Testdaten. Fitness an Trainings-/Nichttrainingstagen und KW-/Monatswechsel prüfen.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "number": 58,
+      "title": "UI-Review: Einheitliche Spielverwaltung (Imposter, Promi-Raten, Buzzer)",
+      "state": "in_progress",
+      "items": [
+        {
+          "id": "58.1",
+          "requirement": "Für die drei aktuell vorhandenen Spiele konsistentes Erstellen-Formular, Spielübersicht und Aktionshierarchie (keine Änderung an jeweils unterschiedlichen fachlichen Eingaben).",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "58.2",
+          "requirement": "Laufende Spiele oben eindeutig als aktiv kennzeichnen; laufende/abgeschlossene Zustände durch Text und nicht nur Farbe unterscheidbar.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "58.3",
+          "requirement": "Beendete Spiele in aufklappbarem Archiv mit lesbarer Beschriftung; Statistik und Zugriff auf bestehende abgeschlossene Spiele soweit vorgesehen behalten. Keine Altdaten löschen.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "58.4",
+          "requirement": "Imposter-Host-Link separat und verständlich von Spieler-Link/Spielverwaltung unterscheiden; keine Änderung der Host-Berechtigungslogik.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "58.5",
+          "requirement": "Promi-Raten-Statistik und Buzzer-Konfiguration erhalten; vorhandene finale Spieleroberflächen als gestalterische Referenz nutzen.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "58.6",
+          "requirement": "Keine Änderung an Realtime, Rollenzuweisung, Wiedereinstieg, Buzzer-Punkten oder Konfetti/Emoji-Regeln; #34, #37, #41, #44, #45 auf Überschneidungen prüfen. Kein Spotify-Feature oder weiteres Spiel in diesem Issue (#42 separat).",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        },
+        {
+          "id": "58.7",
+          "requirement": "Abnahme: Host-Menüs für leer/laufend/beendet sowie Archiv, Statistik und Links in autorisierten Testspielen prüfen. Live-Mehrspielertest separat gemäß #37; keine produktive Runde beenden oder zurücksetzen.",
+          "status": "offen",
+          "files": [],
+          "tests": []
+        }
+      ]
+    }
+  ]
+}

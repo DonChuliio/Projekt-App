@@ -1,3 +1,5 @@
+import { initSubmenuTiles } from './ui/navigation.js?v=1.122';
+import { initUI } from './ui/enhance.js?v=1.122';
 import {initFitnessMorning} from './features/fitness-morning.js?v=1.120.1';
 import {initWork} from './features/work.js?v=1.120.1';
 import {initFitness} from './features/fitness.js?v=1.120.1';
@@ -54,6 +56,8 @@ if (versionEl) {
     versionEl.textContent = `v${APP_VERSION}`;
 }
 
+    initSubmenuTiles();
+    initUI();
     initAuth();
 
     // Feature-Module initialisieren

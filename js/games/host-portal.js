@@ -3,7 +3,7 @@ import { gameRpc } from './api.js?v=1.104';
 
 export function appendHostPortal(root,isCurrent){
  const el=(tag,text)=>{const n=document.createElement(tag);if(text)n.textContent=text;return n;};
- const box=el('details');box.className='game-section';box.append(el('summary','Host-Link teilen'));
+ const box=el('details');box.className='game-section';box.append(el('summary','Host-Verwaltung teilen'));
  const content=el('div');box.append(content);root.append(box);let loaded=false,busy=false;
  const status=el('p');status.setAttribute('role','status');
  async function request(action){
@@ -20,7 +20,7 @@ export function appendHostPortal(root,isCurrent){
  }
  function confirm(action,text){const section=el('section');section.className='game-confirm';section.append(el('p',text),button('Bestätigen',()=>run(action)),button('Abbrechen',()=>section.remove()));content.querySelector('.game-confirm')?.remove();content.append(section);}
  function draw(p){loaded=true;content.replaceChildren();
-  content.append(el('p','Ein gemeinsamer Link für Freunde und Familie. Wer einen Host-Namen kennt, kann dessen Spiele verwalten. Es gibt keine Identitätsprüfung.'));
+  content.append(el('p','Dieser Host-Link öffnet die Spielverwaltung. Für die Teilnahme den Spieler-Link im jeweiligen Spiel verwenden. Wer einen Host-Namen kennt, kann dessen Spiele verwalten. Es gibt keine Identitätsprüfung.'));
   if(p.enabled){const url=new URL('imposter-host.html',location.href);url.hash=new URLSearchParams({invite:p.token}).toString();
    const input=el('input');input.readOnly=true;input.value=url.href;input.setAttribute('aria-label','Generischer Host-Link');content.append(input);
    content.append(button('Host-Link kopieren',async()=>{try{await navigator.clipboard.writeText(url.href);status.className='game-status-success';status.textContent='Link kopiert.';}catch{input.focus();input.select();status.className='loan-error';status.textContent='Bitte markierten Link kopieren.';}content.append(status);}),

@@ -1,3 +1,4 @@
+import {watchView,currentOwner,messageNode} from '../utils/view-state.js?v=1.122';
 import {
     loadRecurringTransactions,
     addRecurringTransaction,
@@ -193,14 +194,10 @@ export function initRecurringTransactions() {
         input("amount").focus();
     }
 
-    loadRecurringTransactions()
-        .then(data => {
-            entries = data || [];
-            render();
-        })
-        .catch(error => {
-            console.error("Wiederkehrende Buchungen konnten nicht geladen werden:", error);
-            render();
-        });
+    let request=0;
+    async function reload(){const owner=currentOwner(),serial=++request;if(!owner||mutating)return;messageNode(root,'Buchungen werden geladen …');
+      try{const data=await loadRecurringTransactions();if(serial!==request||owner!==currentOwner())return;entries=data||[];render();}
+      catch{if(serial===request&&owner===currentOwner())messageNode(root,'Buchungen konnten nicht geladen werden.',{error:true,retry:reload});}
+    }
+    watchView('recurring-transactions',{load:reload,clear:()=>{request++;entries=[];root.replaceChildren();},leave:()=>request++});
 }
-

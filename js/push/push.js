@@ -1,3 +1,4 @@
+import { devicePushState } from './device-state.js?v=1.122';
 // js/push/push.js
 
 // js/push/push.js
@@ -22,7 +23,8 @@ let serviceWorkerRegistration = null;
 
 export async function initPush() {
 
-    console.log("push.js gestartet");
+    initPushButtons();
+    await updatePermissionStatus();
 
     if (!("serviceWorker" in navigator)) {
         updatePushStatus(
@@ -45,16 +47,11 @@ export async function initPush() {
                 "/Projekt-App/service-worker.js"
             );
 
-        initPushButtons();
-
         updatePermissionStatus();
 
     } catch (error) {
 
-        console.error(
-            "Push Initialisierung fehlgeschlagen:",
-            error
-        );
+        console.warn("Push Initialisierung fehlgeschlagen:");
 
         updatePushStatus(
             "Push konnte nicht initialisiert werden."
@@ -176,17 +173,12 @@ async function enablePushNotifications() {
         });
 
 
-        updatePushStatus(
-            "Push-Benachrichtigungen sind aktiviert."
-        );
+        await updatePermissionStatus();
 
 
     } catch (error) {
 
-        console.error(
-            "Push-Aktivierung fehlgeschlagen:",
-            error
-        );
+        console.warn("Push-Aktivierung fehlgeschlagen:");
 
         updatePushStatus(
             "Push konnte nicht aktiviert werden."
@@ -226,7 +218,7 @@ async function saveSubscriptionToSupabase(subscription) {
 
     if (!response.ok) {
         throw new Error(
-            `Supabase Fehler ${response.status}: ${await response.text()}`
+            "Benachrichtigungen konnten nicht gespeichert werden."
         );
     }
 }
@@ -237,6 +229,8 @@ async function saveSubscriptionToSupabase(subscription) {
    ========================================================= */
 
 async function showTestNotification() {
+    const readiness=await devicePushState(serviceWorkerRegistration);
+    if(!readiness.canTest){updatePushStatus(readiness.text);return;}
 
     if (
         Notification.permission !==
@@ -268,16 +262,13 @@ async function showTestNotification() {
 
 
         updatePushStatus(
-            "Test-Benachrichtigung wurde gesendet."
+            "Test-Benachrichtigung wurde an diesen Browser übergeben."
         );
 
 
     } catch (error) {
 
-        console.error(
-            "Test-Push fehlgeschlagen:",
-            error
-        );
+        console.warn("Test-Push fehlgeschlagen:");
 
         updatePushStatus(
             "Test-Benachrichtigung fehlgeschlagen."
@@ -290,39 +281,13 @@ async function showTestNotification() {
    STATUS
    ========================================================= */
 
-function updatePermissionStatus() {
-
-    if (
-        Notification.permission ===
-        "granted"
-    ) {
-
-        updatePushStatus(
-            "Benachrichtigungen sind aktiviert."
-        );
-
-        return;
-    }
-
-
-    if (
-        Notification.permission ===
-        "denied"
-    ) {
-
-        updatePushStatus(
-            "Benachrichtigungen sind blockiert."
-        );
-
-        return;
-    }
-
-
-    updatePushStatus(
-        "Benachrichtigungen sind noch nicht aktiviert."
-    );
+async function updatePermissionStatus() {
+ const state=await devicePushState(serviceWorkerRegistration);
+ updatePushStatus(state.text);
+ const enable=document.getElementById('push-enable'),test=document.getElementById('push-test');
+ if(enable)enable.disabled=!state.canEnable;
+ if(test){test.disabled=!state.canTest;test.title=state.canTest?'Test auf diesem Gerät / Browser':state.text;}
 }
-
 
 function updatePushStatus(text) {
 
@@ -333,7 +298,7 @@ function updatePushStatus(text) {
 
 
     if (status) {
-        status.textContent = text;
+        status.textContent = "Dieses Gerät / dieser Browser: " + text;
     }
 }
 

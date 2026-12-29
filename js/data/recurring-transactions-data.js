@@ -1,55 +1,7 @@
-import { SUPABASE_URL, SUPABASE_KEY } from "../config/supabase.js";
-import { getValidAccessToken } from "../auth/auth.js";
-
-const TABLE_URL = `${SUPABASE_URL}/rest/v1/recurring_transactions`;
-
-async function headers(prefer = null) {
-    const token = await getValidAccessToken();
-    const result = {
-        "apikey": SUPABASE_KEY,
-        "Authorization": `Bearer ${token}`,
-        "Content-Type": "application/json"
-    };
-    if (prefer) result.Prefer = prefer;
-    return result;
-}
-
-export async function loadRecurringTransactions() {
-    const response = await fetch(
-        `${TABLE_URL}?select=id,name,amount,transaction_type,frequency,start_date&order=start_date.asc,created_at.asc`,
-        { headers: await headers() }
-    );
-    if (!response.ok) throw new Error(`Wiederkehrende Buchungen konnten nicht geladen werden (${response.status}): ${await response.text()}`);
-    return await response.json();
-}
-
-export async function addRecurringTransaction(entry) {
-    const response = await fetch(TABLE_URL, {
-        method: "POST",
-        headers: await headers("return=representation"),
-        body: JSON.stringify(entry)
-    });
-    if (!response.ok) throw new Error(`Eintrag konnte nicht gespeichert werden (${response.status}): ${await response.text()}`);
-    return (await response.json())[0];
-}
-
-export async function deleteRecurringTransaction(id) {
-    const response = await fetch(`${TABLE_URL}?id=eq.${id}`, {
-        method: "DELETE",
-        headers: await headers()
-    });
-    if (!response.ok) throw new Error(`Eintrag konnte nicht gelöscht werden (${response.status}): ${await response.text()}`);
-}
-
-export async function updateRecurringTransaction(id, entry) {
-    const response = await fetch(`${TABLE_URL}?id=eq.${encodeURIComponent(id)}&select=id,name,amount,transaction_type,frequency,start_date`, {
-        method: "PATCH",
-        headers: await headers("return=representation"),
-        body: JSON.stringify({ name: entry.name, amount: entry.amount, transaction_type: entry.transaction_type, frequency: entry.frequency, start_date: entry.start_date })
-    });
-    if (!response.ok) throw new Error("Eintrag konnte nicht geändert werden. Bitte erneut versuchen.");
-    const rows = await response.json();
-    if (rows.length !== 1) throw new Error("Eintrag ist nicht mehr verfügbar oder darf nicht geändert werden. Bitte neu laden.");
-    return rows[0];
-}
-
+import {requestJSON} from './client.js?v=1.122';
+const path='/rest/v1/recurring_transactions';
+const one=rows=>{if(rows?.length!==1)throw Error('Eintrag ist nicht mehr verfügbar. Bitte neu laden.');return rows[0];};
+export async function loadRecurringTransactions(){return requestJSON(path+'?select=id,name,amount,transaction_type,frequency,start_date&order=start_date.asc,created_at.asc');}
+export async function addRecurringTransaction(entry){return one(await requestJSON(path,{method:'POST',prefer:'return=representation',body:entry}));}
+export async function deleteRecurringTransaction(id){one(await requestJSON(path+'?id=eq.'+encodeURIComponent(id),{method:'DELETE',prefer:'return=representation'}));}
+export async function updateRecurringTransaction(id,entry){return one(await requestJSON(path+'?id=eq.'+encodeURIComponent(id)+'&select=id,name,amount,transaction_type,frequency,start_date',{method:'PATCH',prefer:'return=representation',body:{name:entry.name,amount:entry.amount,transaction_type:entry.transaction_type,frequency:entry.frequency,start_date:entry.start_date}}));}

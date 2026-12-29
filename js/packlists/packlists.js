@@ -146,7 +146,7 @@ function openBringExport(packlist){
  actions.append(count,confirm,cancel);
  dialog.append(title,text,bucketArea,actions);
  overlay.appendChild(dialog);
- document.body.appendChild(overlay);
+ (document.getElementById('app')||document.body).appendChild(overlay);
  updateCount();
 
  overlay.onclick=e=>{if(e.target===overlay)overlay.remove();};
@@ -169,7 +169,7 @@ function openDialog(packlist){
  const remove=document.createElement("button"); remove.className="packlist-dialog-delete"; remove.textContent="Liste löschen";
  remove.onclick=async()=>{if(!confirm("Packliste wirklich löschen?"))return;await deletePacklist(packlist.id);overlay.remove();await renderPacklists();};
  const cancel=document.createElement("button"); cancel.className="packlist-dialog-cancel";cancel.textContent="Abbrechen";cancel.onclick=()=>overlay.remove();
- dialog.append(title,text,cont,fresh,edit,bring,remove,cancel);overlay.appendChild(dialog);document.body.appendChild(overlay);
+ dialog.append(title,text,cont,fresh,edit,bring,remove,cancel);overlay.appendChild(dialog);(document.getElementById('app')||document.body).appendChild(overlay);
  overlay.onclick=e=>{if(e.target===overlay)overlay.remove();};
 }
 export async function renderPacklists(){

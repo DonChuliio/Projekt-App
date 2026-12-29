@@ -1,83 +1,13 @@
-// js/calendar/calendar.js
-
-import { initRoutineEditor } from "./routine-editor.js?v=1.110";
-import { loadCalendarSettings, saveMonthEndSavingsReminder, saveMonthStartBalanceReminder } from "../data/calendar-settings-data.js?v=1.30";
-
-export function initCalendar() {
-    document.querySelector('[data-tile="calendar-edit"]')?.addEventListener("click", renderWeekEditor);
-    document.addEventListener("dock:auth-changed", renderWeekEditor);
-}
-
-async function renderWeekEditor() {
-    const editView = document.querySelector("[data-view='calendar-edit']");
-    if (!editView) return;
-
-    document.getElementById("week-plan-editor")?.remove();
-
-    const editor = document.createElement("div");
-    editor.id = "week-plan-editor";
-    editView.appendChild(editor);
-    await initRoutineEditor(editor);
-
-    const reminderTitle = document.createElement("p");
-    reminderTitle.className = "week-plan-year";
-    reminderTitle.textContent = "Monatliche Erinnerung";
-    editor.appendChild(reminderTitle);
-
-    const reminderLabel = document.createElement("label");
-    reminderLabel.className = "month-end-reminder";
-    const reminderCheckbox = document.createElement("input");
-    reminderCheckbox.type = "checkbox";
-    const reminderText = document.createElement("span");
-    reminderText.textContent = "Sparkonto Überschuss überweisen – am letzten Tag des Monats um 09:00 Uhr";
-    reminderLabel.append(reminderCheckbox, reminderText);
-    editor.appendChild(reminderLabel);
-
-    try {
-        const settings = await loadCalendarSettings();
-        reminderCheckbox.checked = settings?.month_end_savings_reminder === true;
-    } catch (error) {
-        console.log("Kalender-Einstellung noch nicht geladen:", error.message);
-    }
-
-    reminderCheckbox.addEventListener("change", async () => {
-        reminderCheckbox.disabled = true;
-        try {
-            await saveMonthEndSavingsReminder(reminderCheckbox.checked);
-        } catch (error) {
-            console.error("Monatsende-Erinnerung konnte nicht gespeichert werden:", error);
-            reminderCheckbox.checked = !reminderCheckbox.checked;
-        } finally {
-            reminderCheckbox.disabled = false;
-        }
-    });
-
-    const balanceReminderLabel = document.createElement("label");
-    balanceReminderLabel.className = "month-end-reminder";
-    const balanceReminderCheckbox = document.createElement("input");
-    balanceReminderCheckbox.type = "checkbox";
-    const balanceReminderText = document.createElement("span");
-    balanceReminderText.textContent = "Monatsabgleich ausführen – am 02. des Monats um 09:00 Uhr";
-    balanceReminderLabel.append(balanceReminderCheckbox, balanceReminderText);
-    editor.appendChild(balanceReminderLabel);
-
-    try {
-        const settings = await loadCalendarSettings();
-        balanceReminderCheckbox.checked = settings?.month_start_balance_reminder === true;
-    } catch (error) {
-        console.log("Monatsabgleich-Einstellung noch nicht geladen:", error.message);
-    }
-
-    balanceReminderCheckbox.addEventListener("change", async () => {
-        balanceReminderCheckbox.disabled = true;
-        try {
-            await saveMonthStartBalanceReminder(balanceReminderCheckbox.checked);
-        } catch (error) {
-            console.error("Monatsabgleich-Erinnerung konnte nicht gespeichert werden:", error);
-            balanceReminderCheckbox.checked = !balanceReminderCheckbox.checked;
-        } finally {
-            balanceReminderCheckbox.disabled = false;
-        }
-    });
-
+import { initRoutineEditor } from './routine-editor.js?v=1.122';
+import { loadCalendarSettings,saveMonthEndSavingsReminder,saveMonthStartBalanceReminder } from '../data/calendar-settings-data.js?v=1.30';
+import {watchView,messageNode,currentOwner} from '../utils/view-state.js?v=1.122';
+export function initCalendar(){const view=document.querySelector('[data-view="calendar-edit"]');if(!view)return;
+ watchView('calendar-edit',{load:async context=>{document.getElementById('week-plan-editor')?.remove();const editor=document.createElement('div');editor.id='week-plan-editor';view.append(editor);await initRoutineEditor(editor);if(!context.current())return;
+  const section=document.createElement('section');section.className='ui-settings-card';const title=document.createElement('h3');title.textContent='Monatliche Erinnerungen';section.append(title);editor.append(section);
+  async function load(){messageNode(section,'Erinnerungseinstellungen werden geladen …');try{const settings=await loadCalendarSettings();if(!context.current())return;section.replaceChildren(title);
+   for(const [key,text,write] of [['month_end_savings_reminder','Sparkonto: Überschuss überweisen – letzter Tag des Monats, 09:00 Uhr',saveMonthEndSavingsReminder],['month_start_balance_reminder','Monatsabgleich – 2. des Monats, 09:00 Uhr',saveMonthStartBalanceReminder]]){const label=document.createElement('label');label.className='month-end-reminder';const input=document.createElement('input');input.type='checkbox';input.checked=settings?.[key]===true;const span=document.createElement('span');span.textContent=text;label.append(input,span);section.append(label);const feedback=document.createElement('p');feedback.setAttribute('role','status');feedback.className='ui-muted';section.append(feedback);
+    input.addEventListener('change',async()=>{if(input.disabled)return;const value=input.checked,owner=currentOwner();input.disabled=true;feedback.textContent='Speichert …';try{await write(value);if(context.current()&&owner===currentOwner())feedback.textContent='Gespeichert.';}catch{if(context.current()){input.checked=!value;feedback.textContent='Speichern fehlgeschlagen. Die bisherige Einstellung bleibt erhalten.';}}finally{if(context.current())input.disabled=false;}});
+   }
+  }catch{if(context.current())messageNode(section,'Erinnerungseinstellungen konnten nicht geladen werden.',{error:true,retry:load});}}
+  await load();},clear:()=>document.getElementById('week-plan-editor')?.remove()});
 }

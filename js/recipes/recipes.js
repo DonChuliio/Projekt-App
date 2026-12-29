@@ -62,7 +62,7 @@ async function createBringExport(name, items) {
     });
 
     if (!response.ok) {
-        throw new Error(await response.text());
+        throw new Error("Export konnte nicht vorbereitet werden. Bitte erneut versuchen.");
     }
 
     const row = (await response.json())[0];
@@ -132,7 +132,7 @@ export async function renderRecipes() {
     const list = document.getElementById("recipes-list");
     if (!list) return;
 
-    list.innerHTML = "";
+    list.innerHTML = '<p role="status">Rezepte werden geladen …</p>';
 
     const generation=++recipeGeneration,owner=getSession()?.user?.id;
     try {
@@ -143,11 +143,11 @@ export async function renderRecipes() {
         renderRecipeList();
     } catch (error) {
         if(generation!==recipeGeneration||owner!==getSession()?.user?.id)return;
-        console.error("Rezepte konnten nicht geladen werden:", error);
+        list.replaceChildren();
         const message = document.createElement("p");
         message.className = "recipes-empty";
         message.textContent = "Rezepte konnten nicht geladen werden.";
-        list.appendChild(message);
+        list.appendChild(message);const retry=document.createElement("button");retry.type="button";retry.textContent="Erneut versuchen";retry.onclick=renderRecipes;list.append(retry);
     }
 }
 
@@ -166,6 +166,7 @@ function openRecipeMenu(recipe) {
     const view = document.createElement("button");
     view.type = "button";
     view.textContent = "Anzeigen";
+    view.dataset.uiIntent="primary";
     view.onclick = () => openRecipeView(recipe);
 
     const edit = document.createElement("button");
@@ -206,7 +207,7 @@ function openRecipeMenu(recipe) {
     const nutrition=document.createElement('button');nutrition.type='button';nutrition.textContent='Nährwerte ermitteln';nutrition.onclick=()=>{removeRecipeDialogs();openNutrition(recipe);};
     dialog.append(title, text, view, edit, nutrition, bring, remove, cancel);
     overlay.appendChild(dialog);
-    document.body.appendChild(overlay);
+    (document.getElementById('app')||document.body).appendChild(overlay);
 }
 
 async function openRecipeView(recipe) {
@@ -248,15 +249,8 @@ async function openRecipeView(recipe) {
     description.textContent = recipe.description?.trim() || "Keine Beschreibung.";
     descriptionSection.append(descriptionTitle, description);
 
-    const close = document.createElement("button");
-    close.type = "button";
-    close.className = "packlist-dialog-cancel";
-    close.textContent = "Zurück zu den Rezepten";
-    close.onclick = () => showView("red-folder");
-
     dialog.append(title, ingredientsSection, descriptionSection);
     appendNutritionSection(dialog,recipe,()=>openNutrition(recipe));
-    dialog.append(close);
 }
 
 function openRecipeEditor(recipe = null) {
@@ -451,7 +445,7 @@ function openRecipeExport(recipe) {
     actions.append(count, confirm, cancel);
     dialog.append(title, text, section, actions);
     overlay.appendChild(dialog);
-    document.body.appendChild(overlay);
+    (document.getElementById('app')||document.body).appendChild(overlay);
     updateCount();
 }
 

@@ -1,6 +1,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const path=require('node:path'),root=path.join(__dirname,'..');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
+const {Node}=require('./helpers/game-dom.cjs');
 const html=read('index.html'),dashboard=html.split('data-view="dashboard"')[1].split('data-view="games"')[0];
 const expected=[['notes','Notizen'],['planner','Planer'],['packlists','Packlisten'],['finances','Finanzen'],['documents','Dokumente'],['hobby','Hobby'],['games','Spiele']];
 const tiles=[...dashboard.matchAll(/<button type="button" class="tile" data-tile="([^"]+)">([\s\S]*?)<\/button>/g)];
@@ -35,10 +36,11 @@ assert.equal(projection.total,projection.trade+projection.taures+projection.liss
 assert.ok(!model.valid({...v,reserveMonthly:-1}));assert.ok(!model.valid({...v,reserveStart:Infinity}));assert.ok(!model.valid({...v,months:12}));
 const classes=()=>{const s=new Set(['hidden']);return {add:x=>s.add(x),remove:x=>s.delete(x),contains:x=>s.has(x)}};
 function controller(saved){
- const elements={};for(const id of [...html.matchAll(/id="(saving-[^"]+)"/g)].map(m=>m[1]))elements[id]={value:'',textContent:'',classList:classes(),addEventListener(_,fn){this.input=fn}};
- const timers=[],writes=[];
- const context={document:{getElementById:id=>elements[id]},...model,Intl,Number,Object,clearTimeout(){},setTimeout:fn=>{timers.push(fn);return timers.length},loadSavingsCalculation:async()=>saved,saveSavingsCalculation:async row=>writes.push(row)};
- vm.runInNewContext(read('js/finances/savings-calculator.js').replace(/^import[^\n]*\n/gm,'').replace('export function','function')+'\ninitSavingsCalculator();',context);
+ const elements={},view=new Node('section');for(const id of [...html.matchAll(/id="(saving-[^"]+)"/g)].map(m=>m[1])){const n=new Node('input');n.value='';n.classList.add('hidden');n.input=()=>n.emit('input');elements[id]=n;view.append(n);}
+ const timers=[],writes=[],events={};
+ const context={document:{getElementById:id=>elements[id],querySelector:()=>view,createElement:t=>new Node(t),addEventListener:(k,f)=>events[k]=f},window:{addEventListener(){}},getSession:()=>({user:{id:'synthetic'}}),MutationObserver:class{observe(){}},...model,Intl,Number,Object,clearTimeout(){},setTimeout:fn=>{timers.push(fn);return timers.length},loadSavingsCalculation:async()=>saved,saveSavingsCalculation:async row=>writes.push(row)};
+ vm.createContext(context);vm.runInContext(read('js/utils/view-state.js').replace(/^import[^\n]*\n/gm,'').replace(/export /g,''),context);
+ vm.runInContext(read('js/finances/savings-calculator.js').replace(/^import[^\n]*\n/gm,'').replace('export function','function')+'\ninitSavingsCalculator();',context);
  return {elements,timers,writes};
 }
 (async()=>{
@@ -49,8 +51,9 @@ function controller(saved){
  c.elements['saving-reserve-monthly'].value='125';c.elements['saving-reserve-monthly'].input();await c.timers.at(-1)();assert.equal(c.writes.at(-1).reserveMonthly,125);assert.equal(c.writes.at(-1).tradeStart,1000);
  const again=controller({...saved,reserve_monthly:125});await new Promise(setImmediate);assert.equal(again.elements['saving-reserve-monthly'].value,125);assert.match(again.elements['saving-reserve-summary'].textContent,/125,00/);
  c.elements['saving-reserve-start'].value='-1';c.elements['saving-reserve-start'].input();await c.timers.at(-1)();assert.equal(c.writes.length,1);assert.ok(c.elements['saving-results'].classList.contains('hidden'));
- const requests=[],data={SUPABASE_URL:'https://example.invalid',SUPABASE_KEY:'public-test-key',getValidAccessToken:async()=> 'synthetic-token',fetch:async(url,options)=>{requests.push({url,options});return {ok:true,json:async()=>[saved]}}};
- vm.runInNewContext(read('js/data/savings-calculation-data.js').replace(/^import[^\n]*\n/gm,'').replace(/export /g,'')+'\nObject.assign(out,{loadSavingsCalculation,saveSavingsCalculation});',{...data,out:data});
+ const requests=[],data={SUPABASE_URL:'https://example.invalid',SUPABASE_KEY:'public-test-key',getValidAccessToken:async()=> 'synthetic-token',getSession:()=>({user:{id:'synthetic'}}),AbortSignal,fetch:async(url,options)=>{requests.push({url,options});return {ok:true,json:async()=>[saved]}}};
+ vm.createContext(data);vm.runInContext(read('js/data/client.js').replace(/^import[^\n]*\n/gm,'').replace(/export /g,''),data);
+ vm.runInContext(read('js/data/savings-calculation-data.js').replace(/^import[^\n]*\n/gm,'').replace(/export /g,'')+'\nObject.assign(out,{loadSavingsCalculation,saveSavingsCalculation});',Object.assign(data,{out:data}));
  assert.equal((await data.loadSavingsCalculation()).reserve_start,3000);await data.saveSavingsCalculation(v);
  assert.match(requests[0].url,/reserve_start,reserve_monthly/);assert.equal(requests[1].options.headers.Authorization,'Bearer synthetic-token');
  assert.equal(JSON.parse(requests[1].options.body).reserve_monthly,100);assert.match(requests[1].url,/on_conflict=user_id/);

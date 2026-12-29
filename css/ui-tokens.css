@@ -1,0 +1,12 @@
+/* Dock's existing dark palette, now shared by administrative app views. */
+:root {
+ --ui-bg:#121212;--ui-surface:#1e1e1e;--ui-surface-hover:#262626;
+ --ui-border:#454545;--ui-text:#eaeaea;--ui-muted:#afb4ba;
+ --ui-primary:#2bb0a6;--ui-primary-hover:#35c5ba;--ui-on-primary:#071513;
+ --ui-danger:#ff766e;--ui-on-danger:#220706;--ui-success:#77d6a1;
+ --ui-focus:#a0e9e3;--ui-disabled:#b7bbc0;
+ --ui-font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ --ui-text-sm:.9rem;--ui-text-base:1rem;--ui-title:1.55rem;
+ --ui-space-1:4px;--ui-space-2:8px;--ui-space-3:12px;--ui-space-4:16px;--ui-space-6:24px;
+ --ui-radius:10px;--ui-card-radius:14px;--ui-form-width:680px;--ui-hit:44px;
+}

@@ -1,3 +1,4 @@
+import {appendGameList} from './list-ui.js?v=1.122';
 import { imposterStats } from './stats.js?v=1.104';
 export function mountImposterAdmin({root,view,manageGame,manageWeights,isActive,identity,onExit,listExtra=null,observe=true}){
  if(!root||!view)return;let destroyed=false;
@@ -17,11 +18,11 @@ export function mountImposterAdmin({root,view,manageGame,manageWeights,isActive,
  const field=(form,label,value='',type='text')=>{const wrap=el('label'),input=el('input');input.type=type;input.value=value;input.maxLength=type==='text'?200:100;wrap.append(el('span',label),input);form.append(wrap);return input;};
 
  function confirm(text,action,target=root){root.querySelector('.game-confirm')?.remove();const box=el('section',undefined,'game-confirm');box.append(el('p',text),button('Bestätigen',()=>run(action,target)),button('Abbrechen',()=>box.remove()));if(target===root)target.prepend(box);else target.append(box);box.scrollIntoView?.({block:'nearest',behavior:'smooth'});}
- async function load(){const generation=epoch,serial=++loadSerial,owner=identity();if(!active())return;
+ async function load(){const generation=epoch,serial=++loadSerial,owner=identity();if(!active())return;if(!root.children.length)root.append(el('p','Spiele werden geladen …','ui-loading'));
   if(!gameId){const games=await manageGame('list');if(!active()||generation!==epoch||serial!==loadSerial||owner!==identity())return;screen='list';root.replaceChildren();root.append(el('h3','Spiel erstellen'));
    const create=el('form',undefined,'game-create-form'),name=field(create,'Spielname');name.maxLength=100;name.required=true;const submit=el('button','Spiel erstellen');submit.type='submit';create.append(submit);create.addEventListener('submit',e=>{e.preventDefault();if(name.value.trim())run(async()=>{gameId=(await manageGame('create',null,{name:name.value.trim()})).id;screen='game';playersReturn='list';});});root.append(create);
    listExtra?.(root,()=>active()&&generation===epoch&&serial===loadSerial&&!gameId);
-   if(games.length){root.append(el('h3','Meine Spiele'));const list=el('div',undefined,'game-list');for(const g of games){const b=button(g.name+(g.state==='ended'?' · Beendet':g.state==='active'?' · Läuft':' · Einrichtung'),()=>run(async()=>{gameId=g.id;screen='open';}));if(g.state==='ended')b.className='game-ended';list.append(b);}root.append(list);}return;
+   appendGameList(root,games,g=>run(async()=>{gameId=g.id;screen='open';}));return;
   }
   const next=await manageGame('view',gameId);if(next.game.state==='active')next.weights=await manageWeights(gameId);if(!active()||generation!==epoch||serial!==loadSerial||owner!==identity())return;data=next;if(screen==='open')screen='game';redraw();
  }
@@ -43,7 +44,7 @@ export function mountImposterAdmin({root,view,manageGame,manageWeights,isActive,
   if(data.weights?.blocked)root.append(el('p','Die nächste Runde ist blockiert: Zu wenige Spieler haben ein positives Auswahlgewicht.'),button('Auswahlgewichte zurücksetzen',()=>confirm('Nur die Auswahlgewichte zurücksetzen und die nächste Runde starten? Die Statistiken bleiben erhalten.',()=>manageWeights(gameId,true))));
   const removeGame=()=>run(async()=>{await manageGame('delete',gameId);gameId=null;data=null;screen='list';expanded.clear();});
 
-  if(g.state==='active'&&g.token){const url=new URL('imposter.html',location.href);url.searchParams.set('game',g.token);const link=el('input');link.readOnly=true;link.value=url.href;link.setAttribute('aria-label','Gruppenlink');root.append(link);const share=el('div',undefined,'game-actions');share.append(button('Link kopieren',async()=>{try{await navigator.clipboard.writeText(url.href);status('Link kopiert.',root,false,true);}catch{link.focus();link.select();status('Bitte markierten Link kopieren.');}}));root.append(share);}
+  if(g.state==='active'&&g.token){const url=new URL('imposter.html',location.href);url.searchParams.set('game',g.token);const link=el('input');link.readOnly=true;link.value=url.href;link.setAttribute('aria-label','Spieler-Link');root.append(el('p','Spieler-Link · Teilnahme an diesem Spiel','ui-muted'));root.append(link);const share=el('div',undefined,'game-actions');share.append(button('Link kopieren',async()=>{try{await navigator.clipboard.writeText(url.href);status('Link kopiert.',root,false,true);}catch{link.focus();link.select();status('Bitte markierten Link kopieren.');}}));root.append(share);}
   if(g.state==='active'){const players=fold(`Spieler (${people.length})`,'players');drawPlayers(players);root.append(players);}
   if(g.state==='draft'){
    drawPlayers();

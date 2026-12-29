@@ -1,21 +1,25 @@
-import { loadPlannerText, savePlannerText } from "../data/planner-text-data.js?v=1.09";
-
-export function initPlannerTexts() {
-    for (const field of document.querySelectorAll(".simple-note-field")) {
-        const key = field.dataset.textKey;
-
-        loadPlannerText(key)
-            .then(row => {
-                field.value = row?.content || "";
-            })
-            .catch(error => console.log("Planner-Text noch nicht geladen:", error.message));
-
-        field.onchange = async () => {
-            try {
-                await savePlannerText(key, field.value);
-            } catch (error) {
-                console.error("Planner-Text konnte nicht gespeichert werden:", error);
-            }
-        };
-    }
+import {loadNoteSections,saveNoteSection,deleteNoteSection,saveSectionText} from '../data/planner-text-data.js?v=1.122';
+import {showView} from '../router.js';
+import {watchView,currentOwner,messageNode} from '../utils/view-state.js?v=1.122';
+import {el,button,field,navTile,status} from '../ui/components.js?v=1.122';
+import {autosave} from '../ui/autosave.js?v=1.122';
+export function initPlannerTexts(){
+ const content=document.getElementById('named-note-content'),editor=document.getElementById('note-category-edit-content');if(!content||!editor)return;
+ const lists={},cache=new Map();let area='wishes',editing=false,busy=false,activeRow=null,activeControl=null,opening=0;
+ for(const name of ['wishes','recommendations']){const root=document.getElementById(name+'-content');if(!root)continue;const state={root,rows:[],managing:false,watch:null};lists[name]=state;
+  async function load(context){messageNode(root,'Kacheln werden geladen …');try{const rows=await loadNoteSections(name);if(!context.current())return;state.rows=rows;draw(name);}catch{if(context.current())messageNode(root,'Kacheln konnten nicht geladen werden.',{error:true,retry:()=>state.watch.refresh()});}}
+  state.watch=watchView(name,{load,clear:()=>{state.rows=[];state.managing=false;root.replaceChildren();cache.clear();activeControl?.dispose();activeControl=null;}});
+ }
+ function draw(name){const state=lists[name],root=state.root;root.replaceChildren();const actions=el('div',undefined,'ui-actions');actions.append(button('Neue Kachel',()=>category(name,null),{intent:'primary'}),button(state.managing?'Verwaltung beenden':'Kacheln verwalten',()=>{state.managing=!state.managing;draw(name);},{iconName:'settings'}));root.append(actions);if(!state.rows.length)root.append(el('p','Noch keine Kacheln. Lege eine eigene Kachel an.','ui-muted'));
+  const grid=el('div',undefined,'ui-nav-grid');for(const row of state.rows){const box=el('div');box.append(navTile(row.title,name==='wishes'?'heart':'star',()=>open(name,row)));if(state.managing){const controls=el('div',undefined,'ui-actions');controls.append(button(row.title+' bearbeiten',()=>category(name,row),{iconName:'edit',iconOnly:true}),button(row.title+' löschen',()=>confirmDelete(name,row),{iconName:'trash',iconOnly:true,intent:'danger'}));box.append(controls);}grid.append(box);}root.append(grid);
+ }
+ async function open(name,row){const version=++opening,owner=currentOwner();await activeControl?.flush();if(version!==opening||owner!==currentOwner())return;area=name;activeRow=row;activeControl?.dispose();showView('named-note');document.getElementById('named-note-title').textContent=row.title;content.replaceChildren();const input=el('textarea');input.setAttribute('aria-label',row.title);input.value=cache.get(String(row.id))??row.content;const feedback=el('p','Änderungen werden automatisch gespeichert.','ui-muted');feedback.setAttribute('role','status');content.append(input,feedback);input.addEventListener('input',()=>cache.set(String(row.id),input.value));const retry=button('Erneut speichern',()=>activeControl.flush());retry.hidden=true;activeControl=autosave({input,feedback,retry,initialDirty:cache.has(String(row.id)),save:value=>saveSectionText(row.id,value),onSaved:(_saved,value)=>{row.content=value;if(cache.get(String(row.id))===value)cache.delete(String(row.id));}});content.append(retry);}
+ function back(){if(busy)return;activeControl?.flush();showView(area);}
+ document.getElementById('named-note-back').addEventListener('click',back);document.getElementById('note-category-edit-back').addEventListener('click',back);
+ function category(name,row){area=name;editing=row;showView('note-category-edit');document.getElementById('note-category-edit-title').textContent=row?'Kachel bearbeiten':'Neue Kachel';editor.replaceChildren();const form=el('form'),input=field(form,'Kachelname',{value:row?.title||'',required:true});input.maxLength=80;const actions=el('div',undefined,'ui-actions'),save=button('Speichern',null,{intent:'primary'});save.type='submit';actions.append(save,button('Abbrechen',back));form.append(actions);editor.append(form);input.focus();
+  form.addEventListener('submit',async e=>{e.preventDefault();if(busy)return;const title=input.value.trim();if(!title)return;if(lists[name].rows.some(r=>r.id!==row?.id&&r.title.toLocaleLowerCase('de')===title.toLocaleLowerCase('de'))){status(form,'Dieser Name ist in diesem Bereich schon vergeben.',{error:true});input.setAttribute('aria-invalid','true');return;}busy=true;const owner=currentOwner();form.querySelectorAll('button,input').forEach(n=>n.disabled=true);status(form,'Speichert …');try{await saveNoteSection(name,title,row?.id);if(owner!==currentOwner())return;showView(name);lists[name].watch.refresh();}catch{if(owner===currentOwner())status(form,'Speichern fehlgeschlagen. Eingaben bleiben erhalten; Name gegebenenfalls bereits vergeben.',{error:true});}finally{busy=false;form.querySelectorAll('button,input').forEach(n=>n.disabled=false);}});
+ }
+ function confirmDelete(name,row){const root=lists[name].root;root.querySelector('.ui-confirm')?.remove();const confirm=el('section',undefined,'ui-confirm');confirm.append(el('h3','Kachel löschen'),el('p',(row.content?.trim()?'Diese Kachel enthält Text. ':'')+'„'+row.title+'“ und den zugehörigen Text wirklich löschen?'),button('Löschen bestätigen',async()=>{if(busy)return;busy=true;const owner=currentOwner();try{await deleteNoteSection(name,row.id);if(owner!==currentOwner())return;cache.delete(String(row.id));lists[name].rows=lists[name].rows.filter(r=>r.id!==row.id);draw(name);}catch{if(owner===currentOwner())status(confirm,'Löschen fehlgeschlagen. Die Kachel bleibt erhalten.',{error:true});}finally{busy=false;}},{intent:'danger'}),button('Abbrechen',()=>confirm.remove()));root.prepend(confirm);}
+ new MutationObserver(()=>{if(document.querySelector('[data-view="named-note"]').classList.contains('hidden'))activeControl?.flush();}).observe(document.querySelector('[data-view="named-note"]'),{attributes:true,attributeFilter:['class']});
+ document.addEventListener('dock:auth-changed',()=>{activeControl?.dispose();activeControl=null;activeRow=null;cache.clear();content.replaceChildren();editor.replaceChildren();busy=false;});
 }

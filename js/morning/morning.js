@@ -143,6 +143,7 @@ export async function maybeShowMorning({manual=false}={}) {
 }
 
 export function initMorning() {
+    document.getElementById("dashboard-morning-open")?.addEventListener("click", () => maybeShowMorning({manual:true}));
     document.getElementById("settings-morning-open")?.addEventListener("click", () => maybeShowMorning({manual:true}));
     document.getElementById("morning-birthday-open")?.addEventListener("click", () => { generation++; showView("birthdays"); });
     document.getElementById("morning-reminder-open")?.addEventListener("click", () => { generation++; showView("reminders"); });

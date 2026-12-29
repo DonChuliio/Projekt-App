@@ -34,6 +34,7 @@
          CSS
          ================================================== -->
 
+    <link rel="stylesheet" href="css/ui-tokens.css?v=1.122">
     <link
         rel="stylesheet"
         href="style.css?v=1.121"
@@ -52,7 +53,7 @@
     <link rel="stylesheet" href="js/reminders/reminders.css?v=1.121">
     <link rel="stylesheet" href="js/birthdays/birthdays.css?v=1.121">
     <link rel="stylesheet" href="js/recipes/nutrition.css?v=1.121">
-<link rel="stylesheet" href="js/games/buzzer.css?v=1.121"><link rel="stylesheet" href="js/features/features.css?v=1.121"></head>
+<link rel="stylesheet" href="js/games/buzzer.css?v=1.121"><link rel="stylesheet" href="js/features/features.css?v=1.121"><link rel="stylesheet" href="css/ui-components.css?v=1.122"></head>
 
 
 <body>
@@ -118,14 +119,8 @@
     <div class="dashboard-title">
 
         <h1>Home</h1>
-
-        <span
-            id="app-version"
-            class="app-version"
-        >
-            v?
-        </span>
         <button id="open-pocket-money" class="quick-money-button" aria-label="Taschengeld" title="Taschengeld">€</button>
+        <button id="dashboard-morning-open" type="button" class="quick-morning-button" aria-label="Morgenansicht" title="Morgenansicht"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg><span>Morgenansicht</span></button>
         <button id="open-quick-note" class="quick-note-button" aria-label="Neue Notiz" title="Neue Notiz"><span class="quick-note-pencil" aria-hidden="true"></span></button>
 
         <button
@@ -193,16 +188,16 @@
         <div id="imposter-content" class="game-module"></div>
     </div>
 
-    <div data-view="buzzer" class="hidden"><button class="back-button" data-view-back="games">Zurück</button><h2>Buzzer</h2><div id="buzzer-content" class="game-module"></div></div>
+    <div data-view="buzzer" class="hidden"><button class="back-button" data-view-back="games" data-buzzer-navigation>Zurück</button><h2>Buzzer</h2><div id="buzzer-content" class="game-module"></div></div>
     <div data-view="planner" class="hidden">
         <button class="back-button" data-view-back="dashboard">Zurück</button>
         <h2>Planer</h2>
         <div class="tiles">
-            <div class="tile" data-tile="todo">To-Do</div>
-            <div class="tile" data-tile="calendar-edit">Routinen</div>
-            <div class="tile" data-tile="reminders">Erinnerungen</div>
-            <div class="tile" data-tile="birthdays">Geburtstage</div>
-            <div class="tile" data-tile="worktime">Arbeitszeiterfassung</div>
+            <button type="button" class="tile" data-tile="todo">To-Do</button>
+            <button type="button" class="tile" data-tile="calendar-edit">Routinen</button>
+            <button type="button" class="tile" data-tile="reminders">Erinnerungen</button>
+            <button type="button" class="tile" data-tile="birthdays">Geburtstage</button>
+            <button type="button" class="tile" data-tile="worktime">Arbeitszeiterfassung</button>
         </div>
     </div>
 
@@ -217,7 +212,7 @@
     <div data-view="reminders" class="hidden"><button id="reminders-back" class="back-button" data-view-back="planner" data-reminder-navigation>Zurück</button><h2>Erinnerungen</h2><div id="reminders-content" class="reminder-module"></div></div>
     <div data-view="reminder-archive" class="hidden"><button id="reminder-archive-back" class="back-button" data-view-back="reminders" data-reminder-navigation>Zurück</button><h2>Erinnerungsarchiv</h2><div id="reminder-archive-content" class="reminder-module"></div></div>
     <div data-view="reminder-detail" class="hidden"><button id="reminder-detail-back" class="back-button" data-view-back="reminders" data-reminder-navigation>Zurück</button><h2>Erinnerung</h2><div id="reminder-detail-content" class="reminder-module"></div></div>
-    <div data-view="reminder-edit" class="hidden"><button id="reminder-edit-back" class="back-button" data-view-back="reminders" data-reminder-navigation>Zurück</button><h2>Erinnerung bearbeiten</h2><div id="reminder-edit-content" class="reminder-module"></div></div>
+    <div data-view="reminder-edit" class="hidden"><button id="reminder-edit-back" class="back-button" data-view-back="reminders" data-reminder-navigation>Zurück</button><h2 id="reminder-edit-title">Erinnerung bearbeiten</h2><div id="reminder-edit-content" class="reminder-module"></div></div>
 
     <div data-view="worktime" class="hidden"><button class="back-button" data-view-back="planner" data-feature-navigation>Zurück</button><h2>Arbeitszeiterfassung</h2><div id="worktime-content" class="feature-module"></div></div>
     <div data-view="birthdays" class="hidden"><button class="back-button" data-view-back="planner">Zurück</button><h2>Geburtstage</h2><div id="birthdays-content" class="birthday-module"></div></div>
@@ -240,7 +235,7 @@
         <p id="morning-reminder-status" class="morning-status" role="status"></p><section id="morning-reminder-section" class="morning-section" aria-labelledby="morning-reminder-title" hidden><h3 id="morning-reminder-title">Anstehende Erinnerungen</h3><div id="morning-reminder-list" aria-live="polite"></div><button id="morning-reminder-open" type="button">Zu den Erinnerungen</button></section>
         <p id="morning-birthday-status" class="morning-status" role="status"></p>
         <section id="morning-birthday-section" class="morning-section" aria-labelledby="morning-birthday-title" hidden><h3 id="morning-birthday-title">Anstehende Geburtstage</h3><div id="morning-birthday-list" aria-live="polite"></div><button id="morning-birthday-open" type="button">Zu den Geburtstagen</button></section>
-        <button id="morning-dashboard" type="button">Weiter zum Dashboard</button>
+        <div class="morning-footer"><button id="morning-dashboard" type="button" data-ui-intent="primary">Weiter zum Dashboard</button></div>
     </div>
 
     <div data-view="red-folder" class="hidden">
@@ -295,11 +290,11 @@
                 Aquaristik
             </div>
 
-            <div class="tile" data-tile="mtg">MTG</div>
+            <button type="button" class="tile" data-tile="mtg">MTG</button>
 
-            <div class="tile" data-tile="fishing">Angeln</div>
+            <button type="button" class="tile" data-tile="fishing">Angeln</button>
 
-            <div class="tile" data-tile="fitness">Fitness</div>
+            <button type="button" class="tile" data-tile="fitness">Fitness</button>
 
         </div>
 
@@ -349,9 +344,9 @@
         <button class="back-button" data-view-back="dashboard">Zurück</button>
         <h2>Finanzen</h2>
         <div class="tiles">
-            <div class="tile" data-tile="saving">Sparen</div>
-            <div class="tile" data-tile="expenses">Ausgaben</div>
-            <div class="tile" data-tile="house-calculator">Hausrechner</div>
+            <button type="button" class="tile" data-tile="saving">Sparen</button>
+            <button type="button" class="tile" data-tile="expenses">Ausgaben</button>
+            <button type="button" class="tile" data-tile="house-calculator">Hausrechner</button>
         </div>
     </div>
 
@@ -401,9 +396,9 @@
         <button class="back-button" data-view-back="finances">Zurück</button>
         <h2>Ausgaben</h2>
         <div class="tiles">
-            <div class="tile" data-tile="recurring-transactions">Wiederkehrendes</div>
-            <div class="tile" data-tile="expenses-overview">Übersicht</div>
-            <div class="tile" data-tile="pocket-money">Taschengeld</div>
+            <button type="button" class="tile" data-tile="recurring-transactions">Wiederkehrendes</button>
+            <button type="button" class="tile" data-tile="expenses-overview">Übersicht</button>
+            <button type="button" class="tile" data-tile="pocket-money">Taschengeld</button>
         </div>
     </div>
 
@@ -482,36 +477,15 @@
          WÜNSCHE
          ================================================== -->
 
-    <div data-view="wishes" class="hidden">
-        <button class="back-button" data-view-back="notes">Zurück</button>
-        <h2>Wünsche</h2>
-        <div class="tiles">
-            <div class="tile" data-tile="wishes-me">Ich</div>
-            <div class="tile" data-tile="wishes-lissy">Lissy</div>
-            <div class="tile" data-tile="wishes-family">Family</div>
-            <div class="tile" data-tile="wishes-boys">Jungs</div>
-        </div>
-    </div>
+    <div data-view="wishes" class="hidden"><button class="back-button" data-view-back="notes">Zurück</button><h2>Wünsche</h2><div id="wishes-content"></div></div>
 
-    <div data-view="wishes-me" class="hidden">
-        <button class="back-button" data-view-back="wishes">Zurück</button>
-        <h2>Wünsche – Ich</h2>
-        <textarea class="simple-note-field" data-text-key="wishes-me" placeholder="Hier schreiben..."></textarea>
-    </div>
-
-    <div data-view="wishes-lissy" class="hidden">
+<div data-view="wishes-lissy" class="hidden">
         <button class="back-button" data-view-back="wishes">Zurück</button>
         <h2>Wünsche – Lissy</h2>
         <textarea class="simple-note-field" data-text-key="wishes-lissy" placeholder="Hier schreiben..."></textarea>
     </div>
 
-    <div data-view="wishes-family" class="hidden">
-        <button class="back-button" data-view-back="wishes">Zurück</button>
-        <h2>Wünsche – Family</h2>
-        <textarea class="simple-note-field" data-text-key="wishes-family" placeholder="Hier schreiben..."></textarea>
-    </div>
-
-    <div data-view="wishes-boys" class="hidden">
+<div data-view="wishes-boys" class="hidden">
         <button class="back-button" data-view-back="wishes">Zurück</button>
         <h2>Wünsche – Jungs</h2>
         <textarea class="simple-note-field" data-text-key="wishes-boys" placeholder="Hier schreiben..."></textarea>
@@ -521,22 +495,9 @@
          EMPFEHLUNGEN
          ================================================== -->
 
-    <div data-view="recommendations" class="hidden">
-        <button class="back-button" data-view-back="notes">Zurück</button>
-        <h2>Empfehlungen</h2>
-        <div class="tiles">
-            <div class="tile" data-tile="movies-series">Filme / Serien</div>
-            <div class="tile" data-tile="recommendations-other">Sonstiges</div>
-        </div>
-    </div>
+    <div data-view="recommendations" class="hidden"><button class="back-button" data-view-back="notes">Zurück</button><h2>Empfehlungen</h2><div id="recommendations-content"></div></div>
 
-    <div data-view="movies-series" class="hidden">
-        <button class="back-button" data-view-back="recommendations">Zurück</button>
-        <h2>Filme / Serien</h2>
-        <textarea class="simple-note-field" data-text-key="movies-series" placeholder="Hier schreiben..."></textarea>
-    </div>
-
-    <div data-view="recommendations-other" class="hidden">
+<div data-view="recommendations-other" class="hidden">
         <button class="back-button" data-view-back="recommendations">Zurück</button>
         <h2>Sonstiges</h2>
         <textarea class="simple-note-field" data-text-key="recommendations-other" placeholder="Hier schreiben..."></textarea>
@@ -546,9 +507,11 @@
          WEITERE HOBBYS
          ================================================== -->
 
+    <div data-view="named-note" class="hidden"><button id="named-note-back" class="back-button" data-view-back="wishes" data-note-navigation>Zurück</button><h2 id="named-note-title">Notiz</h2><div id="named-note-content"></div></div>
+    <div data-view="note-category-edit" class="hidden"><button id="note-category-edit-back" class="back-button" data-view-back="wishes" data-note-navigation>Zurück</button><h2 id="note-category-edit-title">Kachel</h2><div id="note-category-edit-content"></div></div>
     <div data-view="mtg" class="hidden">
         <button class="back-button" data-view-back="hobby">Zurück</button>
-        <h2>MTG</h2>
+        <h2>MTG</h2><p class="ui-muted">Hier sind noch keine MTG-Funktionen eingerichtet.</p>
     </div>
 
     <div data-view="fishing" class="hidden">
@@ -570,10 +533,10 @@
         <button class="back-button" data-view-back="dashboard">Zurück</button>
         <h2>Notizen</h2>
         <div class="tiles">
-            <div class="tile" data-tile="general-note">Allgemein</div>
-            <div class="tile" data-tile="wishes">Wünsche</div>
-            <div class="tile" data-tile="recommendations">Empfehlungen</div>
-            <div class="tile" data-tile="red-folder">Roter Ordner</div>
+            <button type="button" class="tile" data-tile="general-note">Allgemein</button>
+            <button type="button" class="tile" data-tile="wishes">Wünsche</button>
+            <button type="button" class="tile" data-tile="recommendations">Empfehlungen</button>
+            <button type="button" class="tile" data-tile="red-folder">Roter Ordner</button>
         </div>
     </div>
 
@@ -850,7 +813,7 @@
 
         <section>
             <h3>Konto</h3>
-            <button id="logout-button">
+            <button id="logout-button" data-ui-intent="secondary">
                 Abmelden
             </button>
         </section>
@@ -863,9 +826,10 @@
         <section>
 
             <h3>Benachrichtigungen</h3>
+            <p class="ui-muted">Status dieses Geräts / Browsers</p>
 
 
-            <p id="push-status">
+            <p id="push-status" role="status">
                 Status wird geprüft...
             </p>
 
@@ -875,11 +839,13 @@
             </button>
 
 
-            <button id="push-test">
+            <button id="push-test" disabled title="Der Status dieses Browsers wird noch geprüft.">
                 Test-Benachrichtigung
             </button>
 
         </section>
+
+        <section class="settings-version"><h3>Versionsinfo</h3><p class="ui-muted">Dock <span id="app-version">v?</span></p></section>
 
     </div>
 

@@ -1,0 +1,29 @@
+name: Dock UI review
+on:
+  push:
+    branches: [codex/ui-review-v1122, main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Install isolated browser tools
+        run: |
+          npm install --prefix .ci-tools --no-audit --no-fund --save-exact playwright@1.62.1
+          .ci-tools/node_modules/.bin/playwright install --with-deps chromium webkit
+      - name: Browser acceptance with synthetic API
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/dock-http.log 2>&1 &
+          node tests/browser/ui-review.cjs
+      - name: Unit and regression tests
+        run: node scripts/test.cjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: dock-ui-review
+          path: test-results/
+          retention-days: 7

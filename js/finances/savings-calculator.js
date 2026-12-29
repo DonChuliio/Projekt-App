@@ -1,57 +1,16 @@
-import { loadSavingsCalculation, saveSavingsCalculation } from "../data/savings-calculation-data.js?v=1.69";
-import { PLANS, valid, project } from "./savings-model.js?v=1.69";
-const euro = v => new Intl.NumberFormat("de-DE", { style:"currency", currency:"EUR" }).format(v);
-export function initSavingsCalculator() {
-    const ids = [...PLANS.flatMap(key => [`saving-${key}-start`, `saving-${key}-monthly`]), "saving-return", "saving-years", "saving-months"];
-    const el = Object.fromEntries(ids.map(id => [id, document.getElementById(id)]));
-    const results = document.getElementById("saving-results"), error = document.getElementById("saving-error");
-    if (ids.some(id => !el[id]) || !results || !error) return;
-    let loading = true, timer = null;
-    const values = () => ({ ...Object.fromEntries(PLANS.flatMap(key => [
-        [`${key}Start`, Number(el[`saving-${key}-start`].value)],
-        [`${key}Monthly`, Number(el[`saving-${key}-monthly`].value)]
-    ])), annualReturn:Number(el["saving-return"].value), years:Number(el["saving-years"].value), months:Number(el["saving-months"].value) });
-    const complete = () => ["saving-return", "saving-years", "saving-months"].every(id => el[id].value !== "");
-    function calculate() {
-        const v = values();
-        PLANS.forEach(key => {
-            const start = v[`${key}Start`], monthly = v[`${key}Monthly`];
-            document.getElementById(`saving-${key}-summary`).textContent =
-                Number.isFinite(start) && Number.isFinite(monthly) && start >= 0 && monthly >= 0
-                    ? `Start: ${euro(start)} · Rate: ${euro(monthly)}/Monat` : "Bitte gültige Beträge eingeben.";
-        });
-        error.classList.add("hidden");
-        if (!complete()) { results.classList.add("hidden"); return; }
-        if (!valid(v)) {
-            results.classList.add("hidden"); error.textContent = "Bitte gültige Werte eingeben.";
-            error.classList.remove("hidden"); return;
-        }
-        const amounts = project(v);
-        [...PLANS, "total"].forEach(key => document.getElementById(`saving-${key}-result`).textContent = euro(amounts[key]));
-        results.classList.remove("hidden");
-    }
-    function save() {
-        if (loading) return;
-        clearTimeout(timer);
-        timer = setTimeout(async () => {
-            const v = values();
-            if (!complete() || !valid(v)) return;
-            try { await saveSavingsCalculation(v); }
-            catch { error.textContent = "Sparrechnung konnte nicht gespeichert werden. Bitte erneut versuchen."; error.classList.remove("hidden"); }
-        }, 700);
-    }
-    ids.forEach(id => el[id].addEventListener("input", () => { calculate(); save(); }));
-    calculate();
-    loadSavingsCalculation().then(v => {
-        if (!v) return;
-        PLANS.forEach(key => {
-            el[`saving-${key}-start`].value = v[`${key}_start`] ?? 0;
-            el[`saving-${key}-monthly`].value = v[`${key}_monthly`] ?? 0;
-        });
-        el["saving-return"].value = v.annual_return;
-        el["saving-years"].value = v.years;
-        el["saving-months"].value = v.months ?? 0;
-        calculate();
-    }).catch(() => { error.textContent = "Gespeicherte Sparrechnung konnte nicht geladen werden. Bitte neu laden."; error.classList.remove("hidden"); })
-      .finally(() => loading = false);
+import { loadSavingsCalculation, saveSavingsCalculation } from '../data/savings-calculation-data.js?v=1.69';
+import { PLANS, valid, project } from './savings-model.js?v=1.69';
+import { calculationView } from '../utils/view-state.js?v=1.122';
+const euro=v=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(v);
+export function initSavingsCalculator(){
+ const ids=[...PLANS.flatMap(k=>[`saving-${k}-start`,`saving-${k}-monthly`]),'saving-return','saving-years','saving-months'];
+ const elements=Object.fromEntries(ids.map(id=>[id,document.getElementById(id)])),error=document.getElementById('saving-error'),results=document.getElementById('saving-results');
+ if(ids.some(id=>!elements[id])||!error||!results)return;
+ const read=()=>({...Object.fromEntries(PLANS.flatMap(k=>[[k+'Start',Number(elements[`saving-${k}-start`].value)],[k+'Monthly',Number(elements[`saving-${k}-monthly`].value)]])),annualReturn:Number(elements['saving-return'].value),years:Number(elements['saving-years'].value),months:Number(elements['saving-months'].value)});
+ return calculationView({name:'saving',inputs:ids.map(id=>elements[id]),error,results,load:loadSavingsCalculation,save:saveSavingsCalculation,read,valid,
+  complete:()=>['saving-return','saving-years','saving-months'].every(id=>elements[id].value!==''),
+  clearSummary:text=>PLANS.forEach(k=>document.getElementById(`saving-${k}-summary`).textContent=text),
+  apply:v=>{for(const k of PLANS){elements[`saving-${k}-start`].value=v[k+'_start']??0;elements[`saving-${k}-monthly`].value=v[k+'_monthly']??0;}elements['saving-return'].value=v.annual_return;elements['saving-years'].value=v.years;elements['saving-months'].value=v.months??0;},
+  calculate:v=>{const values=project(v);for(const k of PLANS)document.getElementById(`saving-${k}-summary`).textContent=`Start: ${euro(v[k+'Start'])} · Rate: ${euro(v[k+'Monthly'])}/Monat`;for(const k of [...PLANS,'total'])document.getElementById(`saving-${k}-result`).textContent=euro(values[k]);}
+ });
 }

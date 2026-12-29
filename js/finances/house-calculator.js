@@ -1,14 +1,11 @@
-import { loadHouseCalculation, saveHouseCalculation } from "../data/house-calculation-data.js?v=1.17";
-
-function euro(value) { return new Intl.NumberFormat("de-DE",{style:"currency",currency:"EUR"}).format(value); }
-
-export function initHouseCalculator() {
- const totalInput=document.getElementById("house-total"), equityInput=document.getElementById("house-equity"), interestInput=document.getElementById("loan-interest"), yearsInput=document.getElementById("loan-years"), results=document.getElementById("loan-results"), error=document.getElementById("loan-error");
- if(!totalInput||!equityInput||!interestInput||!yearsInput||!results||!error)return;
- let saveTimer=null, loading=true;
- const getValues=()=>({total:Number(totalInput.value),equity:Number(equityInput.value),interest:Number(interestInput.value),years:Number(yearsInput.value)});
- function calculate(){const v=getValues(); if(!totalInput.value||!equityInput.value||!interestInput.value||!yearsInput.value){results.classList.add("hidden");error.classList.add("hidden");return;} const amount=v.total-v.equity; if(v.total<=0||v.equity<0||v.equity>=v.total||v.interest<0||v.years<=0){results.classList.add("hidden");error.textContent=v.equity>=v.total?"Das Eigenkapital muss kleiner als die Gesamtsumme sein.":"Bitte gültige Werte eingeben.";error.classList.remove("hidden");return;} const months=Math.round(v.years*12), r=v.interest/100/12; const payment=r===0?amount/months:amount*r*Math.pow(1+r,months)/(Math.pow(1+r,months)-1); const firstInterest=amount*r, firstPrincipal=payment-firstInterest, totalPayment=payment*months; document.getElementById("loan-amount-result").textContent=euro(amount);document.getElementById("loan-payment").textContent=euro(payment);document.getElementById("loan-first-interest").textContent=euro(firstInterest);document.getElementById("loan-first-principal").textContent=euro(firstPrincipal);document.getElementById("loan-total-payment").textContent=euro(totalPayment);document.getElementById("loan-total-interest").textContent=euro(totalPayment-amount);error.classList.add("hidden");results.classList.remove("hidden");}
- function scheduleSave(){if(loading)return;clearTimeout(saveTimer);saveTimer=setTimeout(async()=>{const v=getValues();if(!totalInput.value||!equityInput.value||!interestInput.value||!yearsInput.value||v.total<=0||v.equity<0||v.equity>=v.total||v.interest<0||v.years<=0)return;try{await saveHouseCalculation(v);}catch(e){console.error("Hausrechnung konnte nicht automatisch gespeichert werden:",e);}},700);}
- [totalInput,equityInput,interestInput,yearsInput].forEach(input=>input.addEventListener("input",()=>{calculate();scheduleSave();}));
- loadHouseCalculation().then(saved=>{if(!saved)return;totalInput.value=saved.total_amount;equityInput.value=saved.equity;interestInput.value=saved.interest_rate;yearsInput.value=saved.years;calculate();}).catch(e=>console.log("Hausrechnung noch nicht geladen:",e.message)).finally(()=>{loading=false;});
+import { loadHouseCalculation, saveHouseCalculation } from '../data/house-calculation-data.js?v=1.17';
+import { calculationView } from '../utils/view-state.js?v=1.122';
+import { validLoan,projectLoan } from './loan-model.js?v=1.122';
+const euro=v=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(v);
+export function initHouseCalculator(){
+ const ids=['house-total','house-equity','loan-interest','loan-years'],inputs=ids.map(id=>document.getElementById(id)),results=document.getElementById('loan-results'),error=document.getElementById('loan-error');if(inputs.some(n=>!n)||!error||!results)return;
+ const read=()=>Object.fromEntries(['total','equity','interest','years'].map((k,i)=>[k,Number(inputs[i].value)]));
+ return calculationView({name:'house-calculator',inputs,error,results,read,load:loadHouseCalculation,save:saveHouseCalculation,valid:validLoan,complete:()=>inputs.every(n=>n.value!==''),clearSummary:()=>{},apply:v=>['total_amount','equity','interest_rate','years'].forEach((k,i)=>inputs[i].value=v[k]),
+  calculate:v=>{const p=projectLoan(v);for(const [id,key] of [['loan-amount-result','amount'],['loan-payment','payment'],['loan-first-interest','firstInterest'],['loan-first-principal','firstPrincipal'],['loan-total-payment','totalPayment'],['loan-total-interest','totalInterest']])document.getElementById(id).textContent=euro(p[key]);}
+ });
 }

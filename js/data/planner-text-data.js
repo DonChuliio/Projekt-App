@@ -1,41 +1,8 @@
-import { SUPABASE_URL, SUPABASE_KEY } from "../config/supabase.js";
-import { getValidAccessToken } from "../auth/auth.js";
-
-const TABLE_URL = `${SUPABASE_URL}/rest/v1/planner_texts`;
-
-async function createHeaders(prefer = null) {
-    const token = await getValidAccessToken();
-    const headers = {
-        "apikey": SUPABASE_KEY,
-        "Authorization": `Bearer ${token}`,
-        "Content-Type": "application/json"
-    };
-    if (prefer) headers.Prefer = prefer;
-    return headers;
-}
-
-export async function loadPlannerText(pageKey) {
-    const response = await fetch(
-        `${TABLE_URL}?page_key=eq.${encodeURIComponent(pageKey)}&select=id,content,updated_at&limit=1`,
-        { headers: await createHeaders() }
-    );
-    if (!response.ok) throw new Error(`Text konnte nicht geladen werden (${response.status}): ${await response.text()}`);
-    const rows = await response.json();
-    return rows[0] || null;
-}
-
-export async function savePlannerText(pageKey, content) {
-    const response = await fetch(
-        `${TABLE_URL}?on_conflict=user_id,page_key`,
-        {
-            method: "POST",
-            headers: await createHeaders("resolution=merge-duplicates,return=minimal"),
-            body: JSON.stringify({
-                page_key: pageKey,
-                content,
-                updated_at: new Date().toISOString()
-            })
-        }
-    );
-    if (!response.ok) throw new Error(`Text konnte nicht gespeichert werden (${response.status}): ${await response.text()}`);
-}
+import {requestJSON} from './client.js?v=1.122';
+const path='/rest/v1/planner_texts';
+export async function loadPlannerText(pageKey){const rows=await requestJSON(path+'?page_key=eq.'+encodeURIComponent(pageKey)+'&deleted_at=is.null&select=id,content,updated_at&limit=1');return rows[0]||null;}
+export async function savePlannerText(pageKey,content){await requestJSON(path+'?on_conflict=user_id,page_key',{method:'POST',prefer:'resolution=merge-duplicates,return=minimal',body:{page_key:pageKey,content,updated_at:new Date().toISOString()}});}
+export async function loadNoteSections(area){if(!['wishes','recommendations'].includes(area))throw Error('Unbekannter Bereich.');await requestJSON('/rest/v1/rpc/ensure_note_sections',{method:'POST',body:{}});return requestJSON(path+'?section=eq.'+area+'&deleted_at=is.null&select=id,page_key,section,title,content,updated_at&order=id.asc');}
+export async function saveNoteSection(area,title,id=null){if(!['wishes','recommendations'].includes(area))throw Error('Unbekannter Bereich.');title=title.trim();if(!title||title.length>80)throw Error('Bitte einen Namen mit 1 bis 80 Zeichen eingeben.');const rows=await requestJSON(path+(id?'?id=eq.'+encodeURIComponent(id)+'&section=eq.'+area+'&deleted_at=is.null':''),{method:id?'PATCH':'POST',prefer:'return=representation',body:id?{title,updated_at:new Date().toISOString()}:{page_key:'named-'+crypto.randomUUID(),section:area,title,content:''}});if(rows?.length!==1)throw Error('Kachel nicht mehr verfügbar.');return rows[0];}
+export async function saveSectionText(id,content){const rows=await requestJSON(path+'?id=eq.'+encodeURIComponent(id)+'&deleted_at=is.null',{method:'PATCH',prefer:'return=representation',body:{content,updated_at:new Date().toISOString()}});if(rows?.length!==1)throw Error('Kachel nicht mehr verfügbar.');return rows[0];}
+export async function deleteNoteSection(area,id){const rows=await requestJSON(path+'?id=eq.'+encodeURIComponent(id)+'&section=eq.'+area+'&deleted_at=is.null',{method:'PATCH',prefer:'return=representation',body:{deleted_at:new Date().toISOString(),content:'',updated_at:new Date().toISOString()}});if(rows?.length!==1)throw Error('Kachel nicht mehr verfügbar.');}

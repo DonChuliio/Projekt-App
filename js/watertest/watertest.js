@@ -1,5 +1,6 @@
 // js/watertest/watertest.js
 
+import {watchView} from '../utils/view-state.js?v=1.122';
 import { showView } from "../router.js";
 import {
     getISOWeek,
@@ -135,7 +136,7 @@ export async function initWatertest() {
     /*
      Übersicht beim Start vorbereiten.
     */
-    await renderOverview();
+    watchView("watertest",{load:renderOverview,clear:()=>{currentValues={};document.getElementById("watertest-overview")?.replaceChildren();}});
 
     document.querySelector('[data-tile="watertest"]')?.addEventListener("click", renderOverview);
 
@@ -167,7 +168,7 @@ export async function initWatertest() {
         try {
             existingTest = await loadWaterTest(year, week);
         } catch (error) {
-            console.error("Wassertest konnte nicht geladen werden:", error);
+            alert("Wassertest konnte nicht geladen werden. Bitte erneut versuchen.");return;
         }
 
 
@@ -325,8 +326,8 @@ function renderWatertestForm() {
             button.className =
                 "watertest-value";
 
-            button.textContent =
-                option.value;
+            button.textContent = option.value.replace(".", ",");
+            button.setAttribute("aria-label",parameter.name+": "+option.value.replace(".", ",")+" "+parameter.unit);
 
 
             /*
@@ -342,6 +343,8 @@ function renderWatertestForm() {
                 ===
                 String(option.value);
 
+
+            button.setAttribute("aria-pressed",String(isSelected));
 
             /*
              Bereits gespeicherten Wert
@@ -428,6 +431,7 @@ function renderWatertestForm() {
     temperatureInput.inputMode =
         "decimal";
 
+    temperatureInput.setAttribute("aria-label","Temperatur in Grad Celsius");
     temperatureInput.placeholder =
         "z. B. 24,5";
 
@@ -596,7 +600,7 @@ async function saveWatertest() {
     try {
         await saveWaterTest(year, week, { ...currentValues });
     } catch (error) {
-        console.error("Wassertest konnte nicht gespeichert werden:", error);
+        console.warn("Wassertest konnte nicht gespeichert werden.");
         alert("Wassertest konnte nicht gespeichert werden.");
         return;
     }
@@ -647,7 +651,7 @@ async function renderOverview() {
     try {
         history = await loadWaterTests();
     } catch (error) {
-        console.log("Wassertests noch nicht geladen:", error.message);
+        container.textContent="Wassertests konnten nicht geladen werden.";const retry=document.createElement("button");retry.textContent="Erneut versuchen";retry.onclick=renderOverview;container.append(retry);return;
     }
 
 
@@ -876,7 +880,7 @@ async function renderOverview() {
 
 
             valueText.textContent =
-                value;
+                String(value).replace(".", ",");
 
 
             cell.appendChild(dot);
