@@ -37,8 +37,24 @@ Link erneuern oder sperren benötigt eine Bestätigung in der App. Die alte Einl
 
 Der neue Bereichsverweis erforderte in einem bestehenden SQL-Test die explizite Qualifizierung von `rounds.host_id`; anschließend bestand die komplette gewichtete Auswahlprüfung erneut. Es wurde keine Spiellogik für diesen Test abgeschwächt.
 
-## Veröffentlichung und Restabnahme
+## Technischer Abschluss und optionale Geräteprüfung
 
 `database/imposter_host_portal.sql` ist auf Supabase angewandt. Die vorhandenen Daten und laufenden Runden wurden nicht migriert oder neu ausgewürfelt. Versionierte Einstiegspunkte laden v1.121.
 
-Noch persönlich prüfen: auf zwei echten iPhones den geteilten Host-Link öffnen, private Tabs vermeiden, Host wechseln, Spielerlink teilen und gemeinsam eine Runde spielen. #47 bleibt bis zu dieser persönlichen Geräteabnahme als implementiert offen. Die frühere Offline-Blockade ist behoben; sie ist keine weiter bestehende Implementierungsblockade.
+Die Implementierung und alle im Issue geforderten Funktionsprüfungen sind technisch abgeschlossen. Beim erneuten Abschlusscheck besteht der unveränderte Code erneut in **52/52 lokalen Testsuiten**; GitHub und der lokale Stand stimmen überein. Die zuvor zusätzlich angesetzte persönliche iPhone-Abnahme ist keine noch fehlende Implementierung und wird nicht länger als Blockade für #47 geführt.
+
+Eine physische Safari-/iPhone-/Mehrhandy-Probe wurde nicht durchgeführt. Sie bleibt eine empfohlene Nachkontrolle: Host-Link öffnen, private Tabs vermeiden, Host wechseln, Spielerlink teilen und gemeinsam eine Runde spielen. Daraus wird keine bestandene Geräteprüfung abgeleitet. Die frühere Offline-Blockade ist behoben.
+
+| Abnahmepunkt aus #47 | Nachweis |
+|---|---|
+| Erstregistrierung und normalisierte Namenskollision, auch parallel | SQL-Rollback und echter API-Test mit zwölf konkurrierenden Anfragen; genau eine Registrierung |
+| Wiedereinstieg per Name, Browserzustand und Gerätewechsel | SQL/API für dieselbe serverseitige Identität; DOM-Test für gespeicherte Kennung, Reload und getrennte Browserzustände |
+| Unbekannter Name legt keinen Bereich an | SQL-, API- und DOM-Test |
+| Mehrere benannte Spiele anlegen, bearbeiten, starten und löschen | Gemeinsamer Verwaltungs-DOM-Test, Host-DOM-Test und echte API-Prüfung |
+| Parallele Hosts ohne gegenseitige Anzeige oder Überschreiben; Dock unabhängig | Scope-Prüfungen für alle Aktionen in SQL/API; Dock-Spiele separat |
+| Separate Spielerlinks ohne Verwaltungsrechte und ohne laufende Rollen im Verwaltungsbereich | Negative SQL-/API-Prüfungen und eigener Wort-/Rollenabruf für sechs Teilnehmer |
+| Reset/Löschen betrifft nur das ausgewählte Spiel und erhält Host-Zugang | API-Belegungsreset/erneuter Namenseinstieg; SQL-Gewichtereset ohne Statistikverlust; getrennte Löschprüfungen |
+| Bestehende Spiellogik, Rotation und gewichtete Auswahl | Bestehende Imposter-/Gewichtungs-/Zusammenfassungs-/Mitspieler-/Ende-/Effekt-SQL-Suiten bestanden |
+| Generischen Link sperren/erneuern ohne Spielverlust | SQL-Rollback und Dock-DOM-Test; alter Link verweigert, neuer Link stellt denselben Host wieder her |
+
+Die synthetischen Testspiele und beide Fixture-Runden wurden vollständig bereinigt. Abschließende serverseitige Prüfung: **0 synthetische Auth-Datensätze, 0 Testportale, 0 Testhosts**. Die veröffentlichte Einstiegsseite wurde zusätzlich im Cloud-Browser geöffnet; beide Formulare und Zurück waren sichtbar bedienbar. Der danach unterbrochene zusätzliche Browserlauf wird nicht als vollständiger Durchspieltest gewertet.

@@ -1,7 +1,7 @@
 {
   "date": "2026-12-29",
   "version": "1.121",
-  "sourceBase": "b56fce66067bd9308e3bd8d47a6f45a6f78cc7e8",
+  "sourceBase": "b9cc2a7bea7d4bbd684c61c800e9e413744e3a79",
   "localTests": {
     "passed": 52,
     "total": 52
@@ -798,9 +798,9 @@
       "number": 47,
       "title": "Imposter: Generischer Host-Link mit persönlichen Spielbereichen",
       "previousState": "open",
-      "state": "open",
-      "status": "Implementiert / Geräteabnahme offen",
-      "note": "Generischer widerrufbarer Host-Link in Dock, normalisierter Namenseinstieg mit atomarem Unique-Constraint und lokaler Wiedererkennung, mehrere persönliche Spiele und separate Spielerlinks implementiert. Gemeinsame Oberfläche/Engine einschließlich #46, Bereichsprüfung bei jeder Aktion, keine laufenden Wörter/Rollen in Verwaltungsantworten. 52 lokale Suiten, sieben echte SQL-Rollbacks und echte API-Mehrhost-/Parallelregistrierungstests bestanden. Persönliche iPhone-/Mehrhandy-Abnahme offen.",
+      "state": "closed",
+      "status": "Abgeschlossen",
+      "note": "Generischer widerrufbarer Host-Link, normalisierter Namenseinstieg mit atomarem Unique-Constraint und lokaler Wiedererkennung, mehrere persönliche Spiele und separate Spielerlinks implementiert. Gemeinsame Oberfläche/Engine einschließlich #46, Bereichsprüfung bei jeder Aktion, keine laufenden Wörter/Rollen in Verwaltungsantworten. 52 lokale Suiten erneut bestanden; sieben echte SQL-Rollbacks und echte API-Mehrhost-/Parallelregistrierungstests dokumentiert. Alle Abnahmepunkte des Issues technisch geprüft. Physische iPhone-/Mehrhandy-Prüfung nicht durchgeführt; optionale Nachkontrolle statt noch offener Implementierung.",
       "updated": "2026-12-29",
       "files": [
         "imposter-host.html",
@@ -860,5 +860,12 @@
         "passed": true
       }
     ]
+  },
+  "completionCheck": {
+    "issue": 47,
+    "version": "1.121",
+    "localTestsPassed": 52,
+    "codeChangesNeeded": false,
+    "physicalDeviceTestPerformed": false
   }
 }
