@@ -1,0 +1,108 @@
+-- Synthetic hosts/games only; every change, including invite rotation, rolls back.
+begin;
+select set_config('request.jwt.claim.sub',(select id::text from auth.users order by id limit 1),true);
+set local role authenticated;
+do $$declare p jsonb;g uuid;begin
+ p=public.imposter_portal_manage('enable');
+ perform set_config('hosttest.invite',p->>'token',true);
+ g=(public.imposter_manage('create',null,'{"name":"Synthetic Dock independent"}')->>'id')::uuid;
+ perform set_config('hosttest.dock',g::text,true);
+end $$;
+reset role;
+select set_config('request.jwt.claim.sub','',true);
+set local role anon;
+do $$declare invite text:=current_setting('hosttest.invite');a jsonb;b jsonb;c jsonb;g uuid;ga uuid;gb uuid;v jsonb;s jsonb;claim jsonb;player jsonb;hostsecret text;i int;action text;begin
+ a=public.imposter_host_enter(invite,'register','  Synthetic Host '||gen_random_uuid()::text||'  ');
+ b=public.imposter_host_enter(invite,'register','Synthetic Other '||gen_random_uuid()::text);
+ perform set_config('hosttest.a',a::text,true);perform set_config('hosttest.b',b::text,true);
+ if a->>'name'<>btrim(a->>'name') then raise exception 'Name not normalized';end if;
+ begin perform public.imposter_host_enter(invite,'register',' '||upper(a->>'name')||' ');raise exception 'Duplicate accepted';exception when raise_exception then if sqlerrm='Duplicate accepted' then raise;end if;end;
+ c=public.imposter_host_enter(invite,'login',upper(a->>'name'));
+ if c<>a then raise exception 'Name recovery changed identity';end if;
+ c=public.imposter_host_enter(invite,'resume',null,a->>'secret');if c<>a then raise exception 'Resume failed';end if;
+ begin perform public.imposter_host_enter(invite,'login','Synthetic missing '||gen_random_uuid()::text);raise exception 'Unknown login created';exception when raise_exception then if sqlerrm='Unknown login created' then raise;end if;end;
+ begin perform public.imposter_host_enter(repeat('0',64),'login',a->>'name');raise exception 'Invalid invitation accepted';exception when raise_exception then if sqlerrm='Invalid invitation accepted' then raise;end if;end;
+ begin perform public.imposter_host_manage(invite,repeat('0',64),'list');raise exception 'Invalid credential accepted';exception when raise_exception then if sqlerrm='Invalid credential accepted' then raise;end if;end;
+ begin perform public.imposter_portal_manage('renew');raise exception 'Guest renewed portal';exception when insufficient_privilege then null;end;
+ begin perform dock_game.manage_scoped(gen_random_uuid(),null,'list',null,'{}');raise exception 'Private engine accessible';exception when insufficient_privilege then null;end;
+ begin perform public.imposter_manage('list');raise exception 'Guest Dock access';exception when insufficient_privilege then null;end;
+ begin perform 1 from dock_game.hosts;raise exception 'Hosts listed directly';exception when insufficient_privilege then null;end;
+ begin perform 1 from dock_game.host_portals;raise exception 'Portals listed directly';exception when insufficient_privilege then null;end;
+ ga=(public.imposter_host_manage(invite,a->>'secret','create',null,'{"name":"Synthetic A one"}')->>'id')::uuid;
+ g=(public.imposter_host_manage(invite,a->>'secret','create',null,'{"name":"Synthetic A two"}')->>'id')::uuid;
+ gb=(public.imposter_host_manage(invite,b->>'secret','create',null,'{"name":"Synthetic B one"}')->>'id')::uuid;
+ perform set_config('hosttest.ga',ga::text,true);perform set_config('hosttest.gb',gb::text,true);
+ if jsonb_array_length(public.imposter_host_manage(invite,a->>'secret','list'))<>2 or jsonb_array_length(public.imposter_host_manage(invite,b->>'secret','list'))<>1 then raise exception 'Host list isolation';end if;
+ foreach action in array array['view','rename','player','delete_player','configure','start','reset','end','delete','weights'] loop
+  begin perform public.imposter_host_manage(invite,a->>'secret',action,gb,'{"name":"Wrong","id":"00000000-0000-0000-0000-000000000000"}');raise exception 'Foreign game action accepted';exception when raise_exception then if sqlerrm='Foreign game action accepted' then raise;end if;end;
+  begin perform public.imposter_host_manage(invite,a->>'secret',action,current_setting('hosttest.dock')::uuid,'{}');raise exception 'Dock game action accepted';exception when raise_exception then if sqlerrm='Dock game action accepted' then raise;end if;end;
+ end loop;
+ perform public.imposter_host_manage(invite,a->>'secret','rename',ga,'{"name":"Synthetic Renamed"}');
+ for i in 1..6 loop perform public.imposter_host_manage(invite,a->>'secret','player',ga,jsonb_build_object('name','Synthetic Player '||i));end loop;
+ v=public.imposter_host_manage(invite,a->>'secret','view',ga);
+ player=v->'players'->0;
+ perform public.imposter_host_manage(invite,a->>'secret','player',ga,jsonb_build_object('id',player->>'id','name','Synthetic Edited'));
+ perform public.imposter_host_manage(invite,a->>'secret','configure',ga,'{"imposters":2,"expected_players":6,"reveal_imposters":true}');
+ perform public.imposter_host_manage(invite,a->>'secret','start',ga);
+ v=public.imposter_host_manage(invite,a->>'secret','view',ga);
+ if v->'game'->>'name'<>'Synthetic Renamed' or v->'game'->>'state'<>'active' or v->'round' ? 'word' or v->'round' ? 'hint' then raise exception 'View invalid or live secret exposed';end if;
+ perform set_config('hosttest.playerlink',v->'game'->>'token',true);
+ s=public.imposter_status(v->'game'->>'token');
+ for player in select value from jsonb_array_elements(s->'players') loop
+  claim=public.imposter_claim(v->'game'->>'token',(s->>'round_id')::uuid,(player->>'id')::uuid);
+  if player->>'id'=s->>'host_id' then hostsecret=claim->>'secret';end if;
+ end loop;
+ begin perform public.imposter_host_manage(invite,hostsecret,'delete',ga);raise exception 'Player gained administration';exception when raise_exception then if sqlerrm='Player gained administration' then raise;end if;end;
+ begin perform public.imposter_host_manage(v->'game'->>'token',a->>'secret','delete',ga);raise exception 'Player link used as invitation';exception when raise_exception then if sqlerrm='Player link used as invitation' then raise;end if;end;
+ perform public.imposter_host_action(v->'game'->>'token',(s->>'round_id')::uuid,hostsecret,'prepare','{"word":"Synthetic private word","hint":"Synthetic private hint"}');
+ v=public.imposter_host_manage(invite,a->>'secret','view',ga);
+ if v::text like '%Synthetic private%' or jsonb_array_length(v->'history')<>0 then raise exception 'Hidden role/word leaked';end if;
+ perform public.imposter_host_action(v->'game'->>'token',(s->>'round_id')::uuid,hostsecret,'finish_next','{"winner":"imposter"}');
+ v=public.imposter_host_manage(invite,a->>'secret','view',ga);
+ if (v->'round'->>'number')::int<>2 or v->'round'->>'host_id'=s->>'host_id' or jsonb_array_length(v->'history')<>1 then raise exception 'Shared rotation/history failed';end if;
+ perform public.imposter_host_manage(invite,a->>'secret','reset',ga,jsonb_build_object('id',s->>'host_id'));
+ if public.imposter_claim_valid(v->'game'->>'token',(v->'round'->>'id')::uuid,hostsecret) then raise exception 'Claim reset failed';end if;
+ perform public.imposter_host_manage(invite,a->>'secret','delete',g);
+ if jsonb_array_length(public.imposter_host_manage(invite,a->>'secret','list'))<>1 or jsonb_array_length(public.imposter_host_manage(invite,b->>'secret','list'))<>1 then raise exception 'Delete affected other games';end if;
+end $$;
+reset role;
+do $$declare g uuid:=current_setting('hosttest.ga')::uuid;begin
+ update dock_game.players set penalty=3 where game_id=g;
+ update dock_game.rounds set phase='finished' where id=(select current_round from dock_game.games where id=g);
+ perform dock_game.new_round(g);
+ if not (select selection_blocked from dock_game.games where id=g) then raise exception 'Fixture not blocked';end if;
+end $$;
+set local role anon;
+do $$declare a jsonb:=current_setting('hosttest.a')::jsonb;v jsonb;begin
+ v=public.imposter_host_manage(current_setting('hosttest.invite'),a->>'secret','weights',current_setting('hosttest.ga')::uuid,'{"reset":true}');
+ if (v->>'blocked')::boolean then raise exception 'Host reset still blocked';end if;
+ v=public.imposter_host_manage(current_setting('hosttest.invite'),a->>'secret','view',current_setting('hosttest.ga')::uuid);
+ if (v->'round'->>'number')::int<>3 or jsonb_array_length(v->'history')<>1 then raise exception 'Reset lost stats or did not continue';end if;
+end $$;
+reset role;
+select set_config('request.jwt.claim.sub',(select id::text from auth.users order by id limit 1),true);
+set local role authenticated;
+do $$declare a jsonb:=current_setting('hosttest.a')::jsonb;v jsonb;begin
+ v=public.imposter_manage('list');
+ if exists(select 1 from jsonb_array_elements(v) x where x->>'id' in(current_setting('hosttest.ga'),current_setting('hosttest.gb'))) then raise exception 'Dock list mixed guest games';end if;
+ begin perform public.imposter_manage('delete',current_setting('hosttest.ga')::uuid);raise exception 'Dock managed guest game';exception when raise_exception then if sqlerrm='Dock managed guest game' then raise;end if;end;
+ begin perform public.imposter_weights(current_setting('hosttest.ga')::uuid,true);raise exception 'Dock weights crossed host';exception when raise_exception then if sqlerrm='Dock weights crossed host' then raise;end if;end;
+ perform public.imposter_portal_manage('revoke');
+ begin perform public.imposter_host_manage(current_setting('hosttest.invite'),a->>'secret','list');raise exception 'Revoked invite works';exception when raise_exception then if sqlerrm='Revoked invite works' then raise;end if;end;
+ v=public.imposter_portal_manage('enable');perform set_config('hosttest.newinvite',v->>'token',true);
+ if v->>'token'=current_setting('hosttest.invite') then raise exception 'Token reused';end if;
+ v=public.imposter_host_enter(v->>'token','login',a->>'name');if v<>a then raise exception 'Rotation lost host';end if;
+ if jsonb_array_length(public.imposter_host_manage(current_setting('hosttest.newinvite'),a->>'secret','list'))<>1 then raise exception 'Rotation lost game';end if;
+ v=public.imposter_portal_manage('renew');if v->>'token'=current_setting('hosttest.newinvite') then raise exception 'Renew ignored';end if;perform set_config('hosttest.newinvite',v->>'token',true);
+end $$;
+reset role;
+select set_config('request.jwt.claim.sub','',true);
+set local role anon;
+do $$declare a jsonb:=current_setting('hosttest.a')::jsonb;begin
+ perform public.imposter_host_manage(current_setting('hosttest.newinvite'),a->>'secret','end',current_setting('hosttest.ga')::uuid);
+ if public.imposter_status(current_setting('hosttest.playerlink'))<>'{"state":"unavailable"}'::jsonb then raise exception 'Ended link still active';end if;
+ perform public.imposter_host_manage(current_setting('hosttest.newinvite'),a->>'secret','delete',current_setting('hosttest.ga')::uuid);
+ if jsonb_array_length(public.imposter_host_manage(current_setting('hosttest.newinvite'),a->>'secret','list'))<>0 then raise exception 'Delete failed';end if;
+end $$;
+reset role;
+rollback;

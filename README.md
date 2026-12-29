@@ -2,6 +2,7 @@
 
 Persönliche Web-App mit Supabase-Anbindung. Produktiver Einstieg: https://donchuliio.github.io/Projekt-App/
 
+- [Imposter-Host-Link: Bedienung und Testnachweise v1.121](docs/imposter-host-issue-47-2026-12-29.md)
 - [Aktueller Backlog und Status aller Issues](BACKLOG.md)
 - [Umsetzung und Testnachweise für v1.120 vom 27.12.2026](docs/issues-14-28-40-44-45-46-2026-12-27.md)
 - [Historischer Code-/Datenbankabgleich vom 26.12.2026](docs/code-backlog-audit-2026-12-26.md)

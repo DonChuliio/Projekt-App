@@ -1,0 +1,16 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const {Node}=require('./helpers/game-dom.cjs');
+const root=new Node('main');let owner='owner',current=true,actionCalls=[],copied='',token=null,fail=false,release;
+const ctx={document:{createElement:t=>new Node(t)},getSession:()=>owner?{user:{id:owner}}:null,getValidAccessToken:async()=>'owner-jwt',URL,URLSearchParams,location:{href:'https://example.invalid/Projekt-App/'},navigator:{clipboard:{writeText:async text=>{copied=text;}}},gameRpc:async(name,args,jwt)=>{assert.equal(name,'imposter_portal_manage');assert.equal(jwt,'owner-jwt');actionCalls.push(args.p_action);if(fail)throw Error('Serverfehler');if(release)return new Promise(r=>{release=r;});if(['enable','renew'].includes(args.p_action))token=args.p_action==='renew'?'b'.repeat(64):'a'.repeat(64);if(args.p_action==='revoke')token=null;return {token,enabled:!!token};}};
+vm.createContext(ctx);vm.runInContext(fs.readFileSync('js/games/host-portal.js','utf8').replace(/^import .*\n/gm,'').replace('export ',''),ctx);ctx.appendHostPortal(root,()=>current);
+const settle=()=>new Promise(r=>setImmediate(r));const click=text=>{const b=root.querySelectorAll('button').find(n=>n.textContent===text);assert.ok(b,text);b.emit('click');};
+(async()=>{
+ assert.equal(actionCalls.length,0,'lazy, no invite automatically enabled');const details=root.querySelector('details');details.open=true;details.emit('toggle');await settle();assert.deepEqual(actionCalls,['view']);assert.equal(root.querySelector('input'),undefined);
+ click('Host-Link aktivieren');await settle();assert.equal(token,'a'.repeat(64));const url=new URL(root.querySelector('input').value);assert.equal(url.search,'');assert.equal(new URLSearchParams(url.hash.slice(1)).get('invite'),token);assert.equal(url.pathname,'/Projekt-App/imposter-host.html');click('Host-Link kopieren');await settle();assert.equal(copied,url.href);assert.equal(root.querySelector('[role="status"]').className,'game-status-success');
+ click('Link erneuern');assert.equal(token,'a'.repeat(64));click('Abbrechen');assert.equal(root.querySelector('.game-confirm'),undefined);click('Link erneuern');click('Bestätigen');await settle();assert.equal(token,'b'.repeat(64));click('Link sperren');click('Bestätigen');await settle();assert.equal(token,null);assert.ok(!root.querySelector('input'));
+ fail=true;click('Host-Link aktivieren');await settle();assert.match(root.querySelector('[role="status"]').textContent,/Serverfehler/);fail=false;
+ owner=null;click('Host-Link aktivieren');await settle();assert.match(root.querySelector('[role="status"]').textContent,/anmelden/);owner='owner';
+ release=true;click('Host-Link aktivieren');await settle();owner='changed';release({token:'c'.repeat(64),enabled:true});await settle();assert.equal(root.querySelector('input'),undefined,'auth change cannot display invite');assert.match(root.querySelector('[role="status"]').textContent,/geändert/);
+ current=false;const before=actionCalls.length;click('Host-Link aktivieren');await settle();assert.equal(actionCalls.length,before,'detached view cannot mutate invite');
+ console.log('PASS: lazy owner-only invitation controls, fragment URL, copy, renew confirmation/cancel, revoke/reactivate, errors, changed auth and stale view.');
+})().catch(e=>{console.error(e);process.exitCode=1;});

@@ -72,3 +72,12 @@
 #celebrity-notes {margin-top:16px;}
 #celebrity-notes textarea {min-height:88px;resize:vertical;}
 .celebrity-placements {margin-top:16px;}
+
+/* Shared guest-host administration; same neutral actions and mobile dimensions. */
+.host-navigation {display:flex;gap:12px;margin-bottom:24px;}
+.host-navigation button {background:transparent;color:var(--petrol);border:0;padding:8px;}
+.game-module .game-rename-action {width:44px;height:44px;padding:12px;background:var(--surface);color:var(--text);border:1px solid var(--border);}
+.game-rename-action svg {width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+#host-content form,#host-content input,#host-content button,#host-identity {max-width:100%;min-width:0;box-sizing:border-box;}
+#host-content label input {margin-top:8px;}
+#host-identity {margin-bottom:20px;}

@@ -1,47 +1,46 @@
 {
-  "date": "2026-12-27",
-  "version": "1.120.1",
-  "sourceBase": "a0be183687dbe4714d88835d434328043c5ab564",
+  "date": "2026-12-29",
+  "version": "1.121",
+  "sourceBase": "b56fce66067bd9308e3bd8d47a6f45a6f78cc7e8",
   "localTests": {
-    "passed": 50,
-    "total": 50
+    "passed": 52,
+    "total": 52
   },
   "sqlRollbackTests": [
     {
-      "path": "tests/new-features.sql",
-      "passed": true
-    },
-    {
-      "path": "tests/imposter-weighted.sql",
-      "passed": true
-    },
-    {
-      "path": "tests/feature-isolation.sql",
-      "passed": true
-    },
-    {
-      "path": "tests/fitness-push.sql",
-      "passed": true
-    },
-    {
-      "path": "tests/game-effects.sql",
-      "passed": true
-    },
-    {
-      "path": "tests/buzzer.sql",
-      "passed": true
+      "path": "tests/imposter-host.sql",
+      "passed": true,
+      "date": "2026-12-29"
     },
     {
       "path": "tests/imposter.sql",
-      "passed": true
+      "passed": true,
+      "date": "2026-12-29"
     },
     {
-      "path": "tests/celebrity.sql",
-      "passed": true
+      "path": "tests/imposter-weighted.sql",
+      "passed": true,
+      "date": "2026-12-29"
     },
     {
-      "path": "tests/fitness-atomic-check.sql",
-      "passed": true
+      "path": "tests/imposter-summary.sql",
+      "passed": true,
+      "date": "2026-12-29"
+    },
+    {
+      "path": "tests/imposter-teammates.sql",
+      "passed": true,
+      "date": "2026-12-29"
+    },
+    {
+      "path": "tests/imposter-finish-delete.sql",
+      "passed": true,
+      "date": "2026-12-29"
+    },
+    {
+      "path": "tests/game-effects.sql",
+      "passed": true,
+      "date": "2026-12-29"
     }
   ],
   "issues": [
@@ -794,6 +793,72 @@
       ],
       "title": "Imposter: Spielleiter reihum und gewichtete Imposter-Auswahl",
       "updated": "2026-12-27"
+    },
+    {
+      "number": 47,
+      "title": "Imposter: Generischer Host-Link mit persönlichen Spielbereichen",
+      "previousState": "open",
+      "state": "open",
+      "status": "Implementiert / Geräteabnahme offen",
+      "note": "Generischer widerrufbarer Host-Link in Dock, normalisierter Namenseinstieg mit atomarem Unique-Constraint und lokaler Wiedererkennung, mehrere persönliche Spiele und separate Spielerlinks implementiert. Gemeinsame Oberfläche/Engine einschließlich #46, Bereichsprüfung bei jeder Aktion, keine laufenden Wörter/Rollen in Verwaltungsantworten. 52 lokale Suiten, sieben echte SQL-Rollbacks und echte API-Mehrhost-/Parallelregistrierungstests bestanden. Persönliche iPhone-/Mehrhandy-Abnahme offen.",
+      "updated": "2026-12-29",
+      "files": [
+        "imposter-host.html",
+        "js/games/admin-ui.js",
+        "js/games/admin.js",
+        "js/games/host.js",
+        "js/games/host-session.js",
+        "js/games/host-portal.js",
+        "database/imposter_host_portal.sql"
+      ],
+      "tests": [
+        "tests/imposter-host-ui.test.cjs",
+        "tests/imposter-host-portal.test.cjs",
+        "tests/imposter-admin.test.cjs",
+        "tests/imposter-host.sql",
+        "tests/imposter-host-api.mjs"
+      ]
     }
-  ]
+  ],
+  "previousSqlRollbackTests": {
+    "date": "2026-12-27",
+    "tests": [
+      {
+        "path": "tests/new-features.sql",
+        "passed": true
+      },
+      {
+        "path": "tests/imposter-weighted.sql",
+        "passed": true
+      },
+      {
+        "path": "tests/feature-isolation.sql",
+        "passed": true
+      },
+      {
+        "path": "tests/fitness-push.sql",
+        "passed": true
+      },
+      {
+        "path": "tests/game-effects.sql",
+        "passed": true
+      },
+      {
+        "path": "tests/buzzer.sql",
+        "passed": true
+      },
+      {
+        "path": "tests/imposter.sql",
+        "passed": true
+      },
+      {
+        "path": "tests/celebrity.sql",
+        "passed": true
+      },
+      {
+        "path": "tests/fitness-atomic-check.sql",
+        "passed": true
+      }
+    ]
+  }
 }

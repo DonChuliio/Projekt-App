@@ -22,7 +22,7 @@ do $$declare g uuid;v jsonb;s jsonb;person record;host uuid;previous bigint:=0;r
  perform public.imposter_weights(g,true);if exists(select 1 from dock_game.players where game_id=g and penalty<>0) then raise exception 'Reset missing';end if;
  if (select current_round from dock_game.games where id=g)=rid then raise exception 'Reset did not continue';end if;
  -- Completed rounds change only active-player stages; host stays unchanged.
- select current_round,host_id into rid,host from dock_game.games g2 join dock_game.rounds rr on rr.id=g2.current_round where g2.id=g;
+ select g2.current_round,rr.host_id into rid,host from dock_game.games g2 join dock_game.rounds rr on rr.id=g2.current_round where g2.id=g;
  update dock_game.players set penalty=2 where game_id=g;
  update dock_game.rounds set winner='players',phase='finished' where id=rid;
  if (select penalty from dock_game.players where id=host)<>2 then raise exception 'Host penalized';end if;
