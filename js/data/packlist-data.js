@@ -8,21 +8,21 @@ function headers(prefer) {
 }
 export async function loadPacklists(){
  const r=await fetch(`${URL}?select=id,name,buckets,progress,created_at&order=created_at.asc`,{headers:headers()});
- if(!r.ok) throw new Error(await r.text()); return r.json();
+ if(!r.ok) throw new Error("Packlistenvorgang fehlgeschlagen. Bitte erneut versuchen."); return r.json();
 }
 export async function createPacklist(name){
  const r=await fetch(URL,{method:"POST",headers:headers("return=representation"),body:JSON.stringify({name,buckets:[],progress:[]})});
- if(!r.ok) throw new Error(await r.text()); return (await r.json())[0];
+ if(!r.ok) throw new Error("Packlistenvorgang fehlgeschlagen. Bitte erneut versuchen."); return (await r.json())[0];
 }
 export async function updatePacklist(id, changes){
  const r=await fetch(`${URL}?id=eq.${encodeURIComponent(id)}`,{method:"PATCH",headers:headers("return=representation"),body:JSON.stringify(changes)});
- if(!r.ok) throw new Error(await r.text()); return (await r.json())[0];
+ if(!r.ok) throw new Error("Packlistenvorgang fehlgeschlagen. Bitte erneut versuchen."); return (await r.json())[0];
 }
 export async function deletePacklist(id){
  const r=await fetch(`${URL}?id=eq.${encodeURIComponent(id)}`,{method:"DELETE",headers:headers()});
- if(!r.ok) throw new Error(await r.text());
+ if(!r.ok) throw new Error("Packlistenvorgang fehlgeschlagen. Bitte erneut versuchen.");
 }
 export async function loadPacklist(id){
  const r=await fetch(`${URL}?id=eq.${encodeURIComponent(id)}&select=id,name,buckets,progress&limit=1`,{headers:headers()});
- if(!r.ok) throw new Error(await r.text()); return (await r.json())[0]||null;
+ if(!r.ok) throw new Error("Packlistenvorgang fehlgeschlagen. Bitte erneut versuchen."); return (await r.json())[0]||null;
 }

@@ -1,5 +1,6 @@
 // js/watertest/watertest.js
 
+import {getSession} from '../auth/auth.js';
 import {watchView} from '../utils/view-state.js?v=1.122';
 import { showView } from "../router.js";
 import {
@@ -107,7 +108,9 @@ const WATER_VALUES = [
  =========================================================
 */
 
-let currentValues = {};
+let currentValues = {},saving=false,overviewGeneration=0;
+function waterFeedback(text){const root=document.getElementById('watertest-form');if(!root)return;let p=root.querySelector('[role="status"]');if(!p){p=document.createElement('p');p.setAttribute('role','status');root.append(p);}p.textContent=text;}
+
 
 
 /*
@@ -523,6 +526,7 @@ function renderWatertestForm() {
 */
 
 async function saveWatertest() {
+    if(saving)return;
 
     /*
      Prüfen, ob alle sechs Wasserwerte
@@ -539,9 +543,7 @@ async function saveWatertest() {
 
     if (!allSelected) {
 
-        alert(
-            "Bitte für alle Wasserwerte einen Wert auswählen."
-        );
+        waterFeedback("Bitte für alle Wasserwerte einen Wert auswählen.");
 
         return;
     }
@@ -564,9 +566,7 @@ async function saveWatertest() {
 
     if (!Number.isFinite(temperature)) {
 
-        alert(
-            "Bitte eine gültige Temperatur eingeben."
-        );
+        waterFeedback("Bitte eine gültige Temperatur eingeben.");
 
         return;
     }
@@ -597,13 +597,15 @@ async function saveWatertest() {
         getISOWeekYear(today);
 
 
+    saving=true;const owner=getSession()?.user?.id;waterFeedback("Speichert …");
     try {
         await saveWaterTest(year, week, { ...currentValues });
+        if(owner!==getSession()?.user?.id)return;
     } catch (error) {
         console.warn("Wassertest konnte nicht gespeichert werden.");
-        alert("Wassertest konnte nicht gespeichert werden.");
+        if(owner===getSession()?.user?.id)waterFeedback("Speichern fehlgeschlagen. Deine Eingaben bleiben erhalten. Bitte erneut versuchen.");
         return;
-    }
+    } finally {saving=false;}
 
 
     /*
@@ -632,6 +634,7 @@ async function saveWatertest() {
 */
 
 async function renderOverview() {
+    const generation=++overviewGeneration,owner=getSession()?.user?.id;if(!owner)return;
 
     const container =
         document.getElementById(
@@ -647,11 +650,13 @@ async function renderOverview() {
     container.innerHTML = "";
 
 
+    container.textContent="Wassertests werden geladen …";
     let history = [];
     try {
         history = await loadWaterTests();
+        if(generation!==overviewGeneration||owner!==getSession()?.user?.id)return;container.replaceChildren();
     } catch (error) {
-        container.textContent="Wassertests konnten nicht geladen werden.";const retry=document.createElement("button");retry.textContent="Erneut versuchen";retry.onclick=renderOverview;container.append(retry);return;
+        if(generation!==overviewGeneration||owner!==getSession()?.user?.id)return;container.textContent="Wassertests konnten nicht geladen werden.";const retry=document.createElement("button");retry.textContent="Erneut versuchen";retry.onclick=renderOverview;container.append(retry);return;
     }
 
 

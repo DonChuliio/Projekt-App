@@ -1,0 +1,1 @@
+export function dateDE(value,{year=true}={}){if(!value)return '';const date=new Date(value.length===10?value+'T12:00:00':value);return Number.isFinite(date.getTime())?new Intl.DateTimeFormat('de-DE',{day:'2-digit',month:'2-digit',...(year?{year:'numeric'}:{})}).format(date):'';}

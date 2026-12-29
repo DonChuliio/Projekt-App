@@ -1,3 +1,4 @@
+import {watchView,currentOwner,messageNode} from '../utils/view-state.js?v=1.122';
 // js/todo/todo.js
 
 import {
@@ -23,35 +24,36 @@ async function initList(type) {
         return;
     }
 
-    let todos = [];
+    let todos = [],serial=0,adding=false;
 
     async function reloadTodos() {
+        const owner=currentOwner(),request=++serial;if(!owner)return;
+        messageNode(list,'Aufgaben werden geladen …');
         try {
-            try { await syncRoutineTodos(); } catch (error) { console.error(error); }
-            todos = await loadTodos(type);
-            renderList(list, todos, type, reloadTodos);
-        } catch (error) {
-            console.log(`To-Do ${type} noch nicht geladen:`, error.message);
-        }
+            try { await syncRoutineTodos(); } catch { /* Existing sync status handles retry on next open. */ }
+            const rows=await loadTodos(type);if(owner!==currentOwner()||request!==serial)return;
+            todos=rows;renderList(list,todos,type,reloadTodos);
+            if(!todos.length)messageNode(list,type==='a'?'Keine wichtigen Aufgaben offen.':'Keine Aufgaben für später.');
+        } catch {if(owner===currentOwner()&&request===serial)messageNode(list,'Aufgaben konnten nicht geladen werden.',{error:true,retry:reloadTodos});}
     }
-
-    await reloadTodos();
-
+    watchView('todo',{load:reloadTodos,clear:()=>{serial++;todos=[];list.replaceChildren();}});
     async function addCurrentTodo() {
         const text = input.value.trim();
-        if (!text) return;
+        if (!text||adding) return;
+        adding=true;const owner=currentOwner();
 
         addButton.disabled = true;
 
         try {
             await addTodo(text, type);
+            if(owner!==currentOwner())return;
             input.value = "";
             document.dispatchEvent(new CustomEvent("dock:todos-changed"));
             input.focus();
         } catch (error) {
-            console.error("To-Do konnte nicht hinzugefügt werden:", error);
+            if(owner===currentOwner())messageNode(list,"Speichern fehlgeschlagen. Dein Text bleibt erhalten.",{error:true,retry:addCurrentTodo});
         } finally {
-            addButton.disabled = false;
+            adding=false;addButton.disabled = false;
         }
     }
 
@@ -98,13 +100,13 @@ function renderList(listElement, todos, type, reloadTodos) {
             type === "a" ? "Zu Später verschieben" : "Zu Wichtig verschieben";
 
         moveButton.addEventListener("click", async () => {
-            moveButton.disabled = true;
+            if(moveButton.disabled)return;moveButton.disabled = true;
 
             try {
                 await updateTodoPriority(todo.id, targetType);
                 document.dispatchEvent(new CustomEvent("dock:todos-changed"));
             } catch (error) {
-                console.error("To-Do konnte nicht verschoben werden:", error);
+                messageNode(listElement,"Aufgabe konnte nicht verschoben werden.",{error:true,retry:reloadTodos});
                 moveButton.disabled = false;
             }
         });
@@ -126,13 +128,13 @@ function renderList(listElement, todos, type, reloadTodos) {
         deleteButton.setAttribute("aria-label", "Aufgabe erledigen");
 
         deleteButton.addEventListener("click", async () => {
-            deleteButton.disabled = true;
+            if(deleteButton.disabled)return;deleteButton.disabled = true;
 
             try {
                 await completeTodo(todo.id);
                 document.dispatchEvent(new CustomEvent("dock:todos-changed"));
             } catch (error) {
-                console.error("To-Do konnte nicht gelöscht werden:", error);
+                messageNode(listElement,"Aufgabe konnte nicht erledigt werden.",{error:true,retry:reloadTodos});
                 deleteButton.disabled = false;
             }
         });

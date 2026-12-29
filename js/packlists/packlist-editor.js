@@ -10,18 +10,19 @@ export async function initPacklistEditor() {
     const content = document.getElementById("packlist-edit-content");
     if (!content) return;
 
-    content.innerHTML = "";
+    content.textContent = "Packliste wird geladen …";
 
     let packlist;
 
     try {
         packlist = await loadPacklist(id());
     } catch (error) {
-        console.error(error);
+        content.textContent="Packliste konnte nicht geladen werden.";const retry=document.createElement("button");retry.textContent="Erneut versuchen";retry.onclick=initPacklistEditor;content.append(retry);
         return;
     }
 
-    if (!packlist) return;
+    content.replaceChildren();
+    if (!packlist){content.textContent="Keine aktive Packliste gewählt.";return;}
 
     packlist.buckets ||= [];
     document.getElementById("packlist-edit-title").textContent = packlist.name;

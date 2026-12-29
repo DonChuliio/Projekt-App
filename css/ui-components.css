@@ -6,8 +6,8 @@
 #app button[data-ui-intent="secondary"] {background:var(--ui-surface);color:var(--ui-text);border:1px solid var(--ui-border);}
 #app button[data-ui-intent="danger"] {background:var(--ui-danger);color:var(--ui-on-danger);border:1px solid transparent;}
 #app button[data-ui-intent="success"] {background:var(--ui-success);color:var(--ui-on-primary);border:1px solid transparent;}
-#app button[data-ui-intent="primary"]:hover {background:var(--ui-primary-hover);}
-#app button[data-ui-intent="secondary"]:hover {background:var(--ui-surface-hover);}
+#app button[data-ui-intent="primary"]:not(:disabled):hover {background:var(--ui-primary-hover);}
+#app button[data-ui-intent="secondary"]:not(:disabled):hover {background:var(--ui-surface-hover);}
 #app button:disabled {opacity:1;color:var(--ui-disabled);background:#303236;border-color:#62666b;cursor:not-allowed;transform:none;}
 #app :where(button,input,select,textarea,summary,a):focus-visible {outline:3px solid var(--ui-focus);outline-offset:3px;}
 #app :where(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),select,textarea) {width:100%;min-height:var(--ui-hit);font:inherit;font-size:16px;line-height:1.4;background:var(--ui-surface);color:var(--ui-text);border:1px solid var(--ui-border);border-radius:var(--ui-radius);padding:10px 12px;color-scheme:dark;}
@@ -94,3 +94,6 @@
 #app .game-create-form,#app .celebrity-create-form,#app .buzzer-setup {display:grid;gap:16px;max-width:var(--ui-form-width);padding:16px;border:1px solid var(--ui-border);border-radius:var(--ui-card-radius);}
 #app .pack-item {display:block;width:100%;text-align:left;}
 #app .pack-item[aria-pressed=true] {border-color:var(--ui-success);text-decoration:line-through;}
+
+#app button:not(:disabled):active {filter:brightness(.92);transform:translateY(1px);}
+#app summary {min-height:44px;}
