@@ -41,7 +41,7 @@ export async function loadCalendarTasks(year, week = null) {
 
     if (!response.ok) {
         throw new Error(
-            `Kalender konnte nicht geladen werden (${response.status}): ${await response.text()}`
+            `Kalender konnte nicht geladen werden (${response.status})`
         );
     }
 
@@ -65,7 +65,7 @@ export async function addCalendarTask(year, week, taskId) {
 
     if (!response.ok) {
         throw new Error(
-            `Kalender-Aufgabe konnte nicht gespeichert werden (${response.status}): ${await response.text()}`
+            `Kalender-Aufgabe konnte nicht gespeichert werden (${response.status})`
         );
     }
 
@@ -84,7 +84,7 @@ export async function deleteCalendarTask(year, week, taskId) {
 
     if (!response.ok) {
         throw new Error(
-            `Kalender-Aufgabe konnte nicht gelöscht werden (${response.status}): ${await response.text()}`
+            `Kalender-Aufgabe konnte nicht gelöscht werden (${response.status})`
         );
     }
 }
@@ -104,7 +104,7 @@ export async function setCalendarTaskDone(id, done) {
 
     if (!response.ok) {
         throw new Error(
-            `Kalender-Aufgabe konnte nicht aktualisiert werden (${response.status}): ${await response.text()}`
+            `Kalender-Aufgabe konnte nicht aktualisiert werden (${response.status})`
         );
     }
 }

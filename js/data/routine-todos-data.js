@@ -39,7 +39,7 @@ export function initRoutineTodos() {
             const status = document.getElementById("routine-sync-status");
             if (status) status.textContent = "";
         } catch (error) {
-            console.error(error);
+            console.warn("Vorgang fehlgeschlagen.");
             const status = document.getElementById("routine-sync-status");
             if (status) status.textContent = "Routinen konnten nicht übernommen werden. Beim nächsten Öffnen wird erneut geprüft.";
         }

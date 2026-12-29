@@ -230,7 +230,7 @@ export async function updateTodoPriority(id, priority) {
     );
 
     if (!response.ok) {
-        const errorText = await response.text();
+        const errorText = "Vorgang fehlgeschlagen. Bitte erneut versuchen.";
         throw new Error(
             `To-Do konnte nicht verschoben werden (${response.status}): ${errorText}`
         );

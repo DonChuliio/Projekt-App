@@ -8,7 +8,7 @@ class N{
 
 let columns=[{id:'c1',name:'Alt'},{id:'c2',name:'Andere'}],tasks=[{task_id:'t1',column_id:'c1',name:'Bestehend',weeks:[1,53]},{task_id:'t2',column_id:'c2',name:'Andere Aufgabe',weeks:[2]}],count=0,notifications=0,fail=false,logged=true;
 const host=new N('div');host.connected=true;
-const ctx={console,Date,Number,String,Set,CustomEvent:class{},document:{createElement:t=>new N(t),dispatchEvent:()=>notifications++},getSession:()=>logged?{user:{id:'owner'}}:null,getISOWeekYear:()=>2026,getISOWeeksInYear:y=>y===2026?53:52,
+const ctx={console,Date,Number,String,Set,CustomEvent:class{},document:{createElement:t=>new N(t),dispatchEvent:()=>notifications++},getSession:()=>logged?{user:{id:'owner'}}:null,getISOWeek:()=>53,getISOWeekYear:()=>2026,getISOWeeksInYear:y=>y===2026?53:52,
  loadRoutineTemplates:async()=>({columns:columns.filter(c=>!c.archived).map(c=>({...c})),tasks:tasks.filter(t=>!t.archived).map(t=>({...t,weeks:[...t.weeks]}))}),
  addRoutineColumn:async name=>{const c={id:'c'+(++count+2),name};columns.push(c);return c;},addRoutineTask:async(column_id,name)=>tasks.push({task_id:'custom'+(++count),column_id,name,weeks:[]}),
  renameRoutineTask:async(id,name)=>{if(fail)throw Error('Synthetic rename error');tasks.find(t=>t.task_id===id).name=name;},

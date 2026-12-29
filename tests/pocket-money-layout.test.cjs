@@ -9,8 +9,9 @@ assert.match(rule('#pocket-money-content .recurring-form .loan-input-unit input'
 assert.match(rule('#pocket-money-content .recurring-form input[type="date"]'),/appearance:none/);
 assert.match(rule('#pocket-money-content .recurring-form-actions'),/flex-wrap:wrap/);
 assert.match(rule('#pocket-money-content .recurring-form-actions button'),/min-width:0/);
-// The fix is CSS-only: existing field types, constraints and submission remain unchanged.
-assert.match(source,/name="amount" type="number" min="0.01" step="0.01"/);
-assert.match(source,/name="date" type="date" required/);assert.match(source,/all.push\(await addPocketMoneyExpense\(v\)\)/);
+// Field construction now uses the common component; constraints and submission survive.
+assert.match(source,/amount.min='0.01'/);assert.match(source,/amount.step='0.01'/);
+assert.match(source,/required:true,type:'date',value:iso\(new Date\(\)\),name:'date'/);
+assert.match(source,/await addPocketMoneyExpense/);
 for(const viewport of [320,375,390,430,768,1280]){const available=viewport-32,formPaddingAndBorder=30,content=available-formPaddingAndBorder;assert.ok(content>0);assert.ok(content<=available,'zero-min grid/form cap fits available width');}
 console.log('PASS #35: scoped form/zero-min grid, bounded inputs/native date, shrinking amount field, wrapping actions and unchanged booking constraints. CSS contract checks at 320–1280px; no physical rendering claim.');

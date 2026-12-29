@@ -26,7 +26,7 @@ function page(storage=memory(),token=invite,{visible=true}={}){
  const doc={visibilityState:visible?'visible':'hidden',getElementById(){return null;},querySelector(){return null;},createElement:t=>new Node(t),createElementNS:(_,t)=>new Node(t),addEventListener:(k,f)=>(events[k]??=new Set()).add(f),removeEventListener:(k,f)=>events[k]?.delete(f)};
  const win={localStorage:storage,addEventListener:(k,f)=>(events[k]??=new Set()).add(f),removeEventListener:(k,f)=>events[k]?.delete(f)};
  const ctx={document:doc,window:win,URL,URLSearchParams,location:{href:'https://example.invalid/imposter-host.html',hash:''},navigator:{clipboard:{writeText:async()=>{}}},gameRpc:rpc,setInterval:f=>{timers.add(f);return f;},clearInterval:f=>timers.delete(f)};
- vm.createContext(ctx);
+ vm.createContext(ctx);require('./helpers/ui-dom.cjs')(ctx,{games:true});
  for(const path of ['js/games/stats.js','js/games/admin-ui.js','js/games/host-session.js','js/games/host.js'])vm.runInContext(fs.readFileSync(path,'utf8').replace(/^import .*\n/gm,'').replace(/^export /gm,'').replace(/^initHostPage\(\);$/m,''),ctx);
  vm.runInContext('initHostPage',ctx)({root,view,identityRoot:identity,navBack:back,home,invite:token,rpc,storage});
  return {root,identity,back,home,storage,doc,timers,emit(k,e={}){for(const f of [...(events[k]||[])])f(e);}};
@@ -43,7 +43,7 @@ function submit(p,name){const f=p.root.querySelector('form');f.querySelector('in
  a.home.emit('click');await settle();assert.ok(a.root.querySelector('.game-list'));submit(a,'Zweites Spiel');await settle();a.back.emit('click');await settle();assert.equal(a.root.querySelector('.game-list').children.length,2,'Back preserves draft');
  const reloaded=page(a.storage);await settle();assert.ok(reloaded.identity.querySelectorAll('h2').some(n=>n.textContent==='Host: Anna'));assert.equal(reloaded.root.querySelector('.game-list').children.length,2);
  const device2=page();click(device2,'Bereits Host gewesen');submit(device2,'ANNA');await settle();assert.equal(device2.root.querySelector('.game-list').children.length,2,'name restores across devices');
- const b=page();click(b,'Zum ersten Mal Host');submit(b,'Ben');await settle();assert.equal(b.root.querySelector('.game-list'),undefined);submit(b,'Ben Spiel');await settle();b.home.emit('click');await settle();assert.equal(b.root.querySelector('.game-list').children.length,1);
+ const b=page();click(b,'Zum ersten Mal Host');submit(b,'Ben');await settle();assert.equal(b.root.querySelector('.game-list').querySelectorAll('button').length,0);submit(b,'Ben Spiel');await settle();b.home.emit('click');await settle();assert.equal(b.root.querySelector('.game-list').children.length,1);
  const duplicate=page();click(duplicate,'Zum ersten Mal Host');submit(duplicate,' aNNa ');await settle();assert.match(duplicate.root.querySelector('[role="status"]').textContent,/vergeben/);assert.equal(duplicate.identity.children.length,0);
  click(b,'Host wechseln',b.identity);assert.equal(b.storage.getItem('dock-imposter-host:'+invite),null);click(b,'Bereits Host gewesen');submit(b,'Unbekannt');await settle();assert.match(b.root.querySelector('[role="status"]').textContent,/nicht bekannt/);assert.equal(hosts.size,2);
  const invalid=page(memory(),'bad');assert.equal(invalid.home.disabled,true);assert.match(invalid.root.querySelector('[role="status"]').textContent,/unvollständig/);

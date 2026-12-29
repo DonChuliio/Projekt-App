@@ -15,6 +15,7 @@ const VAPID_PUBLIC_KEY =
     "BGK06tFp_McKbIERoqB3Vm-rYyF83BFnKSCqwICBswnZslLXpspVFZYdsWoVZJib4YoAGZ_eFwsODALJ7p_xU44";
 
 let serviceWorkerRegistration = null;
+let activationPending=false;
 
 
 /* =========================================================
@@ -24,6 +25,9 @@ let serviceWorkerRegistration = null;
 export async function initPush() {
 
     initPushButtons();
+    const settings=document.querySelector('[data-view="settings"]');
+    if(settings)new MutationObserver(()=>{if(!settings.classList.contains('hidden'))updatePermissionStatus();}).observe(settings,{attributes:true,attributeFilter:['class']});
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)updatePermissionStatus();});
     await updatePermissionStatus();
 
     if (!("serviceWorker" in navigator)) {
@@ -101,8 +105,12 @@ function initPushButtons() {
    ========================================================= */
 
 async function enablePushNotifications() {
-
+    if(activationPending)return;
+    activationPending=true;
+    const controls=[document.getElementById('push-enable'),document.getElementById('push-test')].filter(Boolean);controls.forEach(b=>b.disabled=true);
     try {
+        const readiness=await devicePushState(serviceWorkerRegistration);
+        if(!readiness.canEnable){updatePushStatus(readiness.text);return;}
 
         const permission =
             await Notification.requestPermission();
@@ -183,7 +191,7 @@ async function enablePushNotifications() {
         updatePushStatus(
             "Push konnte nicht aktiviert werden."
         );
-    }
+    } finally {activationPending=false;await updatePermissionStatus();}
 }
 
 

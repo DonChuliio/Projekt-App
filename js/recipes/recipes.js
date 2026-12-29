@@ -192,7 +192,7 @@ function openRecipeMenu(recipe) {
             overlay.remove();
             await renderRecipes();
         } catch (error) {
-            console.error("Rezept konnte nicht gelöscht werden:", error);
+            console.warn("Rezept konnte nicht gelöscht werden:");
             alert("Das Rezept konnte nicht gelöscht werden.");
             remove.disabled = false;
         }
@@ -325,7 +325,7 @@ function openRecipeEditor(recipe = null) {
             showView("red-folder");
             await renderRecipes();
         } catch (error) {
-            console.error("Rezept konnte nicht gespeichert werden:", error);
+            console.warn("Rezept konnte nicht gespeichert werden:");
             alert("Das Rezept konnte nicht gespeichert werden.");
             save.disabled = false;
             save.textContent = "Speichern";
@@ -429,7 +429,7 @@ function openRecipeExport(recipe) {
             window.location.href =
                 `https://dock-woad.vercel.app/api/bring-export?id=${encodeURIComponent(id)}`;
         } catch (error) {
-            console.error("Bring!-Export fehlgeschlagen:", error);
+            console.warn("Bring!-Export fehlgeschlagen:");
             alert("Der Bring!-Export konnte nicht vorbereitet werden.");
             confirm.disabled = false;
             confirm.textContent = "Auswahl bestätigen";

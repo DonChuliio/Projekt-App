@@ -29,7 +29,7 @@ async function api(url, options = {}) {
     if(owner!==getSession()?.user?.id)throw Error("Anmeldung geändert.");
     if (!response.ok) {
         throw new Error(
-            `Rezept-Fehler ${response.status}: ${await response.text()}`
+            `Rezept-Fehler ${response.status}`
         );
     }
 

@@ -19,7 +19,7 @@ export async function loadCalendarSettings() {
         `${TABLE_URL}?select=month_end_savings_reminder,month_start_balance_reminder&limit=1`,
         { headers: await createHeaders() }
     );
-    if (!response.ok) throw new Error(`Kalender-Einstellungen konnten nicht geladen werden (${response.status}): ${await response.text()}`);
+    if (!response.ok) throw new Error(`Kalender-Einstellungen konnten nicht geladen werden (${response.status})`);
     const rows = await response.json();
     return rows[0] || null;
 }
@@ -36,7 +36,7 @@ export async function saveMonthEndSavingsReminder(enabled) {
             })
         }
     );
-    if (!response.ok) throw new Error(`Kalender-Einstellung konnte nicht gespeichert werden (${response.status}): ${await response.text()}`);
+    if (!response.ok) throw new Error(`Kalender-Einstellung konnte nicht gespeichert werden (${response.status})`);
 }
 
 export async function saveMonthStartBalanceReminder(enabled) {
@@ -51,5 +51,5 @@ export async function saveMonthStartBalanceReminder(enabled) {
             })
         }
     );
-    if (!response.ok) throw new Error(`Monatsabgleich-Erinnerung konnte nicht gespeichert werden (${response.status}): ${await response.text()}`);
+    if (!response.ok) throw new Error(`Monatsabgleich-Erinnerung konnte nicht gespeichert werden (${response.status})`);
 }
