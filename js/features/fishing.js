@@ -1,6 +1,6 @@
 import {dateDE} from '../ui/format.js?v=1.122';
 import {navTile,disclosure} from '../ui/components.js?v=1.122';
-import {el,btn,form,mount,rows,save,remove,request,uid} from './core.js?v=1.120';
+import {el,btn,form,mount,rows,save,remove,request,uid} from './core.js?v=1.122';
 const speciesFields=[['name','Fischart'],['length_cm','PB Länge (cm)','number'],['weight_kg','PB Gewicht (kg)','number'],['caught_on','Fangdatum','date'],['place','Fangort']];
 const rodFields=[['name','Name'],['model','Hersteller / Modell'],['length_cm','Länge (cm)','number'],['casting_min','Wurfgewicht von (g)','number'],['casting_max','Wurfgewicht bis (g)','number'],['test_lbs','Alternativ: Testkurve (lbs)','number'],['notes','Kommentar','textarea']];
 const reelFields=[['name','Name'],['model','Hersteller / Modell'],['size','Rollengröße'],['line_name','Schnurbezeichnung'],['line_type','Schnurtyp','text',[['','Nicht angegeben'],['mono','Monofil'],['braided','Geflochten']]],['diameter_mm','Durchmesser (mm)','number'],['line_m','Aufgespulte Länge (m)','number'],['notes','Kommentar','textarea']];

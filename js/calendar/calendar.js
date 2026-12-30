@@ -1,5 +1,5 @@
 import { initRoutineEditor } from './routine-editor.js?v=1.122';
-import { loadCalendarSettings,saveMonthEndSavingsReminder,saveMonthStartBalanceReminder } from '../data/calendar-settings-data.js?v=1.30';
+import { loadCalendarSettings,saveMonthEndSavingsReminder,saveMonthStartBalanceReminder } from '../data/calendar-settings-data.js?v=1.122';
 import {watchView,messageNode,currentOwner} from '../utils/view-state.js?v=1.122';
 export function initCalendar(){const view=document.querySelector('[data-view="calendar-edit"]');if(!view)return;
  watchView('calendar-edit',{load:async context=>{document.getElementById('week-plan-editor')?.remove();const editor=document.createElement('div');editor.id='week-plan-editor';view.append(editor);await initRoutineEditor(editor);if(!context.current())return;

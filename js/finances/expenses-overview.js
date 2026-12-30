@@ -1,7 +1,7 @@
 import {watchView,currentOwner,messageNode} from '../utils/view-state.js?v=1.122';
-import { loadRecurringTransactions } from "../data/recurring-transactions-data.js?v=1.32";
-import { loadPocketMoneyExpenses } from "../data/pocket-money-data.js?v=1.32";
-import { loadMonthlyAdjustment,saveMonthlyAdjustment } from "../data/monthly-expense-adjustments-data.js?v=1.32";
+import { loadRecurringTransactions } from "../data/recurring-transactions-data.js?v=1.122";
+import { loadPocketMoneyExpenses } from "../data/pocket-money-data.js?v=1.122";
+import { loadMonthlyAdjustment,saveMonthlyAdjustment } from "../data/monthly-expense-adjustments-data.js?v=1.122";
 const euro=v=>new Intl.NumberFormat("de-DE",{style:"currency",currency:"EUR"}).format(Number(v)||0);
 const isoMonth=(y,m)=>`${y}-${String(m+1).padStart(2,"0")}-01`;
 const daysInMonth=(y,m)=>new Date(y,m+1,0).getDate();

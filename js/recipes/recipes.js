@@ -11,7 +11,7 @@ import {
     createRecipe,
     updateRecipe,
     deleteRecipe
-} from "../data/recipes-data.js?v=1.105";
+} from "../data/recipes-data.js?v=1.122";
 
 let recipes = [];
 let initialized = false;

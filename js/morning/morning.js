@@ -5,8 +5,8 @@ import { upcomingBirthdays, nextBirthdayLabel } from '../birthdays/model.js?v=1.
 import { morningEnd, morningReminders } from './model.js?v=1.114';
 // Guten-Morgen-Ansicht: vorhandene Daten, keine eigenen Aufgabenbestände.
 import { getSession, isLoggedIn, getValidAccessToken } from "../auth/auth.js";
-import { loadTodos } from "../data/todo-data.js?v=1.59";
-import { syncRoutineTodos } from "../data/routine-todos-data.js?v=1.59";
+import { loadTodos } from "../data/todo-data.js?v=1.122";
+import { syncRoutineTodos } from "../data/routine-todos-data.js?v=1.122";
 import { getISOWeek } from "../utils/date.js";
 import { showView } from "../router.js";
 

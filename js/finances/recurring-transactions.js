@@ -4,7 +4,7 @@ import {
     addRecurringTransaction,
     deleteRecurringTransaction,
     updateRecurringTransaction
-} from "../data/recurring-transactions-data.js?v=1.72";
+} from "../data/recurring-transactions-data.js?v=1.122";
 
 const GROUPS = [
     { frequency: "monthly", title: "Monatlich" },

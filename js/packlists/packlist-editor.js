@@ -1,215 +1,29 @@
-import { showView } from "../router.js";
-import { loadPacklist, updatePacklist, deletePacklist } from "../data/packlist-data.js?v=0.97";
-import { renderPacklists } from "./packlists.js?v=0.97";
-
-function id() {
-    return sessionStorage.getItem("active-packlist-id");
-}
-
-export async function initPacklistEditor() {
-    const content = document.getElementById("packlist-edit-content");
-    if (!content) return;
-
-    content.textContent = "Packliste wird geladen …";
-
-    let packlist;
-
-    try {
-        packlist = await loadPacklist(id());
-    } catch (error) {
-        content.textContent="Packliste konnte nicht geladen werden.";const retry=document.createElement("button");retry.textContent="Erneut versuchen";retry.onclick=initPacklistEditor;content.append(retry);
-        return;
-    }
-
-    content.replaceChildren();
-    if (!packlist){content.textContent="Keine aktive Packliste gewählt.";return;}
-
-    packlist.buckets ||= [];
-    document.getElementById("packlist-edit-title").textContent = packlist.name;
-
-    if (packlist.buckets.length < 5) {
-        const addBucketButton = document.createElement("button");
-        addBucketButton.type = "button";
-        addBucketButton.className = "packlist-add-bucket";
-        addBucketButton.textContent = "+ Bucket";
-        addBucketButton.setAttribute("aria-label", "Bucket hinzufügen");
-        addBucketButton.title = "Bucket hinzufügen";
-
-        addBucketButton.onclick = async () => {
-            packlist.buckets.push({
-                id: crypto.randomUUID(),
-                name: "",
-                collapsed: false,
-                items: []
-            });
-
-            await updatePacklist(packlist.id, {
-                buckets: packlist.buckets
-            });
-
-            await initPacklistEditor();
-
-            const bucketInputs = content.querySelectorAll(".packlist-bucket-name");
-            bucketInputs[bucketInputs.length - 1]?.focus();
-        };
-
-        content.appendChild(addBucketButton);
-    }
-
-    for (const bucket of packlist.buckets) {
-        bucket.items ||= [];
-
-        const section = document.createElement("section");
-        section.className = "packlist-bucket-editor";
-
-        const header = document.createElement("div");
-        header.className = "packlist-bucket-header";
-
-        const toggle = document.createElement("button");
-        toggle.type = "button";
-        toggle.className = "packlist-bucket-toggle";
-        toggle.textContent = bucket.collapsed ? ">" : "v";
-        toggle.setAttribute(
-            "aria-label",
-            bucket.collapsed ? "Bucket aufklappen" : "Bucket zuklappen"
-        );
-
-        toggle.onclick = async () => {
-            bucket.collapsed = !bucket.collapsed;
-
-            await updatePacklist(packlist.id, {
-                buckets: packlist.buckets
-            });
-
-            await initPacklistEditor();
-        };
-
-        const title = document.createElement("input");
-        title.className = "packlist-bucket-name";
-        title.value = bucket.name;
-        title.placeholder = "Bucketname";
-
-        title.onchange = async () => {
-            bucket.name = title.value.trim();
-
-            await updatePacklist(packlist.id, {
-                buckets: packlist.buckets
-            });
-        };
-
-        const deleteBucket = document.createElement("button");
-        deleteBucket.type = "button";
-        deleteBucket.className = "packlist-bucket-delete";
-        deleteBucket.textContent = "×";
-        deleteBucket.setAttribute("aria-label", "Bucket löschen");
-        deleteBucket.title = "Bucket löschen";
-
-        deleteBucket.onclick = async () => {
-            if (!confirm("Bucket wirklich löschen?")) return;
-
-            const itemIds = new Set(bucket.items.map(item => item.id));
-            packlist.buckets = packlist.buckets.filter(
-                currentBucket => currentBucket.id !== bucket.id
-            );
-            packlist.progress = (packlist.progress || []).filter(
-                itemId => !itemIds.has(itemId)
-            );
-
-            await updatePacklist(packlist.id, {
-                buckets: packlist.buckets,
-                progress: packlist.progress
-            });
-
-            await initPacklistEditor();
-        };
-
-        header.append(toggle, title, deleteBucket);
-        section.appendChild(header);
-
-        if (!bucket.collapsed) {
-            const items = document.createElement("div");
-            items.className = "packlist-editor-items";
-
-            for (const item of bucket.items) {
-                const row = document.createElement("div");
-                row.className = "packlist-editor-item";
-
-                const text = document.createElement("span");
-                text.textContent = item.text;
-
-                const remove = document.createElement("button");
-                remove.type = "button";
-                remove.className = "packlist-item-delete";
-                remove.textContent = "×";
-                remove.setAttribute("aria-label", "Item löschen");
-
-                remove.onclick = async () => {
-                    bucket.items = bucket.items.filter(
-                        currentItem => currentItem.id !== item.id
-                    );
-
-                    packlist.progress = (packlist.progress || []).filter(
-                        itemId => itemId !== item.id
-                    );
-
-                    await updatePacklist(packlist.id, {
-                        buckets: packlist.buckets,
-                        progress: packlist.progress
-                    });
-
-                    await initPacklistEditor();
-                };
-
-                row.append(text, remove);
-                items.appendChild(row);
-            }
-
-            const addRow = document.createElement("div");
-            addRow.className = "packlist-add-item-row";
-
-            const addItemButton = document.createElement("button");
-            addItemButton.type = "button";
-            addItemButton.className = "packlist-icon-button";
-            addItemButton.textContent = "+";
-            addItemButton.setAttribute("aria-label", "Item hinzufügen");
-
-            const itemInput = document.createElement("input");
-            itemInput.type = "text";
-            itemInput.placeholder = "Neues Item";
-            itemInput.className = "packlist-new-item";
-
-            async function addItem() {
-                const text = itemInput.value.trim();
-                if (!text) {
-                    itemInput.focus();
-                    return;
-                }
-
-                bucket.items.push({
-                    id: crypto.randomUUID(),
-                    text
-                });
-
-                await updatePacklist(packlist.id, {
-                    buckets: packlist.buckets
-                });
-
-                await initPacklistEditor();
-            }
-
-            addItemButton.onclick = addItem;
-            itemInput.addEventListener("keydown", event => {
-                if (event.key === "Enter") {
-                    event.preventDefault();
-                    addItem();
-                }
-            });
-
-            addRow.append(addItemButton, itemInput);
-            items.appendChild(addRow);
-            section.appendChild(items);
-        }
-
-        content.appendChild(section);
-    }
+import {loadPacklist,updatePacklist} from '../data/packlist-data.js?v=1.122';
+import {getSession} from '../auth/auth.js';
+import {el,button,icon,status} from '../ui/components.js?v=1.122';
+let generation=0;
+document.addEventListener('dock:auth-changed',()=>{generation++;document.getElementById('packlist-edit-content')?.replaceChildren();});
+export async function initPacklistEditor(){
+ const root=document.getElementById('packlist-edit-content'),owner=getSession()?.user?.id,serial=++generation,id=sessionStorage.getItem('active-packlist-id');if(!root||!owner||!id)return;
+ const live=()=>serial===generation&&owner===getSession()?.user?.id&&!document.querySelector('[data-view="packlist-edit"]').classList.contains('hidden');
+ root.replaceChildren(el('p','Packliste wird geladen …','ui-loading'));let packlist,busy=false;
+ try{packlist=await loadPacklist(id);if(!live())return;}catch{if(live())root.replaceChildren(el('p','Packliste konnte nicht geladen werden.','ui-error'),button('Erneut versuchen',initPacklistEditor));return;}
+ if(!packlist){root.replaceChildren(el('p','Keine aktive Packliste gewählt.','ui-muted'));return;}packlist.buckets||=[];document.getElementById('packlist-edit-title').textContent=packlist.name;
+ async function persist(next,{redraw=true,focusLast=false}={}){if(busy||!live())return;busy=true;const controls=[...root.querySelectorAll('button,input')];controls.forEach(n=>n.disabled=true);status(root,'Speichert …');root.querySelector('.packlist-save-retry')?.remove();
+  try{await updatePacklist(id,{buckets:next.buckets,progress:next.progress||[]});if(!live())return;packlist=next;if(redraw)draw();status(root,'Gespeichert.');if(focusLast)root.querySelectorAll('.packlist-bucket-name').item(packlist.buckets.length-1)?.focus();}
+  catch{if(live()){status(root,'Speichern fehlgeschlagen. Eingaben bleiben erhalten.',{error:true});const retry=button('Erneut speichern',()=>persist(next,{redraw,focusLast}));retry.className='packlist-save-retry';root.append(retry);}}
+  finally{busy=false;controls.forEach(n=>n.disabled=false);}
+ }
+ function confirm(text,action){if(busy)return;root.querySelector('.ui-confirm')?.remove();const box=el('section',undefined,'ui-confirm');box.append(el('p',text),button('Löschen bestätigen',action,{intent:'danger'}),button('Abbrechen',()=>box.remove()));root.prepend(box);}
+ function draw(){root.replaceChildren();if(packlist.buckets.length<5)root.append(button('Bucket hinzufügen',()=>{const next=structuredClone(packlist);next.buckets.push({id:crypto.randomUUID(),name:'',collapsed:false,items:[]});persist(next,{focusLast:true});},{intent:'primary'}));
+  if(!packlist.buckets.length)root.append(el('p','Noch keine Kategorien. Füge einen Bucket hinzu.','ui-muted'));
+  for(const bucket of packlist.buckets){bucket.items||=[];const section=el('section',undefined,'packlist-bucket-editor'),header=el('div',undefined,'packlist-bucket-header'),toggle=button('Bucket auf-/zuklappen',()=>{const next=structuredClone(packlist);next.buckets.find(b=>b.id===bucket.id).collapsed=!bucket.collapsed;persist(next);},{iconName:'chevron',iconOnly:true});toggle.classList.add('ui-toggle');toggle.setAttribute('aria-expanded',String(!bucket.collapsed));
+   const title=el('input');title.className='packlist-bucket-name';title.value=bucket.name;title.placeholder='Bucketname';title.setAttribute('aria-label','Bucketname');title.onchange=()=>{const next=structuredClone(packlist);next.buckets.find(b=>b.id===bucket.id).name=title.value.trim();persist(next,{redraw:false});};
+   const remove=button('Bucket löschen',()=>confirm('Bucket und seine Einträge wirklich löschen?',()=>{const next=structuredClone(packlist),ids=new Set(bucket.items.map(i=>i.id));next.buckets=next.buckets.filter(b=>b.id!==bucket.id);next.progress=(next.progress||[]).filter(i=>!ids.has(i));persist(next);}),{iconName:'trash',iconOnly:true,intent:'danger'});header.append(toggle,title,remove);section.append(header);
+   if(!bucket.collapsed){const items=el('div',undefined,'packlist-editor-items');for(const item of bucket.items){const row=el('div',undefined,'packlist-editor-item');row.append(el('span',item.text),button('Item löschen',()=>{const next=structuredClone(packlist);next.buckets.find(b=>b.id===bucket.id).items=bucket.items.filter(i=>i.id!==item.id);next.progress=(next.progress||[]).filter(i=>i!==item.id);persist(next);},{iconName:'trash',iconOnly:true,intent:'danger'}));items.append(row);}
+    const addRow=el('div',undefined,'packlist-add-item-row'),input=el('input');input.type='text';input.placeholder='Neues Item';input.setAttribute('aria-label','Neues Item');const add=()=>{if(busy||!input.value.trim())return;const next=structuredClone(packlist);next.buckets.find(b=>b.id===bucket.id).items.push({id:crypto.randomUUID(),text:input.value.trim()});persist(next);};addRow.append(button('Item hinzufügen',add,{intent:'primary',iconName:'plus',iconOnly:true}),input);input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();add();}});items.append(addRow);section.append(items);
+   }root.append(section);
+  }
+ }
+ draw();
 }

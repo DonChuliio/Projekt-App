@@ -1,6 +1,6 @@
 import {dateDE} from '../ui/format.js?v=1.122';
 import {progress} from '../ui/components.js?v=1.122';
-import {el,btn,mount,rows,request,berlinDay,shiftDay} from './core.js?v=1.120';
+import {el,btn,mount,rows,request,berlinDay,shiftDay} from './core.js?v=1.122';
 import {fitnessDay,stats} from './fitness-model.js?v=1.120';
 export function initFitness(){let api,selected=berlinDay();
  async function settings(){const schedules=await rows('fitness_schedules','order=effective_from.asc,id.asc'),latest=schedules.at(-1),days=new Set(latest?.days||[]);api.back(list);api.draw(root=>{root.append(el('h3','Trainingstage'),el('p',latest?'Änderungen gelten ab morgen. Bisherige Tage bleiben unverändert.':'Fitness beginnt heute.'));const f=el('form');['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'].forEach((name,i)=>{const label=el('label',undefined,'feature-check'),c=el('input');c.type='checkbox';c.checked=days.has(i+1);c.onchange=()=>c.checked?days.add(i+1):days.delete(i+1);label.append(c,el('span',name));f.append(label);});const submit=el('button','Speichern');submit.type='submit';f.append(submit,btn('Abbrechen',()=>api.run(list)));f.onsubmit=e=>{e.preventDefault();api.run(async()=>{await request('/rest/v1/rpc/fitness_schedule',{method:'POST',body:{p_days:[...days].sort()}});document.dispatchEvent(new CustomEvent('dock:fitness-changed'));await list();});};root.append(f);});}

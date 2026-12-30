@@ -7,7 +7,7 @@ import {
     getISOWeek,
     getISOWeekYear
 } from "../utils/date.js";
-import { loadWaterTests, loadWaterTest, saveWaterTest } from "../data/watertest-data.js?v=0.97";
+import { loadWaterTests, loadWaterTest, saveWaterTest } from "../data/watertest-data.js?v=1.122";
 
 /*
  =========================================================

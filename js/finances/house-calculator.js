@@ -1,4 +1,4 @@
-import { loadHouseCalculation, saveHouseCalculation } from '../data/house-calculation-data.js?v=1.17';
+import { loadHouseCalculation, saveHouseCalculation } from '../data/house-calculation-data.js?v=1.122';
 import { calculationView } from '../utils/view-state.js?v=1.122';
 import { validLoan,projectLoan } from './loan-model.js?v=1.122';
 const euro=v=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(v);

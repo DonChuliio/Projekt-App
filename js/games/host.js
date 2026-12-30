@@ -1,5 +1,5 @@
 import { gameRpc } from './api.js?v=1.104';
-import { mountImposterAdmin } from './admin-ui.js?v=1.121';
+import { mountImposterAdmin } from './admin-ui.js?v=1.122';
 import { hostSessionStore } from './host-session.js?v=1.121';
 
 export function initHostPage({root=document.getElementById('host-content'),view=document.getElementById('host-view'),identityRoot=document.getElementById('host-identity'),navBack=document.querySelector('.back-button'),home=document.getElementById('host-home'),invite=new URLSearchParams(location.hash.slice(1)).get('invite'),rpc=gameRpc,storage}={}){

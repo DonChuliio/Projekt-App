@@ -6,8 +6,8 @@ import {
     addTodo,
     completeTodo,
     updateTodoPriority
-} from "../data/todo-data.js?v=1.59";
-import { syncRoutineTodos } from "../data/routine-todos-data.js?v=1.59";
+} from "../data/todo-data.js?v=1.122";
+import { syncRoutineTodos } from "../data/routine-todos-data.js?v=1.122";
 
 export function initTodo() {
     initList("a");

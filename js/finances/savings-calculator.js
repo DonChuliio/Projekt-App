@@ -1,4 +1,4 @@
-import { loadSavingsCalculation, saveSavingsCalculation } from '../data/savings-calculation-data.js?v=1.69';
+import { loadSavingsCalculation, saveSavingsCalculation } from '../data/savings-calculation-data.js?v=1.122';
 import { PLANS, valid, project } from './savings-model.js?v=1.69';
 import { calculationView } from '../utils/view-state.js?v=1.122';
 const euro=v=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(v);

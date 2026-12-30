@@ -1,9 +1,11 @@
+import {watchView,currentOwner,messageNode} from '../utils/view-state.js?v=1.122';
+import {el,button,field,status} from '../ui/components.js?v=1.122';
 import { SUPABASE_URL, SUPABASE_KEY } from "../config/supabase.js";
 import { getValidAccessToken } from "../auth/auth.js";
 import { showView } from "../router.js";
-import { loadPacklists, createPacklist, updatePacklist, deletePacklist } from "../data/packlist-data.js?v=0.97";
-import { initPacklistEditor } from "./packlist-editor.js?v=1.07";
-import { initPacklistRun } from "./packlist-run.js?v=1.07";
+import { loadPacklists, createPacklist, updatePacklist, deletePacklist } from "../data/packlist-data.js?v=1.122";
+import { initPacklistEditor } from "./packlist-editor.js?v=1.122";
+import { initPacklistRun } from "./packlist-run.js?v=1.122";
 
 function setTitle(id,name){const el=document.getElementById(id);if(el)el.textContent=name;}
 function selectPacklist(packlist, mode){
@@ -172,14 +174,20 @@ function openDialog(packlist){
  dialog.append(title,text,cont,fresh,edit,bring,remove,cancel);overlay.appendChild(dialog);(document.getElementById('app')||document.body).appendChild(overlay);
  overlay.onclick=e=>{if(e.target===overlay)overlay.remove();};
 }
+let listGeneration=0;
 export async function renderPacklists(){
- const list=document.getElementById("packlists-list");if(!list)return;list.innerHTML="";
- try{const rows=await loadPacklists();rows.forEach(p=>{const li=document.createElement("li");li.textContent=p.name;li.onclick=()=>openDialog(p);list.appendChild(li);});}
- catch(e){console.log("Packlisten noch nicht geladen:",e.message);}
+ const list=document.getElementById('packlists-list'),view=document.querySelector('[data-view="packlists"]'),owner=currentOwner(),serial=++listGeneration;if(!list||!owner||view?.classList.contains('hidden'))return;
+ messageNode(list,'Packlisten werden geladen …');
+ try{const rows=await loadPacklists();if(serial!==listGeneration||owner!==currentOwner())return;list.replaceChildren();if(!rows.length)messageNode(list,'Noch keine Packlisten. Lege eine neue Packliste an.');for(const p of rows){const li=el('li'),b=button(p.name,()=>openDialog(p));b.className='packlist-open';li.append(b);list.append(li);}}
+ catch{if(serial===listGeneration&&owner===currentOwner())messageNode(list,'Packlisten konnten nicht geladen werden.',{error:true,retry:renderPacklists});}
 }
 export function initPacklists(){
- const btn=document.getElementById("create-packlist");if(!btn)return;
- if(!btn.dataset.ready){btn.dataset.ready="1";btn.onclick=async()=>{const name=prompt("Name der Packliste:")?.trim();if(!name)return;await createPacklist(name);await renderPacklists();};}
- document.querySelector('[data-tile="packlists"]')?.addEventListener("click",renderPacklists);
- renderPacklists();
+ const add=document.getElementById('create-packlist');if(!add)return;
+ if(!add.dataset.ready){add.dataset.ready='1';add.onclick=()=>{
+  const existing=document.getElementById('packlist-create-form');if(existing){existing.querySelector('input').focus();return;}
+  const form=el('form');form.id='packlist-create-form';form.append(el('h3','Neue Packliste'));const name=field(form,'Name der Packliste',{required:true});name.maxLength=200;
+  const actions=el('div',undefined,'ui-actions'),save=button('Speichern',null,{intent:'primary'});save.type='submit';let busy=false;actions.append(save,button('Abbrechen',()=>{if(!busy)form.remove();}));form.append(actions);add.after(form);name.focus();
+  form.addEventListener('submit',async e=>{e.preventDefault();if(busy||!name.value.trim())return;busy=true;const owner=currentOwner();status(form,'Speichert …');form.querySelectorAll('button,input').forEach(n=>n.disabled=true);try{await createPacklist(name.value.trim());if(owner!==currentOwner())return;form.remove();await renderPacklists();status(document.querySelector('[data-view="packlists"]'),'Gespeichert.');}catch{if(owner===currentOwner())status(form,'Speichern fehlgeschlagen. Dein Name bleibt erhalten. Bitte erneut versuchen.',{error:true});}finally{busy=false;form.querySelectorAll('button,input').forEach(n=>n.disabled=false);}});
+ };}
+ watchView('packlists',{load:renderPacklists,clear:()=>{listGeneration++;document.getElementById('packlists-list')?.replaceChildren();document.getElementById('packlist-create-form')?.remove();}});
 }
