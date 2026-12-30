@@ -126,13 +126,13 @@ function openBringExport(packlist){
     })
    });
 
-   if(!response.ok)throw new Error(await response.text());
+   if(!response.ok)throw new Error("Export konnte nicht vorbereitet werden.");
    const created=(await response.json())[0];
    if(!created?.id)throw new Error("Keine Export-ID erhalten.");
 
    window.location.href=`https://dock-woad.vercel.app/api/bring-export?id=${encodeURIComponent(created.id)}`;
   }catch(error){
-   console.error("Bring!-Export fehlgeschlagen:",error);
+   console.warn("Bring!-Export fehlgeschlagen.");
    alert("Der Bring!-Export konnte nicht vorbereitet werden.");
    confirm.disabled=false;
    confirm.textContent="Auswahl bestätigen";

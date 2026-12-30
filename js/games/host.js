@@ -1,4 +1,4 @@
-import { gameRpc } from './api.js?v=1.104';
+import { gameRpc } from './api.js?v=1.122';
 import { mountImposterAdmin } from './admin-ui.js?v=1.122';
 import { hostSessionStore } from './host-session.js?v=1.121';
 

@@ -1,6 +1,6 @@
-import { buzzerRpc as gameRpc } from './buzzer-api.js?v=1.118';
+import { buzzerRpc as gameRpc } from './buzzer-api.js?v=1.122';
 import { watchBuzzer } from './buzzer-live.js?v=1.118';
-import { createGameEffects } from './effects.js?v=1.120';
+import { createGameEffects } from './effects.js?v=1.122';
 const root=document.getElementById('buzzer-public'),token=new URL(location.href).searchParams.get('game');
 const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
 let state=null,player=null,choice='',busy=false,connected=false,fresh=false,error='',stop=()=>{},generation=0,reading=false,again=false;

@@ -1,5 +1,5 @@
 import {appendGameList} from './list-ui.js?v=1.122';
-import { manageCelebrity } from './celebrity-data.js?v=1.104';
+import { manageCelebrity } from './celebrity-data.js?v=1.122';
 import { showView } from '../router.js';
 import { getSession } from '../auth/auth.js';
 export function initCelebrity(){

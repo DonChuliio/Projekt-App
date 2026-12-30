@@ -1,4 +1,4 @@
-import { manageGame,manageWeights } from './admin-data.js?v=1.120';
+import { manageGame,manageWeights } from './admin-data.js?v=1.122';
 import { mountImposterAdmin } from './admin-ui.js?v=1.122';
 import { appendHostPortal } from './host-portal.js?v=1.122';
 import { showView } from '../router.js';

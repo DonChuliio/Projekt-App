@@ -1,4 +1,4 @@
-import {gameRpc} from './api.js?v=1.119';
+import {gameRpc} from './api.js?v=1.122';
 import {watchEffects} from './effects-live.js?v=1.120';
 const groups={'Smileys & Emotion':'Gesichter & Gefühle','People & Body':'Menschen & Körper','Component':'Bestandteile','Animals & Nature':'Tiere & Natur','Food & Drink':'Essen & Trinken','Travel & Places':'Reisen & Orte','Activities':'Aktivitäten','Objects':'Objekte','Symbols':'Symbole','Flags':'Flaggen'};
 const synonyms={'lachen':'laugh grin smile joy','herz':'heart love','kuss':'kiss','feuer':'fire','traurig':'sad cry','daumen':'thumb','applaus':'clap','party':'party confetti','sonne':'sun','hund':'dog','katze':'cat','bier':'beer','glück':'luck clover','augen':'eyes','winken':'wave','schlafen':'sleep','cool':'sunglasses','essen':'food','deutschland':'germany'};

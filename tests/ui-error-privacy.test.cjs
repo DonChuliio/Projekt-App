@@ -1,0 +1,5 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const secret='synthetic-internal-table-token',response={ok:false,status:500,json:async()=>({code:'42P01',message:secret})};
+function context(file){const ctx={AbortSignal,Intl,getSession:()=>({user:{id:'owner'}}),getValidAccessToken:async()=> 'synthetic-access',SUPABASE_URL:'https://synthetic.invalid',SUPABASE_KEY:'public',fetch:async()=>response};vm.createContext(ctx);vm.runInContext(fs.readFileSync(file,'utf8').replace(/^import .*\n/gm,'').replace(/export /g,''),ctx);return ctx;}
+(async()=>{for(const [file,run]of [['js/data/client.js',c=>c.requestJSON('/rest/v1/test')],['js/data/nutrition-data.js',c=>c.loadPersonalFoods()],['js/games/api.js',c=>c.gameRpc('test',{})],['js/games/buzzer-api.js',c=>c.buzzerRpc('test',{})]]){await assert.rejects(run(context(file)),error=>!error.message.includes(secret)&&error.message.length>8,file);}
+ console.log('PASS: shared, nutrition and game requests never surface raw server details or synthetic tokens.');})().catch(e=>{console.error(e);process.exitCode=1;});

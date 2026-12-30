@@ -1,5 +1,5 @@
 import { getSession,getValidAccessToken } from '../auth/auth.js';
-import { gameRpc } from './api.js?v=1.104';
+import { gameRpc } from './api.js?v=1.122';
 
 export function appendHostPortal(root,isCurrent){
  const el=(tag,text)=>{const n=document.createElement(tag);if(text)n.textContent=text;return n;};

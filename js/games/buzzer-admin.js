@@ -1,7 +1,7 @@
 import {appendGameList} from './list-ui.js?v=1.122';
 import {showView} from '../router.js';
 import { getSession,getValidAccessToken } from '../auth/auth.js';
-import { buzzerRpc as gameRpc } from './buzzer-api.js?v=1.118';
+import { buzzerRpc as gameRpc } from './buzzer-api.js?v=1.122';
 import { watchBuzzer } from './buzzer-live.js?v=1.118';
 export function initBuzzer(){
  const root=document.getElementById('buzzer-content'),view=document.querySelector('[data-view="buzzer"]');if(!root||!view)return;

@@ -62,10 +62,7 @@ export function initAuth() {
                 updateVisibility();
                 document.dispatchEvent(new CustomEvent("dock:auth-changed"));
             } catch (error) {
-                console.error(
-                    "Anmeldung fehlgeschlagen:",
-                    error
-                );
+                console.warn("Anmeldung fehlgeschlagen.");
 
                 status.textContent =
                     "E-Mail oder Passwort ist nicht korrekt.";

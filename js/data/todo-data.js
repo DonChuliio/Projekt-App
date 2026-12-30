@@ -57,8 +57,7 @@ export async function loadTodos(priority) {
 
     if (!response.ok) {
 
-        const errorText =
-            await response.text();
+        const errorText = "Bitte erneut versuchen.";
 
         throw new Error(
             `To-Dos konnten nicht geladen werden (${response.status}): ${errorText}`
@@ -114,8 +113,7 @@ export async function addTodo(
 
     if (!response.ok) {
 
-        const errorText =
-            await response.text();
+        const errorText = "Bitte erneut versuchen.";
 
         throw new Error(
             `To-Do konnte nicht gespeichert werden (${response.status}): ${errorText}`
@@ -156,8 +154,7 @@ export async function deleteTodo(id) {
 
     if (!response.ok) {
 
-        const errorText =
-            await response.text();
+        const errorText = "Bitte erneut versuchen.";
 
         throw new Error(
             `To-Do konnte nicht gelöscht werden (${response.status}): ${errorText}`
