@@ -1,10 +1,10 @@
 {
-  "date": "2026-12-29",
-  "version": "1.121",
-  "sourceBase": "b9cc2a7bea7d4bbd684c61c800e9e413744e3a79",
+  "date": "2026-12-30",
+  "version": "1.122",
+  "sourceBase": "e9ac9478c05bf1c72074a4c93f768e8b092b5447",
   "localTests": {
-    "passed": 52,
-    "total": 52
+    "passed": 57,
+    "total": 57
   },
   "sqlRollbackTests": [
     {
@@ -41,6 +41,12 @@
       "path": "tests/game-effects.sql",
       "passed": true,
       "date": "2026-12-29"
+    },
+    {
+      "path": "tests/sql/named-note-sections.sql",
+      "passed": true,
+      "date": "2026-12-29",
+      "note": "Synthetische Auth-Identitäten A/B und anon; gesamte Transaktion zurückgerollt."
     }
   ],
   "issues": [
@@ -252,7 +258,7 @@
       "previousState": "open",
       "state": "open",
       "status": "Implementiert / Bild- und Geräteabnahme offen",
-      "note": "Alle vier Bereiche implementiert: eindeutige Fischarten mit optionalem PB, Fisch-Piktogramm/eigenem Bild, Ruten/Rollen mit aktueller Schnur, exklusive Kombinationen und freie Ausrüstung sowie zwei unabhängige Freitextnotizen. Löschen belegter Ausrüstung durch FK/Bedienung verhindert. Neuer privater Bild-Bucket, authentifizierter Abruf, eigene UUID-Pfade, JPEG/PNG/WebP bis 8 MB, keine öffentlichen URLs. SQL-/DOM-Tests und Storage-RLS-Metadatenprüfung bestanden. Tatsächlicher Storage-API-Bildupload mit zwei echten Konten und physische iPhone-Abnahme wurden nicht durchgeführt.",
+      "note": "Alle vier Bereiche implementiert: eindeutige Fischarten mit optionalem PB, Fisch-Piktogramm/eigenem Bild, Ruten/Rollen mit aktueller Schnur, exklusive Kombinationen und freie Ausrüstung sowie zwei unabhängige Freitextnotizen. Löschen belegter Ausrüstung durch FK/Bedienung verhindert. Neuer privater Bild-Bucket, authentifizierter Abruf, eigene UUID-Pfade, JPEG/PNG/WebP bis 8 MB, keine öffentlichen URLs. SQL-/DOM-Tests und Storage-RLS-Metadatenprüfung bestanden. Tatsächlicher Storage-API-Bildupload mit zwei echten Konten und physische iPhone-Abnahme wurden nicht durchgeführt. Zusätzliche UI-/Viewport-Nachweise aus v1.122 vorhanden; die weitergehende Fach-/Geräteabnahme dieses eigenständigen Issues wird dadurch nicht ersetzt.",
       "files": [
         "js/features/fishing.js",
         "js/features/core.js",
@@ -474,7 +480,7 @@
       "previousState": "open",
       "state": "open",
       "status": "Implementiert / Push-Geräteabnahme offen",
-      "note": "Eigenständige Fitness-Tabellen, Trainingstagschema, heutige und vergangene Check-ins, Wochen-/Monatsübersicht und Morgenhinweis implementiert. Europe/Berlin; erste Einrichtung heute, spätere Schemaänderungen ab morgen, historische Sollwerte geschützt. 20:00-Push verwendet bestehende Subscription-/VAPID-/Ledger-Infrastruktur; bei irgendeinem Tageshäkchen kein Versand, keine verspätete Nachholung, atomare Deduplizierung. swift-processor v31 bereitgestellt. Reale Datenbank- und Mock-Transporttests bestanden; tatsächliche iPhone-Push-Zustellung bleibt offen.",
+      "note": "Eigenständige Fitness-Tabellen, Trainingstagschema, heutige und vergangene Check-ins, Wochen-/Monatsübersicht und Morgenhinweis implementiert. Europe/Berlin; erste Einrichtung heute, spätere Schemaänderungen ab morgen, historische Sollwerte geschützt. 20:00-Push verwendet bestehende Subscription-/VAPID-/Ledger-Infrastruktur; bei irgendeinem Tageshäkchen kein Versand, keine verspätete Nachholung, atomare Deduplizierung. swift-processor v31 bereitgestellt. Reale Datenbank- und Mock-Transporttests bestanden; tatsächliche iPhone-Push-Zustellung bleibt offen. Zusätzliche UI-/Viewport-Nachweise aus v1.122 vorhanden; die weitergehende Fach-/Geräteabnahme dieses eigenständigen Issues wird dadurch nicht ersetzt.",
       "files": [
         "js/features/fitness.js",
         "js/features/fitness-model.js",
@@ -542,7 +548,7 @@
       "previousState": "open",
       "state": "open",
       "status": "Abnahme offen",
-      "note": "Dauerhaftes Archiv nach Annahme durch mindestens einen Push-Dienst implementiert; Fehler/fehlende Subscription bleiben nachvollziehbar. Kein automatisches Löschen mehr, keine Empfangs-/Lesegarantie. Echter SQL-Rollback erneut bestanden; reale iPhone-Push→Archiv-Abnahme offen.",
+      "note": "Dauerhaftes Archiv nach Annahme durch mindestens einen Push-Dienst implementiert; Fehler/fehlende Subscription bleiben nachvollziehbar. Kein automatisches Löschen mehr, keine Empfangs-/Lesegarantie. Echter SQL-Rollback erneut bestanden; reale iPhone-Push→Archiv-Abnahme offen. Zusätzliche UI-/Viewport-Nachweise aus v1.122 vorhanden; die weitergehende Fach-/Geräteabnahme dieses eigenständigen Issues wird dadurch nicht ersetzt.",
       "files": [
         "js/reminders/reminders.js",
         "js/data/reminders-data.js",
@@ -590,7 +596,7 @@
       "previousState": "open",
       "state": "open",
       "status": "Abnahme offen",
-      "note": "CSS-Korrektur ist bereits in main: begrenzte Form-/Inputbreiten, schrumpfende Betragsfelder, umbrochene Aktionen. CSS-Vertrag bei 320–1280 px geprüft; echter mobiler Rendering-/Bedientest fehlt.",
+      "note": "CSS-Korrektur ist bereits in main: begrenzte Form-/Inputbreiten, schrumpfende Betragsfelder, umbrochene Aktionen. CSS-Vertrag bei 320–1280 px geprüft; echter mobiler Rendering-/Bedientest fehlt. Zusätzliche UI-/Viewport-Nachweise aus v1.122 vorhanden; die weitergehende Fach-/Geräteabnahme dieses eigenständigen Issues wird dadurch nicht ersetzt.",
       "files": [
         "style.css",
         "js/finances/pocket-money.js"
@@ -605,7 +611,7 @@
       "previousState": "open",
       "state": "open",
       "status": "Abnahme offen",
-      "note": "Flaches KW-Raster, feste linke Aufgaben-Spalte, Checkbox-Zellen, 52/53 KWs, Aufgaben hinzufügen/umbenennen/archivieren sind bereits in main. Keine Unteraufgaben im Raster; Checkboxen planen jährliche Fälligkeit, erledigt wird bei To-dos. Speicherung/Fehler-Rollback geprüft; physische mobile Sichtprüfung offen.",
+      "note": "Flaches KW-Raster, feste linke Aufgaben-Spalte, Checkbox-Zellen, 52/53 KWs, Aufgaben hinzufügen/umbenennen/archivieren sind bereits in main. Keine Unteraufgaben im Raster; Checkboxen planen jährliche Fälligkeit, erledigt wird bei To-dos. Speicherung/Fehler-Rollback geprüft; physische mobile Sichtprüfung offen. Zusätzliche UI-/Viewport-Nachweise aus v1.122 vorhanden; die weitergehende Fach-/Geräteabnahme dieses eigenständigen Issues wird dadurch nicht ersetzt.",
       "files": [
         "js/calendar/routine-editor.js",
         "js/data/routine-templates-data.js",
@@ -693,7 +699,7 @@
       "previousState": "open",
       "state": "open",
       "status": "Abnahme offen",
-      "note": "Buzzer seit v1.118 veröffentlicht: atomare Annahme, Realtime-Invalidierung, Sperren, Punkte, Runde/Versuch gegen Duplikate. API-/WebSocket-Tests vom 11.12 dokumentiert, SQL erneut bestanden. Echter Mehrhandy-/iPhone-Test und gemessene End-to-End-Latenz bleiben offen.",
+      "note": "Buzzer seit v1.118 veröffentlicht: atomare Annahme, Realtime-Invalidierung, Sperren, Punkte, Runde/Versuch gegen Duplikate. API-/WebSocket-Tests vom 11.12 dokumentiert, SQL erneut bestanden. Echter Mehrhandy-/iPhone-Test und gemessene End-to-End-Latenz bleiben offen. Zusätzliche UI-/Viewport-Nachweise aus v1.122 vorhanden; die weitergehende Fach-/Geräteabnahme dieses eigenständigen Issues wird dadurch nicht ersetzt.",
       "files": [
         "js/games/buzzer-public.js",
         "js/games/buzzer-live.js",
@@ -743,7 +749,7 @@
       "previousState": "open",
       "state": "open",
       "status": "Implementiert / Geräteabnahme offen",
-      "note": "Der bestätigte Umfang sind Imposter, Promi-Raten und Buzzer; Liederspiel bleibt separat #42. Persönliche Realtime-Erfolgshinweise lösen den serverseitig geprüften Erfolgsabruf frühzeitig aus; keine ungeprüfte Animation allein durch Broadcast. Neue echte API-/Realtime-Mehrclient-Prüfung für alle drei Spiele bestanden, einschließlich sofortigem Rundenwechsel, Host-/Verliererausschluss und Doppelklick. Früherer HTTP-Timing-Prüfrückstand damit durch aktuellen erfolgreichen Lauf ergänzt. Physische iPhone-Animations-/Mehrhandy-Sichtprüfung bleibt offen.",
+      "note": "Der bestätigte Umfang sind Imposter, Promi-Raten und Buzzer; Liederspiel bleibt separat #42. Persönliche Realtime-Erfolgshinweise lösen den serverseitig geprüften Erfolgsabruf frühzeitig aus; keine ungeprüfte Animation allein durch Broadcast. Neue echte API-/Realtime-Mehrclient-Prüfung für alle drei Spiele bestanden, einschließlich sofortigem Rundenwechsel, Host-/Verliererausschluss und Doppelklick. Früherer HTTP-Timing-Prüfrückstand damit durch aktuellen erfolgreichen Lauf ergänzt. Physische iPhone-Animations-/Mehrhandy-Sichtprüfung bleibt offen. Zusätzliche UI-/Viewport-Nachweise aus v1.122 vorhanden; die weitergehende Fach-/Geräteabnahme dieses eigenständigen Issues wird dadurch nicht ersetzt.",
       "files": [
         "js/games/effects.js",
         "js/games/effects-live.js",
@@ -762,7 +768,7 @@
       "previousState": "open",
       "state": "open",
       "status": "Implementiert / Geräteabnahme offen",
-      "note": "Empfängerwahl, lokale Unicode-Suche/Kategorien, vollständige Hauttöne/ZWJ und gezielter Regen sind für die drei bestehenden Spiele implementiert. Aktueller echter API-/Realtime-Test beweist Empfängertrennung, vollständige Sequenz und Wiederverbindung ohne Replay in allen drei Spielen. Liederspiel-Anbindung bleibt gemäß bestätigtem Umfang bei #42; physische iPhone-Sicht-/Bedienprüfung bleibt offen.",
+      "note": "Empfängerwahl, lokale Unicode-Suche/Kategorien, vollständige Hauttöne/ZWJ und gezielter Regen sind für die drei bestehenden Spiele implementiert. Aktueller echter API-/Realtime-Test beweist Empfängertrennung, vollständige Sequenz und Wiederverbindung ohne Replay in allen drei Spielen. Liederspiel-Anbindung bleibt gemäß bestätigtem Umfang bei #42; physische iPhone-Sicht-/Bedienprüfung bleibt offen. Zusätzliche UI-/Viewport-Nachweise aus v1.122 vorhanden; die weitergehende Fach-/Geräteabnahme dieses eigenständigen Issues wird dadurch nicht ersetzt.",
       "files": [
         "js/games/effects.js",
         "js/games/effects-live.js",
@@ -818,6 +824,696 @@
         "tests/imposter-host.sql",
         "tests/imposter-host-api.mjs"
       ]
+    },
+    {
+      "number": 48,
+      "title": "Anmeldung: Passwort vergessen / Passwort per E-Mail zurücksetzen",
+      "previousState": "open",
+      "state": "open",
+      "status": "Offen",
+      "note": "Passwort-Reset per E-Mail ist nicht Bestandteil des UI-Reviews und bleibt separat umzusetzen. Bestehende Anmeldung erhalten.",
+      "files": [],
+      "tests": []
+    },
+    {
+      "number": 49,
+      "title": "UI-Review: Finanzen – Ladefehler und fehlende Berechnungsergebnisse",
+      "previousState": "open",
+      "state": "closed",
+      "status": "Abgeschlossen",
+      "updated": "2026-12-30",
+      "note": "96-Punkte-Review v1.122: Initialabrufe vor einer aktiven Sitzung sowie ungesicherte verspätete Antworten waren die Ursache. Sichtbarkeits-/Auth-Lebenszyklus lädt gespeicherte Werte beim Öffnen neu; alte Antworten werden verworfen. Parallele, monatsbezogene Abrufe mit Generation und Benutzerbindung. Kaltstart, erneutes Öffnen und Fehler/Wiederholen im echten Browser geprüft. Platzhalter erzeugen keinen gespeicherten Standarddatensatz. Vollständige Eingaben zeigen die Rate sofort; 120.000 EUR, 0 Prozent, 10 Jahre ergeben 1.000 EUR monatlich. Getrennte Zustände für Laden, keine gespeicherte Rechnung, echte Null, Ergebnis und Abruffehler; Fehler verstecken Ergebnisse. Wiederholen lädt neu; erst erfolgreiche Initialisierung erlaubt Autosave. Speicherversuche sind serialisiert; fehlgeschlagene Monatsentwürfe bleiben benutzergebunden erhalten. Finanz-Lebenszyklustest, Sparmodelltests und Browserreise prüfen Anmeldung, Navigation, Null/leer, Fehlversuche sowie unabhängige Tilgung mit 4 Prozent. #35 bleibt separat. Bestehende Breitenbegrenzungen und Buchungsbedingungen geprüft; Taschengeld-Formular zusätzlich bei 320/390/1280 Pixeln geöffnet. Desktop-/WebKit-Viewport-Abnahme und zugeordnete Regressionen bestanden; keine physische Geräteabnahme behauptet.",
+      "files": [
+        "js/utils/view-state.js",
+        "js/data/client.js",
+        "js/finances/savings-calculator.js",
+        "js/finances/house-calculator.js",
+        "js/finances/loan-model.js",
+        "js/finances/expenses-overview.js",
+        "js/finances/pocket-money.js"
+      ],
+      "tests": [
+        "tests/finance-lifecycle.test.cjs",
+        "tests/dashboard-savings.test.cjs",
+        "tests/pocket-money-layout.test.cjs",
+        "tests/browser/ui-review.cjs"
+      ],
+      "criteria": [
+        {
+          "id": "49.1",
+          "status": "Erledigt"
+        },
+        {
+          "id": "49.2",
+          "status": "Erledigt"
+        },
+        {
+          "id": "49.3",
+          "status": "Erledigt"
+        },
+        {
+          "id": "49.4",
+          "status": "Erledigt"
+        },
+        {
+          "id": "49.5",
+          "status": "Erledigt"
+        },
+        {
+          "id": "49.6",
+          "status": "Erledigt"
+        },
+        {
+          "id": "49.7",
+          "status": "Erledigt"
+        }
+      ],
+      "report": "docs/ui-review-v1.122-2026-12-30.md"
+    },
+    {
+      "number": 50,
+      "title": "UI-Review: Gemeinsames Dock-Designsystem für Buttons, Formulare und Typografie",
+      "previousState": "open",
+      "state": "closed",
+      "status": "Abgeschlossen",
+      "updated": "2026-12-30",
+      "note": "96-Punkte-Review v1.122: Zentrale Tokens und DOM-Komponenten für Buttons, Felder, Piktogramme, Kacheln, Rückmeldungen, Fortschritt und native Aufklapp-Objekte; vorhandene dunkle Dock-Palette erhalten. Aktionen erhalten explizite Intents oder eine Kompatibilitätszuordnung: Petrol, neutral, destruktiv, positiv; Texte und zugängliche Symbole bleiben zusätzlich erhalten. Einheitliche Formularbreite und 16-Pixel-Felder mit dunklen Dropdowns, Datums-/Zeitfeldern und konsistenten Checkbox-Labels. Fokus, Hover, Pressed und Disabled definiert. Textfarbpaare einschließlich markierter Wasserwerte rechnerisch mindestens 4,5:1; sichtbare Buttons im Browser auf mindestens 44 Pixel Höhe geprüft. Deutsche Datumsanzeige für Dokumente, Arbeitszeit, Fitness und Fangdaten; Geburtstage bleiben TT.MM. Native Datums-/Zeitfelder berücksichtigen die Gerätelokalisierung. Desktop und WebKit mit 390 sowie 320 Pixeln ohne Seitenüberlauf geprüft; die KW-Tabelle bleibt bewusst horizontal scrollbar. Alle sieben Hauptbereiche und repräsentative Unteransichten, Formulare sowie Tastaturfokus in Chromium/WebKit geprüft; Tests verwenden synthetische API-Daten. UI-Konventionen in docs/ui-guidelines.md und AGENTS.md dokumentiert, einschließlich zusätzlicher Navigationsebene und geschlossener Objektlisten. Versionierte Richtlinie v1.122 mit Entscheidungskriterien, Komponentenübersicht und mindestens einem konkreten Beispiel pro zentralem Muster erweitert; bestehende gleichwertige docs/ui-guidelines.md weiterverwendet. AGENTS.md verlangt vor jeder UI-Änderung das vollständige Lesen der zentralen Richtlinie, begründete Abweichungen und dokumentierte Abnahme; bestehende Projektregeln erhalten. Generische Header, kompakte Zeilen, native Objektkarten mit echter Schaltfläche, Kontextmenü, alle geforderten Feldtypen, Dialoge sowie vorhandene Zustands-/Fortschrittsbausteine bereitgestellt und als Browser-Komponentenvertrag geprüft. Progressive Disclosure als Standard dokumentiert und bei Notizen, Ausrüstung, Spielarchiv sowie Kachel-Verwaltungsmodus angewandt; zentrale Hinzufügen-Aktionen und Sicherheitsstatus bleiben sichtbar. Entscheidungsregeln für zusätzliche Unterebenen dokumentiert und bei Ruten/Rollen/Kombinationen angewandt. To-dos, Fitness-Haken und Wasserwerte bleiben direkt bedienbar. Objektkarten besitzen eine tatsächliche Header-Schaltfläche mit aria-expanded/aria-controls. Enter und Leertaste, Chevron und Touch synchronisieren den Zustand; vorhandene fachliche Löschbestätigungen erhalten. Wünsche/Empfehlungen folgen demselben kompakten Muster mit Bearbeitungsmodus, stabilen IDs, expliziter Inhaltswarnung und verlustfreier Migration. Verbindliche neun Punkte umfassende Abnahmecheckliste für kommende UI-Issues in der Richtlinie ergänzt; vor Abschluss von #49–#59 anhand der Einzelbelege geprüft. Richtlinie, AGENTS-Verweis, Beispiele und wiederverwendbare Komponenten vorhanden. Muster in Folge-Modulen angewandt; zentraler Browservertrag prüft zusätzlich Header, Zeile, Accordion, Menü, Felder und Dialog. Desktop-/WebKit-Viewport-Abnahme und zugeordnete Regressionen bestanden; keine physische Geräteabnahme behauptet.",
+      "files": [
+        "css/ui-tokens.css",
+        "css/ui-components.css",
+        "js/ui/components.js",
+        "js/ui/enhance.js",
+        "js/ui/format.js",
+        "docs/ui-guidelines.md",
+        "AGENTS.md"
+      ],
+      "tests": [
+        "tests/ui-foundations.test.cjs",
+        "tests/browser/ui-review.cjs"
+      ],
+      "criteria": [
+        {
+          "id": "50.1",
+          "status": "Erledigt"
+        },
+        {
+          "id": "50.2",
+          "status": "Erledigt"
+        },
+        {
+          "id": "50.3",
+          "status": "Erledigt"
+        },
+        {
+          "id": "50.4",
+          "status": "Erledigt"
+        },
+        {
+          "id": "50.5",
+          "status": "Erledigt"
+        },
+        {
+          "id": "50.6",
+          "status": "Erledigt"
+        },
+        {
+          "id": "50.7",
+          "status": "Erledigt"
+        },
+        {
+          "id": "50.8",
+          "status": "Erledigt"
+        },
+        {
+          "id": "50.9",
+          "status": "Erledigt"
+        },
+        {
+          "id": "50.10",
+          "status": "Erledigt"
+        },
+        {
+          "id": "50.11",
+          "status": "Erledigt"
+        },
+        {
+          "id": "50.12",
+          "status": "Erledigt"
+        },
+        {
+          "id": "50.13",
+          "status": "Erledigt"
+        },
+        {
+          "id": "50.14",
+          "status": "Erledigt"
+        },
+        {
+          "id": "50.15",
+          "status": "Erledigt"
+        },
+        {
+          "id": "50.16",
+          "status": "Erledigt"
+        },
+        {
+          "id": "50.17",
+          "status": "Erledigt"
+        }
+      ],
+      "report": "docs/ui-review-v1.122-2026-12-30.md"
+    },
+    {
+      "number": 51,
+      "title": "UI-Review: Einheitliche Navigation, Kacheln und Piktogramme",
+      "previousState": "open",
+      "state": "closed",
+      "status": "Abgeschlossen",
+      "updated": "2026-12-30",
+      "note": "96-Punkte-Review v1.122: Bestehende Dashboard-Kacheln und lineare SVG-Piktogramme als Referenz. Keine neuen Emoji-Piktogramme; vorhandene Spielreaktionen unverändert. Untermenüs als semantische Kachel-Buttons; dynamische Notizkacheln und Angel-Untermenüs verwenden dieselben Komponenten. Zurück und Home getrennt erhalten. Doppelte Buzzer-Navigationsbehandlung korrigiert; benannte Notiztexte besitzen bereichsbezogenen Rückweg. Beschriftete Icon-Buttons mit SVG aria-hidden und mindestens 44 Pixeln; Kacheln per Tastatur bedienbar. Native Details/Summary und einheitliche Chevron-Piktogramme; eigene Umschalter mit aria-expanded. Dokument-Unterseiten behalten ihre interne Navigation. Spielverwaltung und separater Host-Einstieg verwenden gemeinsame Darstellung bei gleicher Berechtigungslogik. Alle Hauptmenüs, zwei Navigationsebenen, dynamische Ordner-/Ablagepfade, Spiele und Home in DOM-Regressionen sowie Desktop-/iPhone-Breiten durchlaufen. Desktop-/WebKit-Viewport-Abnahme und zugeordnete Regressionen bestanden; keine physische Geräteabnahme behauptet.",
+      "files": [
+        "index.html",
+        "js/navigation.js",
+        "js/ui/navigation.js",
+        "js/ui/components.js",
+        "js/games/buzzer-admin.js",
+        "js/planner-texts/planner-texts.js"
+      ],
+      "tests": [
+        "tests/navigation.test.cjs",
+        "tests/documents-ui.test.cjs",
+        "tests/imposter-host-ui.test.cjs",
+        "tests/browser/ui-review.cjs"
+      ],
+      "criteria": [
+        {
+          "id": "51.1",
+          "status": "Erledigt"
+        },
+        {
+          "id": "51.2",
+          "status": "Erledigt"
+        },
+        {
+          "id": "51.3",
+          "status": "Erledigt"
+        },
+        {
+          "id": "51.4",
+          "status": "Erledigt"
+        },
+        {
+          "id": "51.5",
+          "status": "Erledigt"
+        },
+        {
+          "id": "51.6",
+          "status": "Erledigt"
+        },
+        {
+          "id": "51.7",
+          "status": "Erledigt"
+        }
+      ],
+      "report": "docs/ui-review-v1.122-2026-12-30.md"
+    },
+    {
+      "number": 52,
+      "title": "UI-Review: Ladezustände, Speicherfeedback, Fehlermeldungen und Leerzustände vereinheitlichen",
+      "previousState": "open",
+      "state": "closed",
+      "status": "Abgeschlossen",
+      "updated": "2026-12-30",
+      "note": "96-Punkte-Review v1.122: Erkennbare Ladezustände in Finanzen, Notizen, Kachelverzeichnissen, Planer, Dokumenten, Packlisten, Hobbys und Spielverwaltung ergänzt. Leerzustände und Abruffehler getrennt; Wiederholen statt stiller leerer Listen oder vermeintlicher Finanznullen. Gemeinsames Autosave mit Speichert/Gespeichert/Fehler und Wiederholen; explizite Formulare sowie Packlisten-Editor zeigen bestätigte Ergebnisse. Gemeinsame native Feldvalidierung erst nach Speicherversuch, danach feldbezogene Meldung und Fokus; vorhandene Hilfetexte bleiben über aria-describedby erhalten. Schreibzugriffe gegen Doppelklick abgesichert. Snapshot-Queues verhindern überholte Bestätigungen; Fehler erhalten Eingaben und erlauben Wiederholen. Keine Rohantworten oder Fehlerobjekte mit internen Daten in den überarbeiteten Rückmeldungen/Logs. Eigener Negativtest für Client, Nährwerte und Spiel-APIs. Verzögertes Netz, HTTP-Fehler, leere Listen, Autosave, Eingabeerhalt und erneutes Speichern mit synthetischen Browserdaten sowie Lebenszyklustests geprüft. Desktop-/WebKit-Viewport-Abnahme und zugeordnete Regressionen bestanden; keine physische Geräteabnahme behauptet.",
+      "files": [
+        "js/utils/view-state.js",
+        "js/ui/autosave.js",
+        "js/ui/enhance.js",
+        "js/data/client.js",
+        "js/features/core.js",
+        "js/notes/notes.js",
+        "js/packlists/packlist-editor.js",
+        "js/packlists/packlists.js",
+        "js/data/nutrition-data.js",
+        "js/auth/auth-view.js",
+        "js/games/api.js",
+        "js/games/buzzer-api.js"
+      ],
+      "tests": [
+        "tests/autosave-ui.test.cjs",
+        "tests/finance-lifecycle.test.cjs",
+        "tests/features-core.test.cjs",
+        "tests/ui-error-privacy.test.cjs",
+        "tests/browser/ui-review.cjs"
+      ],
+      "criteria": [
+        {
+          "id": "52.1",
+          "status": "Erledigt"
+        },
+        {
+          "id": "52.2",
+          "status": "Erledigt"
+        },
+        {
+          "id": "52.3",
+          "status": "Erledigt"
+        },
+        {
+          "id": "52.4",
+          "status": "Erledigt"
+        },
+        {
+          "id": "52.5",
+          "status": "Erledigt"
+        },
+        {
+          "id": "52.6",
+          "status": "Erledigt"
+        },
+        {
+          "id": "52.7",
+          "status": "Erledigt"
+        }
+      ],
+      "report": "docs/ui-review-v1.122-2026-12-30.md"
+    },
+    {
+      "number": 53,
+      "title": "UI-Review: Detailoptimierungen Notizen, Rezepte und Lebensmittelbibliothek",
+      "previousState": "open",
+      "state": "closed",
+      "status": "Abgeschlossen",
+      "updated": "2026-12-30",
+      "note": "96-Punkte-Review v1.122: Neue Notiz bleibt lokaler Entwurf bis zum ersten nichtleeren Autosave. Leerer Entwurf verschwindet beim Verlassen; leere Alt-Notizen bleiben bestehen. Gleiche serialisierte Autosave-Komponente in allgemeinen und benannten Texten mit sichtbarem Status und Wiederholen. Rezept-Kontext bleibt bestehen: Anzeigen primär, weitere Aktionen neutral, Löschen destruktiv. Zutaten, Beschreibung und Nährwerte getrennt; redundanter Zurück-Button aus der Rezeptanzeige entfernt, obere Navigation bleibt. Rezeptfilter und persönliche Lebensmittelsuche erhalten; manuelle Nährwerterfassung unverändert. Kein externer Export im Test. Alle sechs bisherigen Textbereiche und allgemeine Notizen im Browser geöffnet; Entwurf ohne POST, leere Alt-Notiz, Rezeptmenü/-anzeige, Bibliothek und Suche geprüft. Wünsche und Empfehlungen besitzen eigenständig verwaltbare Oberkacheln. Neue Kachel und Bearbeitungsmodus mit Umbenennen/Löschen; Verwaltungsaktionen erscheinen nur im Modus. Jede Kachel öffnet ihr freies Textfeld mit Autosave; Bereiche werden getrennt geladen und gespeichert. Vorhandener planner_texts-Speicher um Metadaten ergänzt. Bestehende IDs, Schlüssel und Inhalte erhalten; Inhaltsfingerabdruck vor/nach Migration identisch. Frei wählbarer Name mit Pflicht-/Längenprüfung und Unique-Index je Benutzer/Bereich. Stabile ID statt Titel als Inhaltsreferenz; Wiederöffnen und Umbenennen getestet. Bestätigtes Löschen erklärt Textverlust; Abbrechen ändert nichts. Löschmarker verhindern erneutes Anlegen gelöschter Standardkacheln. Zwei-Benutzer-/Anonym-RLS per SQL-Rollback geprüft. Desktop-/WebKit-Viewport-Abnahme und zugeordnete Regressionen bestanden; keine physische Geräteabnahme behauptet.",
+      "files": [
+        "js/notes/notes.js",
+        "js/data/notes-data.js",
+        "js/ui/autosave.js",
+        "js/planner-texts/planner-texts.js",
+        "js/data/planner-text-data.js",
+        "js/recipes/recipes.js",
+        "database/named_note_sections.sql",
+        "database/named_note_title_required.sql"
+      ],
+      "tests": [
+        "tests/autosave-ui.test.cjs",
+        "tests/recipes-regression.test.cjs",
+        "tests/nutrition-ui.test.cjs",
+        "tests/sql/named-note-sections.sql",
+        "tests/browser/ui-review.cjs"
+      ],
+      "criteria": [
+        {
+          "id": "53.1",
+          "status": "Erledigt"
+        },
+        {
+          "id": "53.2",
+          "status": "Erledigt"
+        },
+        {
+          "id": "53.3",
+          "status": "Erledigt"
+        },
+        {
+          "id": "53.4",
+          "status": "Erledigt"
+        },
+        {
+          "id": "53.5",
+          "status": "Erledigt"
+        },
+        {
+          "id": "53.6",
+          "status": "Erledigt"
+        },
+        {
+          "id": "53.7",
+          "status": "Erledigt"
+        },
+        {
+          "id": "53.8",
+          "status": "Erledigt"
+        },
+        {
+          "id": "53.9",
+          "status": "Erledigt"
+        },
+        {
+          "id": "53.10",
+          "status": "Erledigt"
+        },
+        {
+          "id": "53.11",
+          "status": "Erledigt"
+        },
+        {
+          "id": "53.12",
+          "status": "Erledigt"
+        }
+      ],
+      "report": "docs/ui-review-v1.122-2026-12-30.md"
+    },
+    {
+      "number": 54,
+      "title": "UI-Review: Detailoptimierungen Planer und Guten-Morgen-Maske",
+      "previousState": "open",
+      "state": "closed",
+      "status": "Abgeschlossen",
+      "updated": "2026-12-30",
+      "note": "96-Punkte-Review v1.122: Erledigen ist eine positive Aktion mit Haken; Wichtig/Später und bestehende Routine-To-dos unverändert. Aktuelle ISO-KW hervorgehoben und über Aktuelle KW erreichbar. Flaches Raster, fixierte Aufgabenspalte und 52/53 Wochen erhalten; Monats-Erinnerungen gruppiert. Neue Erinnerung und Erinnerung bearbeiten als korrekte Überschriften; Standard 09:00 und optionale Uhrzeit bleiben erhalten. Liste/Archiv und Push-Regeln unverändert. Bestehende TT.MM.-Eingabe mit Punkten, Sortierung und Bearbeiten-/Löschen-Aktionen durch Regressionen abgesichert. Kompakte Wochensteuerung mit KW/Jahr und eindeutigen Vor-/Zurück-Aktionen; Kontierung/Zeitart/Von/Bis erhalten. Neutrale anfängliche Dauerhilfe statt Fehlermeldung. Weiter zum Dashboard als feste Aktion mit Safe-Area und Inhaltsabstand; Browserprüfung auch mit 20 offenen Aufgaben. Bedingte Morgenabschnitte bleiben erhalten. KW 1/52/53 und ISO-Jahreswechsel in Modell-/Rastertests; Erinnerungsformular/Abbrechen/Archiv, Geburtstags- und Arbeitszeitformulare sowie Morgenfenster geprüft. Desktop-/WebKit-Viewport-Abnahme und zugeordnete Regressionen bestanden; keine physische Geräteabnahme behauptet.",
+      "files": [
+        "js/todo/todo.js",
+        "js/calendar/calendar.js",
+        "js/calendar/routine-editor.js",
+        "js/reminders/reminders.js",
+        "js/features/work.js",
+        "index.html",
+        "css/ui-components.css"
+      ],
+      "tests": [
+        "tests/dynamic-routines.test.cjs",
+        "tests/routine-sync.test.cjs",
+        "tests/reminders-ui.test.cjs",
+        "tests/birthdays-ui.test.cjs",
+        "tests/new-feature-models.test.mjs",
+        "tests/morning-window.test.cjs",
+        "tests/browser/ui-review.cjs"
+      ],
+      "criteria": [
+        {
+          "id": "54.1",
+          "status": "Erledigt"
+        },
+        {
+          "id": "54.2",
+          "status": "Erledigt"
+        },
+        {
+          "id": "54.3",
+          "status": "Erledigt"
+        },
+        {
+          "id": "54.4",
+          "status": "Erledigt"
+        },
+        {
+          "id": "54.5",
+          "status": "Erledigt"
+        },
+        {
+          "id": "54.6",
+          "status": "Erledigt"
+        },
+        {
+          "id": "54.7",
+          "status": "Erledigt"
+        }
+      ],
+      "report": "docs/ui-review-v1.122-2026-12-30.md"
+    },
+    {
+      "number": 55,
+      "title": "UI-Review: Detailoptimierungen Dokumente",
+      "previousState": "open",
+      "state": "closed",
+      "status": "Abgeschlossen",
+      "updated": "2026-12-30",
+      "note": "96-Punkte-Review v1.122: Alle Standardordner mit passenden SVG-Piktogrammen; dunkle Auswahlfelder und lesbare Metadaten auch bei Fokus/Hover. Kategorie im Pfad nur einmal; Dokumentzählung mit korrektem Singular/Plural. Ordnerpfad in Ablagen und Dokumenten; tiefe Zuweisung und Zurück/Home unverändert. Papierkorbsuche passend beschriftet. Vorhandenes Löschdatum und zuordenbarer ursprünglicher Ort sichtbar, keine erfundenen Daten. Kamera, Foto, PDF und Scan samt Limit-/Komprimierungshinweis erhalten. Versteckter Dateiinput besitzt keinen zweiten zugänglichen Fokuspunkt. Bestehende Upload-/Ablage-/Sonstiges-Regeln unverändert; keine zusätzlichen Papierkorb-Werkzeuge. Vorlagen und eigene Felder erhalten; Datumsausgaben lokalisiert. Keine Änderung an Storage, RLS, Dateipfaden oder KI-Verarbeitung. Desktop-/WebKit-Ansichten sowie synthetische DOM-Abläufe für PDF/Kamera/Scan, Mehrfachzuordnung, tiefe Pfade, Abbrechen, Verschieben ohne Duplikate und Papierkorb geprüft. Desktop-/WebKit-Viewport-Abnahme und zugeordnete Regressionen bestanden; keine physische Geräteabnahme behauptet.",
+      "files": [
+        "js/documents/documents.js",
+        "css/ui-components.css"
+      ],
+      "tests": [
+        "tests/documents-ui.test.cjs",
+        "tests/documents-layout.test.cjs",
+        "tests/documents-data.test.cjs",
+        "tests/document-folder-rules.test.mjs",
+        "tests/browser/ui-review.cjs"
+      ],
+      "criteria": [
+        {
+          "id": "55.1",
+          "status": "Erledigt"
+        },
+        {
+          "id": "55.2",
+          "status": "Erledigt"
+        },
+        {
+          "id": "55.3",
+          "status": "Erledigt"
+        },
+        {
+          "id": "55.4",
+          "status": "Erledigt"
+        },
+        {
+          "id": "55.5",
+          "status": "Erledigt"
+        },
+        {
+          "id": "55.6",
+          "status": "Erledigt"
+        },
+        {
+          "id": "55.7",
+          "status": "Erledigt"
+        },
+        {
+          "id": "55.8",
+          "status": "Erledigt"
+        }
+      ],
+      "report": "docs/ui-review-v1.122-2026-12-30.md"
+    },
+    {
+      "number": 56,
+      "title": "UI-Review: Detailoptimierungen Hobby (Aquaristik, MTG, Angeln)",
+      "previousState": "open",
+      "state": "closed",
+      "status": "Abgeschlossen",
+      "updated": "2026-12-30",
+      "note": "96-Punkte-Review v1.122: Vorgegebene Wasserwerte bleiben unverändert gespeichert; Dezimalkomma in der Anzeige, aria-pressed, klare Auswahlkontur und bisherige Statusfarben mit ausreichendem Textkontrast. MTG war ein nicht angebundener Platzhalter. Neutraler Hinweis ergänzt, keine neuen Funktionen oder Abrufe erfunden. Vier Angel-Unterbereiche als einheitliche SVG-Navigationskacheln. PB-Leerzustand mit Aktion Fischart hinzufügen; optionale Werte und vorhandene Bildlogik erhalten. Frei/Zugeordnet als Text, Zuordnungsname und verständlicher Löschschutz. Bearbeiten/Löschen erst in offenen Objekten; Backend-Schutz unverändert. Hochsee-/Forellensee-Notizen bleiben freie Textfelder mit primärem Speichern und neutralem Abbrechen. Hobby-Untermenüs und Formulare in Browser-/DOM-Tests geöffnet; keine produktiven Werte gespeichert oder Kombinationen aufgelöst. Eigene Ausrüstungs-Navigation für Ruten, Rollen und Kombinationen; redundante freie Sammellisten entfernt. Einträge standardmäßig geschlossen, mit Bezeichnung, Chevron und knappem Status. Details und Aktionen ausschließlich im geöffneten Eintrag; typgerechte Angaben zu Rute, Rolle, Schnur und Kombination erhalten. Passende Hinzufügen-Aktion je Liste; Kombination nur bei freier Rute und Rolle. Zugeordnete Gegenstände bleiben gegen Löschen gesperrt. Alle drei Listen, Öffnen/Schließen, Felder, Aktionen und Löschschutz in synthetischen Browser-/DOM-Tests geprüft. Keine Ausrüstungs-/Zuordnungsmigration. Desktop-/WebKit-Viewport-Abnahme und zugeordnete Regressionen bestanden; keine physische Geräteabnahme behauptet.",
+      "files": [
+        "js/features/fishing.js",
+        "js/watertest/watertest.js",
+        "js/ui/format.js",
+        "index.html",
+        "css/ui-components.css"
+      ],
+      "tests": [
+        "tests/new-feature-ui.test.cjs",
+        "tests/new-feature-models.test.mjs",
+        "tests/ui-foundations.test.cjs",
+        "tests/browser/ui-review.cjs"
+      ],
+      "criteria": [
+        {
+          "id": "56.1",
+          "status": "Erledigt"
+        },
+        {
+          "id": "56.2",
+          "status": "Erledigt"
+        },
+        {
+          "id": "56.3",
+          "status": "Erledigt"
+        },
+        {
+          "id": "56.4",
+          "status": "Erledigt"
+        },
+        {
+          "id": "56.5",
+          "status": "Erledigt"
+        },
+        {
+          "id": "56.6",
+          "status": "Erledigt"
+        },
+        {
+          "id": "56.7",
+          "status": "Erledigt"
+        },
+        {
+          "id": "56.8",
+          "status": "Erledigt"
+        },
+        {
+          "id": "56.9",
+          "status": "Erledigt"
+        },
+        {
+          "id": "56.10",
+          "status": "Erledigt"
+        },
+        {
+          "id": "56.11",
+          "status": "Erledigt"
+        },
+        {
+          "id": "56.12",
+          "status": "Erledigt"
+        }
+      ],
+      "report": "docs/ui-review-v1.122-2026-12-30.md"
+    },
+    {
+      "number": 57,
+      "title": "UI-Review: Visuelle Fortschrittsanzeigen für Fitness und Packlisten",
+      "previousState": "open",
+      "state": "closed",
+      "status": "Abgeschlossen",
+      "updated": "2026-12-30",
+      "note": "96-Punkte-Review v1.122: Packlisten zeigen Gesamt- und Kategorie-Fortschritt mit Zahlen und Balken; leere Kategorie zeigt 0/0 mit neutralem Hinweis. Einheitliche zugängliche Chevron-Umschalter; gespeicherte Aufklappzustände bleiben erhalten. Fitness zeigt Training, Eiweiß und Trinken je Woche/Monat als getrennte Piktogrammzeilen und Balken. Vorhandene Nenner unverändert: geplante Trainingstage, sieben Wochentage für Eiweiß/Trinken bzw. eingerichtete Monatstage. Keine neuen Ziele. Zahlen und Bezeichnungen zusätzlich zur Farbe. Darstellungsfunktionen ändern keine Historie; Null-Nenner ohne irreführenden Balken. 0/0, teilweise und voll in Komponententests und Packlisten-Browserreise; Fitness-Trainings-/freie Tage, Planhistorie und Jahres-/Monatsgrenzen durch Modelle/Regressionen geprüft. Desktop-/WebKit-Viewport-Abnahme und zugeordnete Regressionen bestanden; keine physische Geräteabnahme behauptet.",
+      "files": [
+        "js/features/fitness.js",
+        "js/packlists/packlist-run.js",
+        "js/packlists/packlist-editor.js",
+        "js/ui/components.js",
+        "css/ui-components.css"
+      ],
+      "tests": [
+        "tests/ui-foundations.test.cjs",
+        "tests/new-feature-models.test.mjs",
+        "tests/new-feature-ui.test.cjs",
+        "tests/browser/ui-review.cjs"
+      ],
+      "criteria": [
+        {
+          "id": "57.1",
+          "status": "Erledigt"
+        },
+        {
+          "id": "57.2",
+          "status": "Erledigt"
+        },
+        {
+          "id": "57.3",
+          "status": "Erledigt"
+        },
+        {
+          "id": "57.4",
+          "status": "Erledigt"
+        },
+        {
+          "id": "57.5",
+          "status": "Erledigt"
+        },
+        {
+          "id": "57.6",
+          "status": "Erledigt"
+        }
+      ],
+      "report": "docs/ui-review-v1.122-2026-12-30.md"
+    },
+    {
+      "number": 58,
+      "title": "UI-Review: Einheitliche Spielverwaltung (Imposter, Promi-Raten, Buzzer)",
+      "previousState": "open",
+      "state": "closed",
+      "status": "Abgeschlossen",
+      "updated": "2026-12-30",
+      "note": "96-Punkte-Review v1.122: Gemeinsame Listen-/Archivkomponente und einheitliche Formulargestaltung für alle drei Spiele; unterschiedliche Konfigurationsfelder bleiben erhalten. Aktive Spiele zuerst mit sichtbarem Aktiv-Text, danach Einrichtungen. Status nicht allein durch Farbe. Beendete Spiele im standardmäßig geschlossenen Archiv mit Anzahl; bestehende Statistik und Detailaufrufe erhalten. Host-Verwaltung und Spieler-Link eindeutig bezeichnet; separater Host-Einstieg nutzt gleiche Admin-Darstellung, unveränderte Berechtigungsprüfung. Promi-Statistik und Buzzer-Konfiguration erhalten; gemeinsame Styles auf Verwaltung beschränkt, Spieleroberflächen fachlich unverändert. Realtime, Rollen, Wiedereinstieg, Wertung und Effekte unverändert. #34/#37/#41/#44/#45 bleiben separate Funktions-/Geräteabnahmen; kein Spotify-Feature. Leere, aktive und beendete Listen aller drei Spiele, Archiv, Links, Statistiken und Host-Einstieg mit synthetischen Browserdaten sowie Admin-Regressionen geprüft. Desktop-/WebKit-Viewport-Abnahme und zugeordnete Regressionen bestanden; keine physische Geräteabnahme behauptet.",
+      "files": [
+        "js/games/list-ui.js",
+        "js/games/admin-ui.js",
+        "js/games/buzzer-admin.js",
+        "js/games/celebrity-admin.js",
+        "js/games/host-portal.js",
+        "js/games/host-ui-entry.js",
+        "imposter-host.html",
+        "css/ui-components.css"
+      ],
+      "tests": [
+        "tests/imposter-admin.test.cjs",
+        "tests/imposter-host-ui.test.cjs",
+        "tests/celebrity-admin.test.cjs",
+        "tests/buzzer-public.test.cjs",
+        "tests/browser/ui-review.cjs"
+      ],
+      "criteria": [
+        {
+          "id": "58.1",
+          "status": "Erledigt"
+        },
+        {
+          "id": "58.2",
+          "status": "Erledigt"
+        },
+        {
+          "id": "58.3",
+          "status": "Erledigt"
+        },
+        {
+          "id": "58.4",
+          "status": "Erledigt"
+        },
+        {
+          "id": "58.5",
+          "status": "Erledigt"
+        },
+        {
+          "id": "58.6",
+          "status": "Erledigt"
+        },
+        {
+          "id": "58.7",
+          "status": "Erledigt"
+        }
+      ],
+      "report": "docs/ui-review-v1.122-2026-12-30.md"
+    },
+    {
+      "number": 59,
+      "title": "UI-Review: Detailoptimierungen Home-Dashboard und Einstellungen",
+      "previousState": "open",
+      "state": "closed",
+      "status": "Abgeschlossen",
+      "updated": "2026-12-30",
+      "note": "96-Punkte-Review v1.122: Sieben Hauptkacheln sowie Taschengeld, Schnellnotiz und Einstellungen erhalten; keine globale Suche ergänzt. Version in eigener Einstellungsgruppe statt im Home-Titel; Asset-/Modulverweise für Release 1.122 aktualisiert. Beschrifteter Sonnen-Schnellzugriff öffnet die Morgenansicht manuell; automatische Tagesprüfung unverändert. Konto, Benachrichtigungen und Versionsinfo als klar getrennte Gruppen; Abmelden neutral. Browser-/Gerätestatus prüft Unterstützung, Installation, Freigabe und Subscription. Test nur bei erfüllten Voraussetzungen; keine ungefragte Berechtigungsanfrage, keine Zeitplanänderung. Schnellzugriffe und manuelle Morgenansicht sowie mobile Einstellungen geprüft. Unitfälle für unsupported/default/denied/granted, fehlende Subscription und iPhone-Installation; #48 bleibt separat. Desktop-/WebKit-Viewport-Abnahme und zugeordnete Regressionen bestanden; keine physische Geräteabnahme behauptet.",
+      "files": [
+        "index.html",
+        "js/push/push.js",
+        "js/push/device-state.js",
+        "js/morning/morning.js",
+        "css/ui-components.css"
+      ],
+      "tests": [
+        "tests/push-device-state.test.cjs",
+        "tests/morning-window.test.cjs",
+        "tests/browser/ui-review.cjs"
+      ],
+      "criteria": [
+        {
+          "id": "59.1",
+          "status": "Erledigt"
+        },
+        {
+          "id": "59.2",
+          "status": "Erledigt"
+        },
+        {
+          "id": "59.3",
+          "status": "Erledigt"
+        },
+        {
+          "id": "59.4",
+          "status": "Erledigt"
+        },
+        {
+          "id": "59.5",
+          "status": "Erledigt"
+        },
+        {
+          "id": "59.6",
+          "status": "Erledigt"
+        }
+      ],
+      "report": "docs/ui-review-v1.122-2026-12-30.md"
     }
   ],
   "previousSqlRollbackTests": {
@@ -862,10 +1558,55 @@
     ]
   },
   "completionCheck": {
-    "issue": 47,
-    "version": "1.121",
-    "localTestsPassed": 52,
-    "codeChangesNeeded": false,
-    "physicalDeviceTestPerformed": false
+    "issues": [
+      49,
+      50,
+      51,
+      52,
+      59,
+      54,
+      53,
+      55,
+      56,
+      57,
+      58
+    ],
+    "version": "1.122",
+    "localTestsPassed": 57,
+    "checklistItemsPassed": 96,
+    "browserAcceptancePassed": true,
+    "physicalDeviceTestPerformed": false,
+    "report": "docs/ui-review-v1.122-2026-12-30.md"
+  },
+  "previousCompletionChecks": [
+    {
+      "issue": 47,
+      "version": "1.121",
+      "localTestsPassed": 52,
+      "codeChangesNeeded": false,
+      "physicalDeviceTestPerformed": false
+    }
+  ],
+  "previousSnapshotSourceBase": "b9cc2a7bea7d4bbd684c61c800e9e413744e3a79",
+  "verifiedCommit": "71653060765183bcbdfb0ea94b4688edbcfff630",
+  "browserAcceptance": {
+    "passed": true,
+    "workflow": "https://github.com/DonChuliio/Projekt-App/actions/runs/52680435174",
+    "browsers": [
+      {
+        "engine": "Chromium",
+        "viewport": "1280x900"
+      },
+      {
+        "engine": "WebKit",
+        "viewport": "390x844"
+      },
+      {
+        "engine": "WebKit",
+        "viewport": "320x740"
+      }
+    ],
+    "syntheticApi": true,
+    "physicalDevice": false
   }
 }

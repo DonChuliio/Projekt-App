@@ -65,3 +65,18 @@ Der Head Developer prüft vor Abschluss jedes UI-Issues und dokumentiert:
 - [ ] Abbrechen, Wiederholen und fachlich notwendige Bestätigungen erhalten Inhalte und Rechte.
 - [ ] Keine geänderten Geschäftsregeln, unnötigen Datenbestände oder unbeabsichtigten Regressionen.
 - [ ] Testbelege, Versionsnummer, Dokumentation und Issue-Status stimmen überein; Simulation und Hardwareprüfung klar unterschieden.
+
+## Design-Tokens im Richtlinienstand v1.122
+
+Verbindliche Quelle ist `css/ui-tokens.css`; die Tabelle erklärt die Anwendung und legt keinen zweiten Satz CSS-Werte an.
+
+| Zweck | Tokens | Aktueller Wert / Verwendung |
+|---|---|---|
+| Flächen | `--ui-bg`, `--ui-surface`, `--ui-surface-hover` | Bestehendes Dark Mode: #121212, #1e1e1e, #262626 |
+| Text | `--ui-text`, `--ui-muted`, `--ui-disabled` | #eaeaea, #afb4ba, #b7bbc0; keine sehr dunklen Sekundärtexte |
+| Aktionen | `--ui-primary`, `--ui-danger`, `--ui-success` | Petrol #2bb0a6, Rot #ff766e, positiv #77d6a1; Gegenfarben ebenfalls tokenisiert |
+| Fokus / Grenze | `--ui-focus`, `--ui-border` | Sichtbarer Fokus #a0e9e3; Grenze #454545 |
+| Typografie | `--ui-font`, `--ui-text-base`, `--ui-text-sm` | Systemschrift; Basis 1rem, Sekundärtext .9rem; Eingaben mindestens 16px |
+| Radien | `--ui-radius`, `--ui-card-radius` | 10px für Bedienelemente, 14px für Karten |
+| Abstände | `--ui-space-1/2/3/4/6` | 4/8/12/16/24px statt willkürlicher Einzelabstände |
+| Größen | `--ui-form-width`, `--ui-hit` | Formulare bis 680px, Touch-Ziel mindestens 44px; schmale Breiten bleiben begrenzt |
