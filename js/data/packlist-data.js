@@ -16,7 +16,7 @@ export async function createPacklist(name){
 }
 export async function updatePacklist(id, changes){
  const r=await fetch(`${URL}?id=eq.${encodeURIComponent(id)}`,{method:"PATCH",headers:headers("return=representation"),body:JSON.stringify(changes)});
- if(!r.ok) throw new Error("Packlistenvorgang fehlgeschlagen. Bitte erneut versuchen."); return (await r.json())[0];
+ if(!r.ok) throw new Error("Packlistenvorgang fehlgeschlagen. Bitte erneut versuchen."); const rows=await r.json();if(rows.length!==1)throw new Error("Packliste nicht mehr verfügbar. Bitte neu laden.");return rows[0];
 }
 export async function deletePacklist(id){
  const r=await fetch(`${URL}?id=eq.${encodeURIComponent(id)}`,{method:"DELETE",headers:headers()});
