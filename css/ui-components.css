@@ -118,3 +118,4 @@
 #app .ui-confirm-dialog {width:min(580px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;background:var(--ui-bg);color:var(--ui-text);border:1px solid var(--ui-border);border-radius:var(--ui-card-radius);padding:20px;}
 #app .ui-confirm-dialog::backdrop {background:#000b;}
 #app .ui-context-menu:not([open]) > .ui-context-actions {display:none;}
+#app .ui-context-actions,#app .ui-confirm-dialog {box-sizing:border-box;max-width:calc(100vw - 32px);}
