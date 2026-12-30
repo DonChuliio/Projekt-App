@@ -1,7 +1,7 @@
 {
   "baseline": "e9ac9478c05bf1c72074a4c93f768e8b092b5447",
   "version": "1.122",
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "order": [
     49,
     50,
@@ -24,51 +24,156 @@
         {
           "id": "49.1",
           "requirement": "Sparen auf aktuellem Stand reproduzieren, Ursache in Datenabruf/Initialisierung/Rendering und ggf. Supabase prüfen; vorhandene Sparrechnung zuverlässig anzeigen.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/utils/view-state.js",
+            "js/data/client.js",
+            "js/finances/savings-calculator.js",
+            "js/finances/house-calculator.js",
+            "js/finances/loan-model.js",
+            "js/finances/expenses-overview.js",
+            "js/finances/pocket-money.js"
+          ],
+          "tests": [
+            "tests/finance-lifecycle.test.cjs",
+            "tests/dashboard-savings.test.cjs",
+            "tests/pocket-money-layout.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Initialabrufe vor einer aktiven Sitzung sowie ungesicherte verspätete Antworten waren die Ursache. Sichtbarkeits-/Auth-Lebenszyklus lädt gespeicherte Werte beim Öffnen neu; alte Antworten werden verworfen.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "49.2",
           "requirement": "Ausgabenübersicht bei Kaltstart sowie wiederholter Navigation prüfen und Ursache eines möglichen Race Conditions/Ladefehlers beheben.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/utils/view-state.js",
+            "js/data/client.js",
+            "js/finances/savings-calculator.js",
+            "js/finances/house-calculator.js",
+            "js/finances/loan-model.js",
+            "js/finances/expenses-overview.js",
+            "js/finances/pocket-money.js"
+          ],
+          "tests": [
+            "tests/finance-lifecycle.test.cjs",
+            "tests/dashboard-savings.test.cjs",
+            "tests/pocket-money-layout.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Parallele, monatsbezogene Abrufe mit Generation und Benutzerbindung. Kaltstart, erneutes Öffnen und Fehler/Wiederholen im echten Browser geprüft.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "49.3",
           "requirement": "Hausrechner mit gültigen Eingaben prüfen: berechnetes Ergebnis muss klar angezeigt werden; falls Ausgabe erst bei einer Eingabeaktion erwartet wird, diese erkennbar machen.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/utils/view-state.js",
+            "js/data/client.js",
+            "js/finances/savings-calculator.js",
+            "js/finances/house-calculator.js",
+            "js/finances/loan-model.js",
+            "js/finances/expenses-overview.js",
+            "js/finances/pocket-money.js"
+          ],
+          "tests": [
+            "tests/finance-lifecycle.test.cjs",
+            "tests/dashboard-savings.test.cjs",
+            "tests/pocket-money-layout.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Platzhalter erzeugen keinen gespeicherten Standarddatensatz. Vollständige Eingaben zeigen die Rate sofort; 120.000 EUR, 0 Prozent, 10 Jahre ergeben 1.000 EUR monatlich.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "49.4",
           "requirement": "Laden, tatsächliche Nullwerte, fehlende Daten und Fehler unterscheiden; keine scheinbaren Nullwerte bei fehlgeschlagenem Abruf.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/utils/view-state.js",
+            "js/data/client.js",
+            "js/finances/savings-calculator.js",
+            "js/finances/house-calculator.js",
+            "js/finances/loan-model.js",
+            "js/finances/expenses-overview.js",
+            "js/finances/pocket-money.js"
+          ],
+          "tests": [
+            "tests/finance-lifecycle.test.cjs",
+            "tests/dashboard-savings.test.cjs",
+            "tests/pocket-money-layout.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Getrennte Zustände für Laden, keine gespeicherte Rechnung, echte Null, Ergebnis und Abruffehler; Fehler verstecken Ergebnisse.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "49.5",
           "requirement": "Funktionierende Wiederholungsmöglichkeit für Abruf; keine bestehende Finanzkonfiguration überschreiben.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/utils/view-state.js",
+            "js/data/client.js",
+            "js/finances/savings-calculator.js",
+            "js/finances/house-calculator.js",
+            "js/finances/loan-model.js",
+            "js/finances/expenses-overview.js",
+            "js/finances/pocket-money.js"
+          ],
+          "tests": [
+            "tests/finance-lifecycle.test.cjs",
+            "tests/dashboard-savings.test.cjs",
+            "tests/pocket-money-layout.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Wiederholen lädt neu; erst erfolgreiche Initialisierung erlaubt Autosave. Speicherversuche sind serialisiert; fehlgeschlagene Monatsentwürfe bleiben benutzergebunden erhalten.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "49.6",
           "requirement": "Test jeweils nach Kaltstart und Navigation; Ergebnis und Fehlerursache dokumentieren. Berechnung mit bekannten Testwerten verifizieren.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/utils/view-state.js",
+            "js/data/client.js",
+            "js/finances/savings-calculator.js",
+            "js/finances/house-calculator.js",
+            "js/finances/loan-model.js",
+            "js/finances/expenses-overview.js",
+            "js/finances/pocket-money.js"
+          ],
+          "tests": [
+            "tests/finance-lifecycle.test.cjs",
+            "tests/dashboard-savings.test.cjs",
+            "tests/pocket-money-layout.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Finanz-Lebenszyklustest, Sparmodelltests und Browserreise prüfen Anmeldung, Navigation, Null/leer, Fehlversuche sowie unabhängige Tilgung mit 4 Prozent.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "49.7",
           "requirement": "Bestehendes Taschengeld-Layout-Issue #35 separat prüfen; keine komplette Finanz-Neukonzeption vorziehen.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/utils/view-state.js",
+            "js/data/client.js",
+            "js/finances/savings-calculator.js",
+            "js/finances/house-calculator.js",
+            "js/finances/loan-model.js",
+            "js/finances/expenses-overview.js",
+            "js/finances/pocket-money.js"
+          ],
+          "tests": [
+            "tests/finance-lifecycle.test.cjs",
+            "tests/dashboard-savings.test.cjs",
+            "tests/pocket-money-layout.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "#35 bleibt separat. Bestehende Breitenbegrenzungen und Buchungsbedingungen geprüft; Taschengeld-Formular zusätzlich bei 320/390/1280 Pixeln geöffnet.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         }
       ]
     },
@@ -80,58 +185,162 @@
         {
           "id": "50.1",
           "requirement": "Wiederverwendbare Styles/Komponenten bzw. CSS-Tokens für Farben, Typografie, Radien, Abstände und Formularbreiten definieren, vorhandene sinnvolle Komponenten bevorzugen.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "css/ui-tokens.css",
+            "css/ui-components.css",
+            "js/ui/components.js",
+            "js/ui/enhance.js",
+            "js/ui/format.js",
+            "docs/ui-guidelines.md",
+            "AGENTS.md"
+          ],
+          "tests": [
+            "tests/ui-foundations.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Zentrale Tokens und DOM-Komponenten für Buttons, Felder, Piktogramme, Kacheln, Rückmeldungen, Fortschritt und native Aufklapp-Objekte; vorhandene dunkle Dock-Palette erhalten.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "50.2",
           "requirement": "Primäre Aktion türkis (z. B. Speichern), sekundäre Aktion neutral (z. B. Abbrechen), destruktive Aktion rot (z. B. Löschen), positive Erledigt-Aktion passend positiv; Zustände zusätzlich durch Symbol/Text erkennbar, nicht nur Farbe.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "css/ui-tokens.css",
+            "css/ui-components.css",
+            "js/ui/components.js",
+            "js/ui/enhance.js",
+            "js/ui/format.js",
+            "docs/ui-guidelines.md",
+            "AGENTS.md"
+          ],
+          "tests": [
+            "tests/ui-foundations.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Aktionen erhalten explizite Intents oder eine Kompatibilitätszuordnung: Petrol, neutral, destruktiv, positiv; Texte und zugängliche Symbole bleiben zusätzlich erhalten.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "50.3",
           "requirement": "Formulare: gleiche Beschriftung, sinnvolle Abstände, einheitliche Feldhöhen und Abstände; Dropdowns, Datum/Uhrzeit, Text-, Zahlenfelder, Checkboxen auch im Dark Mode konsistent gestalten. Weiße Browser-Dropdowns u. a. bei Arbeitszeit, Dokumenten und wiederkehrenden Ausgaben adressieren.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "css/ui-tokens.css",
+            "css/ui-components.css",
+            "js/ui/components.js",
+            "js/ui/enhance.js",
+            "js/ui/format.js",
+            "docs/ui-guidelines.md",
+            "AGENTS.md"
+          ],
+          "tests": [
+            "tests/ui-foundations.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Einheitliche Formularbreite und 16-Pixel-Felder mit dunklen Dropdowns, Datums-/Zeitfeldern und konsistenten Checkbox-Labels.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "50.4",
           "requirement": "Lesbare sekundäre Texte, Fokus-/Hover-/Pressed-/Disabled-Zustände; lesbarer Kontrast auch bei markierten und deaktivierten Elementen. WCAG 2.2 AA als Ziel, Touch-Flächen möglichst 44×44 CSS-Pixel.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "css/ui-tokens.css",
+            "css/ui-components.css",
+            "js/ui/components.js",
+            "js/ui/enhance.js",
+            "js/ui/format.js",
+            "docs/ui-guidelines.md",
+            "AGENTS.md"
+          ],
+          "tests": [
+            "tests/ui-foundations.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Fokus, Hover, Pressed und Disabled definiert. Textfarbpaare einschließlich markierter Wasserwerte rechnerisch mindestens 4,5:1; sichtbare Buttons im Browser auf mindestens 44 Pixel Höhe geprüft.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "50.5",
           "requirement": "Deutsche Datums-/Zeitdarstellung für eigene UI-Elemente (TT.MM.JJJJ, 24h); native Eingabeelemente und Geräteeinstellungen berücksichtigen.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "css/ui-tokens.css",
+            "css/ui-components.css",
+            "js/ui/components.js",
+            "js/ui/enhance.js",
+            "js/ui/format.js",
+            "docs/ui-guidelines.md",
+            "AGENTS.md"
+          ],
+          "tests": [
+            "tests/ui-foundations.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Deutsche Datumsanzeige für Dokumente, Arbeitszeit, Fitness und Fangdaten; Geburtstage bleiben TT.MM. Native Datums-/Zeitfelder berücksichtigen die Gerätelokalisierung.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "50.6",
           "requirement": "Formulare bei schmalen iPhone-Viewports ohne unbeabsichtigtes horizontales Überlaufen; absichtlich horizontal scrollende KW-Tabelle ausgenommen.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "css/ui-tokens.css",
+            "css/ui-components.css",
+            "js/ui/components.js",
+            "js/ui/enhance.js",
+            "js/ui/format.js",
+            "docs/ui-guidelines.md",
+            "AGENTS.md"
+          ],
+          "tests": [
+            "tests/ui-foundations.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Desktop und WebKit mit 390 sowie 320 Pixeln ohne Seitenüberlauf geprüft; die KW-Tabelle bleibt bewusst horizontal scrollbar.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "50.7",
           "requirement": "Repräsentative Ansichten aus jedem Modul im Desktop- und iPhone-Viewport prüfen, auch Tastaturfokus. Keine Geschäftslogik ändern.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "css/ui-tokens.css",
+            "css/ui-components.css",
+            "js/ui/components.js",
+            "js/ui/enhance.js",
+            "js/ui/format.js",
+            "docs/ui-guidelines.md",
+            "AGENTS.md"
+          ],
+          "tests": [
+            "tests/ui-foundations.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Alle sieben Hauptbereiche und repräsentative Unteransichten, Formulare sowie Tastaturfokus in Chromium/WebKit geprüft; Tests verwenden synthetische API-Daten.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "50.8",
           "requirement": "Kurze Dokumentation der zentralen UI-Regeln im Repo erstellen, damit weitere Features konsistent umgesetzt werden.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "css/ui-tokens.css",
+            "css/ui-components.css",
+            "js/ui/components.js",
+            "js/ui/enhance.js",
+            "js/ui/format.js",
+            "docs/ui-guidelines.md",
+            "AGENTS.md"
+          ],
+          "tests": [
+            "tests/ui-foundations.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "UI-Konventionen in docs/ui-guidelines.md und AGENTS.md dokumentiert, einschließlich zusätzlicher Navigationsebene und geschlossener Objektlisten.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         }
       ]
     },
@@ -143,51 +352,149 @@
         {
           "id": "51.1",
           "requirement": "Bestehendes Home-Dashboard als optische Referenz nehmen; Icons aus vorhandenem Piktogrammstil verwenden. Keine Emojis.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "index.html",
+            "js/navigation.js",
+            "js/ui/navigation.js",
+            "js/ui/components.js",
+            "js/games/buzzer-admin.js",
+            "js/planner-texts/planner-texts.js"
+          ],
+          "tests": [
+            "tests/navigation.test.cjs",
+            "tests/documents-ui.test.cjs",
+            "tests/imposter-host-ui.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Bestehende Dashboard-Kacheln und lineare SVG-Piktogramme als Referenz. Keine neuen Emoji-Piktogramme; vorhandene Spielreaktionen unverändert.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "51.2",
           "requirement": "Untermenüs (Notizen, Planer, Finanzen, Hobby inkl. Angeln und Aquaristik, Spiele etc.) als einheitliche Navigationskacheln mit geeigneten Piktogrammen gestalten; nicht jede Navigationsoption als primären türkisfarbenen Aktionsbutton anzeigen.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "index.html",
+            "js/navigation.js",
+            "js/ui/navigation.js",
+            "js/ui/components.js",
+            "js/games/buzzer-admin.js",
+            "js/planner-texts/planner-texts.js"
+          ],
+          "tests": [
+            "tests/navigation.test.cjs",
+            "tests/documents-ui.test.cjs",
+            "tests/imposter-host-ui.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Untermenüs als semantische Kachel-Buttons; dynamische Notizkacheln und Angel-Untermenüs verwenden dieselben Komponenten.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "51.3",
           "requirement": "Bestehende „Zurück“ und „Home“-Navigation in allen Unterebenen beibehalten; Zurück führt genau eine Ebene zurück, Home zum Dashboard. Keine doppelten Navigationsbuttons ohne Zweck.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "index.html",
+            "js/navigation.js",
+            "js/ui/navigation.js",
+            "js/ui/components.js",
+            "js/games/buzzer-admin.js",
+            "js/planner-texts/planner-texts.js"
+          ],
+          "tests": [
+            "tests/navigation.test.cjs",
+            "tests/documents-ui.test.cjs",
+            "tests/imposter-host-ui.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Zurück und Home getrennt erhalten. Doppelte Buzzer-Navigationsbehandlung korrigiert; benannte Notiztexte besitzen bereichsbezogenen Rückweg.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "51.4",
           "requirement": "Touch-Flächen, einheitliche Ausrichtung und Abstände; verständliche Namen und zugängliche Beschriftungen auch für Icon-only-Buttons.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "index.html",
+            "js/navigation.js",
+            "js/ui/navigation.js",
+            "js/ui/components.js",
+            "js/games/buzzer-admin.js",
+            "js/planner-texts/planner-texts.js"
+          ],
+          "tests": [
+            "tests/navigation.test.cjs",
+            "tests/documents-ui.test.cjs",
+            "tests/imposter-host-ui.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Beschriftete Icon-Buttons mit SVG aria-hidden und mindestens 44 Pixeln; Kacheln per Tastatur bedienbar.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "51.5",
           "requirement": "Auf-/Zuklappen-Pfeile als konsistente Chevron-Piktogramme statt rohem >; Zustände auch für Assistenztechnik erkennbar.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "index.html",
+            "js/navigation.js",
+            "js/ui/navigation.js",
+            "js/ui/components.js",
+            "js/games/buzzer-admin.js",
+            "js/planner-texts/planner-texts.js"
+          ],
+          "tests": [
+            "tests/navigation.test.cjs",
+            "tests/documents-ui.test.cjs",
+            "tests/imposter-host-ui.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Native Details/Summary und einheitliche Chevron-Piktogramme; eigene Umschalter mit aria-expanded.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "51.6",
           "requirement": "Dokument-Unterebenen und Spielverwaltung mit ihren spezifischen Anforderungen aus den jeweiligen Detail-Issues abstimmen.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "index.html",
+            "js/navigation.js",
+            "js/ui/navigation.js",
+            "js/ui/components.js",
+            "js/games/buzzer-admin.js",
+            "js/planner-texts/planner-texts.js"
+          ],
+          "tests": [
+            "tests/navigation.test.cjs",
+            "tests/documents-ui.test.cjs",
+            "tests/imposter-host-ui.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Dokument-Unterseiten behalten ihre interne Navigation. Spielverwaltung und separater Host-Einstieg verwenden gemeinsame Darstellung bei gleicher Berechtigungslogik.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "51.7",
           "requirement": "Abnahme: alle sieben Hauptbereiche und ihre Untermenüs durchlaufen, Zurück/Home aus mindestens zwei Ebenen prüfen, keine Navigation in eine falsche Ansicht; Desktop/iPhone-Viewport.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "index.html",
+            "js/navigation.js",
+            "js/ui/navigation.js",
+            "js/ui/components.js",
+            "js/games/buzzer-admin.js",
+            "js/planner-texts/planner-texts.js"
+          ],
+          "tests": [
+            "tests/navigation.test.cjs",
+            "tests/documents-ui.test.cjs",
+            "tests/imposter-host-ui.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Alle Hauptmenüs, zwei Navigationsebenen, dynamische Ordner-/Ablagepfade, Spiele und Home in DOM-Regressionen sowie Desktop-/iPhone-Breiten durchlaufen.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         }
       ]
     },
@@ -199,51 +506,198 @@
         {
           "id": "52.1",
           "requirement": "Einheitlicher erkennbarer Ladezustand bei asynchronen Ansichten (keine nur leere Seite mit Überschrift beim Abruf).",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/utils/view-state.js",
+            "js/ui/autosave.js",
+            "js/ui/enhance.js",
+            "js/data/client.js",
+            "js/features/core.js",
+            "js/notes/notes.js",
+            "js/packlists/packlist-editor.js",
+            "js/packlists/packlists.js",
+            "js/data/nutrition-data.js",
+            "js/auth/auth-view.js",
+            "js/games/api.js",
+            "js/games/buzzer-api.js"
+          ],
+          "tests": [
+            "tests/autosave-ui.test.cjs",
+            "tests/finance-lifecycle.test.cjs",
+            "tests/features-core.test.cjs",
+            "tests/ui-error-privacy.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Erkennbare Ladezustände in Finanzen, Notizen, Kachelverzeichnissen, Planer, Dokumenten, Packlisten, Hobbys und Spielverwaltung ergänzt.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "52.2",
           "requirement": "Erfolgreiches Laden, leere Liste, Abruffehler und echte Nullwerte klar unterscheiden; neutrale hilfreiche Leerzustände und bei Abruffehlern eine passende Wiederholen-Aktion.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/utils/view-state.js",
+            "js/ui/autosave.js",
+            "js/ui/enhance.js",
+            "js/data/client.js",
+            "js/features/core.js",
+            "js/notes/notes.js",
+            "js/packlists/packlist-editor.js",
+            "js/packlists/packlists.js",
+            "js/data/nutrition-data.js",
+            "js/auth/auth-view.js",
+            "js/games/api.js",
+            "js/games/buzzer-api.js"
+          ],
+          "tests": [
+            "tests/autosave-ui.test.cjs",
+            "tests/finance-lifecycle.test.cjs",
+            "tests/features-core.test.cjs",
+            "tests/ui-error-privacy.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Leerzustände und Abruffehler getrennt; Wiederholen statt stiller leerer Listen oder vermeintlicher Finanznullen.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "52.3",
           "requirement": "Speicherstatus bei explizitem Speichern und Autosave sichtbar machen (z. B. Speichert/Gespeichert/Speichern fehlgeschlagen); keine falsche Erfolgsmeldung.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/utils/view-state.js",
+            "js/ui/autosave.js",
+            "js/ui/enhance.js",
+            "js/data/client.js",
+            "js/features/core.js",
+            "js/notes/notes.js",
+            "js/packlists/packlist-editor.js",
+            "js/packlists/packlists.js",
+            "js/data/nutrition-data.js",
+            "js/auth/auth-view.js",
+            "js/games/api.js",
+            "js/games/buzzer-api.js"
+          ],
+          "tests": [
+            "tests/autosave-ui.test.cjs",
+            "tests/finance-lifecycle.test.cjs",
+            "tests/features-core.test.cjs",
+            "tests/ui-error-privacy.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Gemeinsames Autosave mit Speichert/Gespeichert/Fehler und Wiederholen; explizite Formulare sowie Packlisten-Editor zeigen bestätigte Ergebnisse.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "52.4",
           "requirement": "Validierung erst nach Interaktion bzw. Speicherversuch, dann konkret am Feld; keine sofortige Fehlermeldung im unberührten Formular.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/utils/view-state.js",
+            "js/ui/autosave.js",
+            "js/ui/enhance.js",
+            "js/data/client.js",
+            "js/features/core.js",
+            "js/notes/notes.js",
+            "js/packlists/packlist-editor.js",
+            "js/packlists/packlists.js",
+            "js/data/nutrition-data.js",
+            "js/auth/auth-view.js",
+            "js/games/api.js",
+            "js/games/buzzer-api.js"
+          ],
+          "tests": [
+            "tests/autosave-ui.test.cjs",
+            "tests/finance-lifecycle.test.cjs",
+            "tests/features-core.test.cjs",
+            "tests/ui-error-privacy.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Gemeinsame native Feldvalidierung erst nach Speicherversuch, danach feldbezogene Meldung und Fokus; vorhandene Hilfetexte bleiben über aria-describedby erhalten.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "52.5",
           "requirement": "Während Requests Doppelaktionen verhindern; bei Fehler Eingaben erhalten und erneuten Versuch ermöglichen; Abbrechen/Zurück sauber behandeln.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/utils/view-state.js",
+            "js/ui/autosave.js",
+            "js/ui/enhance.js",
+            "js/data/client.js",
+            "js/features/core.js",
+            "js/notes/notes.js",
+            "js/packlists/packlist-editor.js",
+            "js/packlists/packlists.js",
+            "js/data/nutrition-data.js",
+            "js/auth/auth-view.js",
+            "js/games/api.js",
+            "js/games/buzzer-api.js"
+          ],
+          "tests": [
+            "tests/autosave-ui.test.cjs",
+            "tests/finance-lifecycle.test.cjs",
+            "tests/features-core.test.cjs",
+            "tests/ui-error-privacy.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Schreibzugriffe gegen Doppelklick abgesichert. Snapshot-Queues verhindern überholte Bestätigungen; Fehler erhalten Eingaben und erlauben Wiederholen.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "52.6",
           "requirement": "Datenschutz: keine vertraulichen Inhalte, Tokens oder internen Fehlerdetails in Nutzerfeedback/Logs.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/utils/view-state.js",
+            "js/ui/autosave.js",
+            "js/ui/enhance.js",
+            "js/data/client.js",
+            "js/features/core.js",
+            "js/notes/notes.js",
+            "js/packlists/packlist-editor.js",
+            "js/packlists/packlists.js",
+            "js/data/nutrition-data.js",
+            "js/auth/auth-view.js",
+            "js/games/api.js",
+            "js/games/buzzer-api.js"
+          ],
+          "tests": [
+            "tests/autosave-ui.test.cjs",
+            "tests/finance-lifecycle.test.cjs",
+            "tests/features-core.test.cjs",
+            "tests/ui-error-privacy.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Keine Rohantworten oder Fehlerobjekte mit internen Daten in den überarbeiteten Rückmeldungen/Logs. Eigener Negativtest für Client, Nährwerte und Spiel-APIs.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "52.7",
           "requirement": "Abnahme mit langsamem Netz, Fehlerfall, leerer Liste, Autosave und Speicherversuch in repräsentativen Modulen. Finanzfehler separat beheben, nicht nur kosmetisch kaschieren.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/utils/view-state.js",
+            "js/ui/autosave.js",
+            "js/ui/enhance.js",
+            "js/data/client.js",
+            "js/features/core.js",
+            "js/notes/notes.js",
+            "js/packlists/packlist-editor.js",
+            "js/packlists/packlists.js",
+            "js/data/nutrition-data.js",
+            "js/auth/auth-view.js",
+            "js/games/api.js",
+            "js/games/buzzer-api.js"
+          ],
+          "tests": [
+            "tests/autosave-ui.test.cjs",
+            "tests/finance-lifecycle.test.cjs",
+            "tests/features-core.test.cjs",
+            "tests/ui-error-privacy.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Verzögertes Netz, HTTP-Fehler, leere Listen, Autosave, Eingabeerhalt und erneutes Speichern mit synthetischen Browserdaten sowie Lebenszyklustests geprüft.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         }
       ]
     },
@@ -255,44 +709,116 @@
         {
           "id": "59.1",
           "requirement": "Bestehendes Home-Dashboard mit sieben Hauptkacheln und Schnellzugriffen Taschengeld/Schnellnotiz/Einstellungen beibehalten, keine globale Suche.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "index.html",
+            "js/push/push.js",
+            "js/push/device-state.js",
+            "js/morning/morning.js",
+            "css/ui-components.css"
+          ],
+          "tests": [
+            "tests/push-device-state.test.cjs",
+            "tests/morning-window.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Sieben Hauptkacheln sowie Taschengeld, Schnellnotiz und Einstellungen erhalten; keine globale Suche ergänzt.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "59.2",
           "requirement": "Versionsnummer dezent in Einstellungen anzeigen statt als Badge direkt neben „Home“; bei Bedarf für Fehlerberichte leicht auffindbar.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "index.html",
+            "js/push/push.js",
+            "js/push/device-state.js",
+            "js/morning/morning.js",
+            "css/ui-components.css"
+          ],
+          "tests": [
+            "tests/push-device-state.test.cjs",
+            "tests/morning-window.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Version in eigener Einstellungsgruppe statt im Home-Titel; Asset-/Modulverweise für Release 1.122 aktualisiert.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "59.3",
           "requirement": "Manuelle Morgenansicht vom Dashboard über einen zusätzlichen dezenten, beschrifteten Schnellzugriff (Piktogramm Sonne) erreichbar machen; bisheriges automatisches Erscheinen unverändert. Bestehenden Einstieg in Einstellungen optional als sekundären Weg behalten.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "index.html",
+            "js/push/push.js",
+            "js/push/device-state.js",
+            "js/morning/morning.js",
+            "css/ui-components.css"
+          ],
+          "tests": [
+            "tests/push-device-state.test.cjs",
+            "tests/morning-window.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Beschrifteter Sonnen-Schnellzugriff öffnet die Morgenansicht manuell; automatische Tagesprüfung unverändert.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "59.4",
           "requirement": "Einstellungen: klare Gruppen Konto und Benachrichtigungen (und ggf. Versionsinfo), sinnvoller Abstand; Abmelden sekundär und nicht mit anderen Hauptaktionen verwechselbar.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "index.html",
+            "js/push/push.js",
+            "js/push/device-state.js",
+            "js/morning/morning.js",
+            "css/ui-components.css"
+          ],
+          "tests": [
+            "tests/push-device-state.test.cjs",
+            "tests/morning-window.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Konto, Benachrichtigungen und Versionsinfo als klar getrennte Gruppen; Abmelden neutral.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "59.5",
           "requirement": "Benachrichtigungsstatus ausdrücklich als Status dieses Geräts/Browsers anzeigen; Test-Benachrichtigung nur verfügbar, wenn Voraussetzungen erfüllt; neutrale Erklärung wenn nicht verfügbar. Keine Berechtigung ungefragt anfordern und keine Push-Zeitpläne verändern.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "index.html",
+            "js/push/push.js",
+            "js/push/device-state.js",
+            "js/morning/morning.js",
+            "css/ui-components.css"
+          ],
+          "tests": [
+            "tests/push-device-state.test.cjs",
+            "tests/morning-window.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Browser-/Gerätestatus prüft Unterstützung, Installation, Freigabe und Subscription. Test nur bei erfüllten Voraussetzungen; keine ungefragte Berechtigungsanfrage, keine Zeitplanänderung.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "59.6",
           "requirement": "Abnahme: alle vorhandenen Schnellzugriffe und Morgenansicht öffnen, Kontogruppierung, Status bei erlaubten/nicht erlaubten Pushs in Testumgebung prüfen, mobile Navigation und Platzbedarf. Passwort-Reset #48 bleibt separat.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "index.html",
+            "js/push/push.js",
+            "js/push/device-state.js",
+            "js/morning/morning.js",
+            "css/ui-components.css"
+          ],
+          "tests": [
+            "tests/push-device-state.test.cjs",
+            "tests/morning-window.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Schnellzugriffe und manuelle Morgenansicht sowie mobile Einstellungen geprüft. Unitfälle für unsupported/default/denied/granted, fehlende Subscription und iPhone-Installation; #48 bleibt separat.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         }
       ]
     },
@@ -304,51 +830,177 @@
         {
           "id": "54.1",
           "requirement": "To-Do: Erledigt-Haken nicht rot; klar positiv/neutral entsprechend Designsystem. Wichtig/Später und bestehende Übergabe aus Routinen unverändert erhalten.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/todo/todo.js",
+            "js/calendar/calendar.js",
+            "js/calendar/routine-editor.js",
+            "js/reminders/reminders.js",
+            "js/features/work.js",
+            "index.html",
+            "css/ui-components.css"
+          ],
+          "tests": [
+            "tests/dynamic-routines.test.cjs",
+            "tests/routine-sync.test.cjs",
+            "tests/reminders-ui.test.cjs",
+            "tests/birthdays-ui.test.cjs",
+            "tests/new-feature-models.test.mjs",
+            "tests/morning-window.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Erledigen ist eine positive Aktion mit Haken; Wichtig/Später und bestehende Routine-To-dos unverändert.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "54.2",
           "requirement": "Routinen: aktuelle ISO-KW in Tabelle hervorheben und mit Schnellaktion „Aktuelle KW“ erreichbar machen; fixierte Aufgabenspalte, eine Zeile pro Aufgabe, horizontale KW-Liste erhalten (#36 abstimmen). Monatliche Erinnerungen optisch sauber gruppieren, Checkbox und Text ausrichten.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/todo/todo.js",
+            "js/calendar/calendar.js",
+            "js/calendar/routine-editor.js",
+            "js/reminders/reminders.js",
+            "js/features/work.js",
+            "index.html",
+            "css/ui-components.css"
+          ],
+          "tests": [
+            "tests/dynamic-routines.test.cjs",
+            "tests/routine-sync.test.cjs",
+            "tests/reminders-ui.test.cjs",
+            "tests/birthdays-ui.test.cjs",
+            "tests/new-feature-models.test.mjs",
+            "tests/morning-window.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Aktuelle ISO-KW hervorgehoben und über Aktuelle KW erreichbar. Flaches Raster, fixierte Aufgabenspalte und 52/53 Wochen erhalten; Monats-Erinnerungen gruppiert.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "54.3",
           "requirement": "Erinnerungen: Überschrift beim Neuanlegen „Neue Erinnerung“, beim Bearbeiten „Erinnerung bearbeiten“; vorhandene kommende Liste und Archiv erhalten (#32). Uhrzeitoptionalität wie definiert erhalten, Standardzeit klar machen; keine Änderung an Push-Verhalten.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/todo/todo.js",
+            "js/calendar/calendar.js",
+            "js/calendar/routine-editor.js",
+            "js/reminders/reminders.js",
+            "js/features/work.js",
+            "index.html",
+            "css/ui-components.css"
+          ],
+          "tests": [
+            "tests/dynamic-routines.test.cjs",
+            "tests/routine-sync.test.cjs",
+            "tests/reminders-ui.test.cjs",
+            "tests/birthdays-ui.test.cjs",
+            "tests/new-feature-models.test.mjs",
+            "tests/morning-window.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Neue Erinnerung und Erinnerung bearbeiten als korrekte Überschriften; Standard 09:00 und optionale Uhrzeit bleiben erhalten. Liste/Archiv und Push-Regeln unverändert.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "54.4",
           "requirement": "Geburtstage: übersichtliche Reihenfolge und Bearbeiten/Löschen erhalten, Eingabe TT.MM. verständlich.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/todo/todo.js",
+            "js/calendar/calendar.js",
+            "js/calendar/routine-editor.js",
+            "js/reminders/reminders.js",
+            "js/features/work.js",
+            "index.html",
+            "css/ui-components.css"
+          ],
+          "tests": [
+            "tests/dynamic-routines.test.cjs",
+            "tests/routine-sync.test.cjs",
+            "tests/reminders-ui.test.cjs",
+            "tests/birthdays-ui.test.cjs",
+            "tests/new-feature-models.test.mjs",
+            "tests/morning-window.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Bestehende TT.MM.-Eingabe mit Punkten, Sortierung und Bearbeiten-/Löschen-Aktionen durch Regressionen abgesichert.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "54.5",
           "requirement": "Arbeitszeit: kompakte Wochensteuerung mit sichtbarer KW/Jahr und eindeutigen Prev/Next-Aktionen; Kontierung mit Klartext, Zeitart und Von/Bis erhalten; Dropdowns dark, keine voreilige Validierung.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/todo/todo.js",
+            "js/calendar/calendar.js",
+            "js/calendar/routine-editor.js",
+            "js/reminders/reminders.js",
+            "js/features/work.js",
+            "index.html",
+            "css/ui-components.css"
+          ],
+          "tests": [
+            "tests/dynamic-routines.test.cjs",
+            "tests/routine-sync.test.cjs",
+            "tests/reminders-ui.test.cjs",
+            "tests/birthdays-ui.test.cjs",
+            "tests/new-feature-models.test.mjs",
+            "tests/morning-window.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Kompakte Wochensteuerung mit KW/Jahr und eindeutigen Vor-/Zurück-Aktionen; Kontierung/Zeitart/Von/Bis erhalten. Neutrale anfängliche Dauerhilfe statt Fehlermeldung.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "54.6",
           "requirement": "Guten Morgen: „Weiter zum Dashboard“ dauerhaft einfach erreichbar (z. B. mobile sticky Aktion mit Safe-Area und ausreichendem Inhaltsabstand); lange Listen dürfen Aktion nicht verstecken. Separate To-do-, Erinnerungs-, Geburtstags- und Fitness-Hinweise wie definiert, keine leeren Abschnitte.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/todo/todo.js",
+            "js/calendar/calendar.js",
+            "js/calendar/routine-editor.js",
+            "js/reminders/reminders.js",
+            "js/features/work.js",
+            "index.html",
+            "css/ui-components.css"
+          ],
+          "tests": [
+            "tests/dynamic-routines.test.cjs",
+            "tests/routine-sync.test.cjs",
+            "tests/reminders-ui.test.cjs",
+            "tests/birthdays-ui.test.cjs",
+            "tests/new-feature-models.test.mjs",
+            "tests/morning-window.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Weiter zum Dashboard als feste Aktion mit Safe-Area und Inhaltsabstand; Browserprüfung auch mit 20 offenen Aufgaben. Bedingte Morgenabschnitte bleiben erhalten.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "54.7",
           "requirement": "Abnahme: Routinentabelle auf KW 1/52/53 sowie Wechsel ISO-Jahr, Erinnerungsformular öffnen/abbrechen, Archiv, Geburtstags-/Arbeitszeitformular und Morgenansicht bei vielen/wenigen/keinen Terminen testen. Bestehende Termin- und Aufgabenlogik nicht ändern.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/todo/todo.js",
+            "js/calendar/calendar.js",
+            "js/calendar/routine-editor.js",
+            "js/reminders/reminders.js",
+            "js/features/work.js",
+            "index.html",
+            "css/ui-components.css"
+          ],
+          "tests": [
+            "tests/dynamic-routines.test.cjs",
+            "tests/routine-sync.test.cjs",
+            "tests/reminders-ui.test.cjs",
+            "tests/birthdays-ui.test.cjs",
+            "tests/new-feature-models.test.mjs",
+            "tests/morning-window.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "KW 1/52/53 und ISO-Jahreswechsel in Modell-/Rastertests; Erinnerungsformular/Abbrechen/Archiv, Geburtstags- und Arbeitszeitformulare sowie Morgenfenster geprüft.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         }
       ]
     },
@@ -360,86 +1012,290 @@
         {
           "id": "53.1",
           "requirement": "Allgemeine Notizen: Beim Klick auf „Neue Notiz“ nur Entwurf öffnen; leeren Entwurf bei Verlassen nicht dauerhaft anlegen. Bestehende Notizen/Autosave erhalten; leere Alt-Einträge nicht automatisch löschen.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/notes/notes.js",
+            "js/data/notes-data.js",
+            "js/ui/autosave.js",
+            "js/planner-texts/planner-texts.js",
+            "js/data/planner-text-data.js",
+            "js/recipes/recipes.js",
+            "database/named_note_sections.sql",
+            "database/named_note_title_required.sql"
+          ],
+          "tests": [
+            "tests/autosave-ui.test.cjs",
+            "tests/recipes-regression.test.cjs",
+            "tests/nutrition-ui.test.cjs",
+            "tests/sql/named-note-sections.sql",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Neue Notiz bleibt lokaler Entwurf bis zum ersten nichtleeren Autosave. Leerer Entwurf verschwindet beim Verlassen; leere Alt-Notizen bleiben bestehen.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "53.2",
           "requirement": "Autosave-Rückmeldung in allgemeinen Notizen sowie freien Textfeldern Wünsche/Empfehlungen; keine unnötigen zusätzlichen Speicherschritte.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/notes/notes.js",
+            "js/data/notes-data.js",
+            "js/ui/autosave.js",
+            "js/planner-texts/planner-texts.js",
+            "js/data/planner-text-data.js",
+            "js/recipes/recipes.js",
+            "database/named_note_sections.sql",
+            "database/named_note_title_required.sql"
+          ],
+          "tests": [
+            "tests/autosave-ui.test.cjs",
+            "tests/recipes-regression.test.cjs",
+            "tests/nutrition-ui.test.cjs",
+            "tests/sql/named-note-sections.sql",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Gleiche serialisierte Autosave-Komponente in allgemeinen und benannten Texten mit sichtbarem Status und Wiederholen.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "53.3",
           "requirement": "Rezept-Kontextmenü beibehalten, „Anzeigen“ als Hauptaktion hervorheben; Bearbeiten, Nährwerte ermitteln und Bring!-Export sekundär, Löschen klar destruktiv.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/notes/notes.js",
+            "js/data/notes-data.js",
+            "js/ui/autosave.js",
+            "js/planner-texts/planner-texts.js",
+            "js/data/planner-text-data.js",
+            "js/recipes/recipes.js",
+            "database/named_note_sections.sql",
+            "database/named_note_title_required.sql"
+          ],
+          "tests": [
+            "tests/autosave-ui.test.cjs",
+            "tests/recipes-regression.test.cjs",
+            "tests/nutrition-ui.test.cjs",
+            "tests/sql/named-note-sections.sql",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Rezept-Kontext bleibt bestehen: Anzeigen primär, weitere Aktionen neutral, Löschen destruktiv.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "53.4",
           "requirement": "Zutaten und Beschreibung/Nährwerte weiterhin getrennt; unnötige doppelte Navigation entfernen, falls Zurück/Home ausreichen.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/notes/notes.js",
+            "js/data/notes-data.js",
+            "js/ui/autosave.js",
+            "js/planner-texts/planner-texts.js",
+            "js/data/planner-text-data.js",
+            "js/recipes/recipes.js",
+            "database/named_note_sections.sql",
+            "database/named_note_title_required.sql"
+          ],
+          "tests": [
+            "tests/autosave-ui.test.cjs",
+            "tests/recipes-regression.test.cjs",
+            "tests/nutrition-ui.test.cjs",
+            "tests/sql/named-note-sections.sql",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Zutaten, Beschreibung und Nährwerte getrennt; redundanter Zurück-Button aus der Rezeptanzeige entfernt, obere Navigation bleibt.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "53.5",
           "requirement": "Rezepte- und persönliche Lebensmittel-Suche beibehalten; Formulare und Bibliotheksaktionen an Designsystem angleichen. Keine globale Suche oder automatische Nährwertberechnung hinzufügen.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/notes/notes.js",
+            "js/data/notes-data.js",
+            "js/ui/autosave.js",
+            "js/planner-texts/planner-texts.js",
+            "js/data/planner-text-data.js",
+            "js/recipes/recipes.js",
+            "database/named_note_sections.sql",
+            "database/named_note_title_required.sql"
+          ],
+          "tests": [
+            "tests/autosave-ui.test.cjs",
+            "tests/recipes-regression.test.cjs",
+            "tests/nutrition-ui.test.cjs",
+            "tests/sql/named-note-sections.sql",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Rezeptfilter und persönliche Lebensmittelsuche erhalten; manuelle Nährwerterfassung unverändert. Kein externer Export im Test.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "53.6",
           "requirement": "Abnahme: alle Notizunterordner, Entwurf ohne Text verlassen (kein leerer Datensatz), vorhandene Notiz öffnen, Rezept-Kontextmenü/Anzeige/Bibliothek/Suche prüfen. Keine echten Rezepte löschen oder exportieren.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/notes/notes.js",
+            "js/data/notes-data.js",
+            "js/ui/autosave.js",
+            "js/planner-texts/planner-texts.js",
+            "js/data/planner-text-data.js",
+            "js/recipes/recipes.js",
+            "database/named_note_sections.sql",
+            "database/named_note_title_required.sql"
+          ],
+          "tests": [
+            "tests/autosave-ui.test.cjs",
+            "tests/recipes-regression.test.cjs",
+            "tests/nutrition-ui.test.cjs",
+            "tests/sql/named-note-sections.sql",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Alle sechs bisherigen Textbereiche und allgemeine Notizen im Browser geöffnet; Entwurf ohne POST, leere Alt-Notiz, Rezeptmenü/-anzeige, Bibliothek und Suche geprüft.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "53.7",
           "requirement": "Unter Notizen → Wünsche sowie Notizen → Empfehlungen dynamische, selbst verwaltbare Oberkacheln (auf der Ebene der bisherigen Kacheln wie Ich/Family bzw. Filme / Serien/Sonstiges) anbieten.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/notes/notes.js",
+            "js/data/notes-data.js",
+            "js/ui/autosave.js",
+            "js/planner-texts/planner-texts.js",
+            "js/data/planner-text-data.js",
+            "js/recipes/recipes.js",
+            "database/named_note_sections.sql",
+            "database/named_note_title_required.sql"
+          ],
+          "tests": [
+            "tests/autosave-ui.test.cjs",
+            "tests/recipes-regression.test.cjs",
+            "tests/nutrition-ui.test.cjs",
+            "tests/sql/named-note-sections.sql",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Wünsche und Empfehlungen besitzen eigenständig verwaltbare Oberkacheln.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "53.8",
           "requirement": "Je Bereich eine neue Kachel mit frei wählbarem Namen erstellen können; vorhandene Kachel umbenennen/bearbeiten und löschen können. Aktionen zur Verwaltung über Bearbeitungsmodus oder Kontextmenü, nicht dauerhaft als zusätzliche Buttons auf jeder Kachel anzeigen.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/notes/notes.js",
+            "js/data/notes-data.js",
+            "js/ui/autosave.js",
+            "js/planner-texts/planner-texts.js",
+            "js/data/planner-text-data.js",
+            "js/recipes/recipes.js",
+            "database/named_note_sections.sql",
+            "database/named_note_title_required.sql"
+          ],
+          "tests": [
+            "tests/autosave-ui.test.cjs",
+            "tests/recipes-regression.test.cjs",
+            "tests/nutrition-ui.test.cjs",
+            "tests/sql/named-note-sections.sql",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Neue Kachel und Bearbeitungsmodus mit Umbenennen/Löschen; Verwaltungsaktionen erscheinen nur im Modus.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "53.9",
           "requirement": "Jede Kachel führt weiterhin zum eigenen freien Textfeld wie bisher, mit bestehender Autosave-Logik. Wünsche und Empfehlungen getrennt halten.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/notes/notes.js",
+            "js/data/notes-data.js",
+            "js/ui/autosave.js",
+            "js/planner-texts/planner-texts.js",
+            "js/data/planner-text-data.js",
+            "js/recipes/recipes.js",
+            "database/named_note_sections.sql",
+            "database/named_note_title_required.sql"
+          ],
+          "tests": [
+            "tests/autosave-ui.test.cjs",
+            "tests/recipes-regression.test.cjs",
+            "tests/nutrition-ui.test.cjs",
+            "tests/sql/named-note-sections.sql",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Jede Kachel öffnet ihr freies Textfeld mit Autosave; Bereiche werden getrennt geladen und gespeichert.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "53.10",
           "requirement": "Bestehende festen Kacheln und deren Inhalte verlustfrei in die verwaltbare Struktur übernehmen; stabile IDs statt Name als Datensatzschlüssel, sodass Umbenennen den Inhalt nicht verändert.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/notes/notes.js",
+            "js/data/notes-data.js",
+            "js/ui/autosave.js",
+            "js/planner-texts/planner-texts.js",
+            "js/data/planner-text-data.js",
+            "js/recipes/recipes.js",
+            "database/named_note_sections.sql",
+            "database/named_note_title_required.sql"
+          ],
+          "tests": [
+            "tests/autosave-ui.test.cjs",
+            "tests/recipes-regression.test.cjs",
+            "tests/nutrition-ui.test.cjs",
+            "tests/sql/named-note-sections.sql",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Vorhandener planner_texts-Speicher um Metadaten ergänzt. Bestehende IDs, Schlüssel und Inhalte erhalten; Inhaltsfingerabdruck vor/nach Migration identisch.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "53.11",
           "requirement": "Löschen ausdrücklich bestätigen und auf eventuell vorhandene Inhalte hinweisen; Abbrechen darf keine Daten ändern. Keine automatischen Löschungen. Leere/ungültige Namen verhindern; Dubletten im selben Bereich sinnvoll behandeln.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/notes/notes.js",
+            "js/data/notes-data.js",
+            "js/ui/autosave.js",
+            "js/planner-texts/planner-texts.js",
+            "js/data/planner-text-data.js",
+            "js/recipes/recipes.js",
+            "database/named_note_sections.sql",
+            "database/named_note_title_required.sql"
+          ],
+          "tests": [
+            "tests/autosave-ui.test.cjs",
+            "tests/recipes-regression.test.cjs",
+            "tests/nutrition-ui.test.cjs",
+            "tests/sql/named-note-sections.sql",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Frei wählbarer Name mit Pflicht-/Längenprüfung und Unique-Index je Benutzer/Bereich. Stabile ID statt Titel als Inhaltsreferenz; Wiederöffnen und Umbenennen getestet.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "53.12",
           "requirement": "Ergänzende Abnahme: in beiden Bereichen mit Testdaten Kachel erstellen, öffnen, Text speichern, umbenennen (Inhalt bleibt), löschen/Abbrechen prüfen; nach Reload weiterhin korrekt. Bestand vollständig erhalten.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/notes/notes.js",
+            "js/data/notes-data.js",
+            "js/ui/autosave.js",
+            "js/planner-texts/planner-texts.js",
+            "js/data/planner-text-data.js",
+            "js/recipes/recipes.js",
+            "database/named_note_sections.sql",
+            "database/named_note_title_required.sql"
+          ],
+          "tests": [
+            "tests/autosave-ui.test.cjs",
+            "tests/recipes-regression.test.cjs",
+            "tests/nutrition-ui.test.cjs",
+            "tests/sql/named-note-sections.sql",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Bestätigtes Löschen erklärt Textverlust; Abbrechen ändert nichts. Löschmarker verhindern erneutes Anlegen gelöschter Standardkacheln. Zwei-Benutzer-/Anonym-RLS per SQL-Rollback geprüft.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         }
       ]
     },
@@ -451,58 +1307,146 @@
         {
           "id": "55.1",
           "requirement": "Alle Standardordner mit passenden Piktogrammen im vorhandenen Stil, schwarze/dunkle Dropdowns, ausreichender Kontrast der Ablage-Metadaten auch bei Hover/Focus/Auswahl.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/documents/documents.js",
+            "css/ui-components.css"
+          ],
+          "tests": [
+            "tests/documents-ui.test.cjs",
+            "tests/documents-layout.test.cjs",
+            "tests/documents-data.test.cjs",
+            "tests/document-folder-rules.test.mjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Alle Standardordner mit passenden SVG-Piktogrammen; dunkle Auswahlfelder und lesbare Metadaten auch bei Fokus/Hover.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "55.2",
           "requirement": "Wiederholte Angaben vermeiden: z. B. „Altersvorsorge · 1 Dokumente · Altersvorsorge“ → einmal Kategorie und korrekt „1 Dokument“/„0 Dokumente“.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/documents/documents.js",
+            "css/ui-components.css"
+          ],
+          "tests": [
+            "tests/documents-ui.test.cjs",
+            "tests/documents-layout.test.cjs",
+            "tests/documents-data.test.cjs",
+            "tests/document-folder-rules.test.mjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Kategorie im Pfad nur einmal; Dokumentzählung mit korrektem Singular/Plural.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "55.3",
           "requirement": "Tiefe Ablagen mit kompaktem, verständlichem Pfad/übergeordnetem Ordner anzeigen; Zurück und Home unverändert.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/documents/documents.js",
+            "css/ui-components.css"
+          ],
+          "tests": [
+            "tests/documents-ui.test.cjs",
+            "tests/documents-layout.test.cjs",
+            "tests/documents-data.test.cjs",
+            "tests/document-folder-rules.test.mjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Ordnerpfad in Ablagen und Dokumenten; tiefe Zuweisung und Zurück/Home unverändert.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "55.4",
           "requirement": "Papierkorb: optional vorhandenes Löschdatum und ursprünglichen Ablageort (nur wenn Daten zuverlässig vorhanden) darstellen; keine scheinbaren Werte erfinden. Suche im Papierkorb passend beschriften, Wiederherstellen/Löschen klar unterscheiden.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/documents/documents.js",
+            "css/ui-components.css"
+          ],
+          "tests": [
+            "tests/documents-ui.test.cjs",
+            "tests/documents-layout.test.cjs",
+            "tests/documents-data.test.cjs",
+            "tests/document-folder-rules.test.mjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Papierkorbsuche passend beschriftet. Vorhandenes Löschdatum und zuordenbarer ursprünglicher Ort sichtbar, keine erfundenen Daten.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "55.5",
           "requirement": "Dokumentaufnahme: Fotografieren, Foto/Screenshot, PDF, mehrseitigen Scan beibehalten; Hinweis auf Dateigrößenlimit und Komprimierung sinnvoll platzieren, keinen alten pauschalen Speicher/Sicherheits-Hinweis wieder einführen. Doppelte zugängliche Bedienelemente für Datei-Buttons vermeiden.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/documents/documents.js",
+            "css/ui-components.css"
+          ],
+          "tests": [
+            "tests/documents-ui.test.cjs",
+            "tests/documents-layout.test.cjs",
+            "tests/documents-data.test.cjs",
+            "tests/document-folder-rules.test.mjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Kamera, Foto, PDF und Scan samt Limit-/Komprimierungshinweis erhalten. Versteckter Dateiinput besitzt keinen zweiten zugänglichen Fokuspunkt.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "55.6",
           "requirement": "Bestehende Regeln erhalten: Neue Dokumente nur Posteingang oder konkrete Ablage, neue Ablagen nur innerhalb von Ordnern; Unterordnerverwaltung nur bei Sonstiges; keine unnötigen Aktionsbuttons im Papierkorb.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/documents/documents.js",
+            "css/ui-components.css"
+          ],
+          "tests": [
+            "tests/documents-ui.test.cjs",
+            "tests/documents-layout.test.cjs",
+            "tests/documents-data.test.cjs",
+            "tests/document-folder-rules.test.mjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Bestehende Upload-/Ablage-/Sonstiges-Regeln unverändert; keine zusätzlichen Papierkorb-Werkzeuge.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "55.7",
           "requirement": "Vorlagenfelder/individuelle Felder weiterhin vollständig funktionsfähig. Keine RLS-/Storage-/Zugriffsänderung; keine KI-Erweiterung (#13).",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/documents/documents.js",
+            "css/ui-components.css"
+          ],
+          "tests": [
+            "tests/documents-ui.test.cjs",
+            "tests/documents-layout.test.cjs",
+            "tests/documents-data.test.cjs",
+            "tests/document-folder-rules.test.mjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Vorlagen und eigene Felder erhalten; Datumsausgaben lokalisiert. Keine Änderung an Storage, RLS, Dateipfaden oder KI-Verarbeitung.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "55.8",
           "requirement": "Abnahme: alle Standardordner, Sonstiges-Unterordner, Ablageanlage ohne Speichern, Papierkorb-Zurück zum Posteingang, Datei-Auswahl UI und mobile Ansicht prüfen. Nur autorisierte Testdaten für Upload/Papierkorb.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/documents/documents.js",
+            "css/ui-components.css"
+          ],
+          "tests": [
+            "tests/documents-ui.test.cjs",
+            "tests/documents-layout.test.cjs",
+            "tests/documents-data.test.cjs",
+            "tests/document-folder-rules.test.mjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Desktop-/WebKit-Ansichten sowie synthetische DOM-Abläufe für PDF/Kamera/Scan, Mehrfachzuordnung, tiefe Pfade, Abbrechen, Verschieben ohne Duplikate und Papierkorb geprüft.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         }
       ]
     },
@@ -514,86 +1458,242 @@
         {
           "id": "56.1",
           "requirement": "Aquaristik: schnelle Wassertest-Eingabe mit vorgegebenen Werten beibehalten; Auswahlzustand klar sichtbar/zugänglich, Beschriftungen und Dezimaldarstellung konsistent, einheitliche Touch-Flächen.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/features/fishing.js",
+            "js/watertest/watertest.js",
+            "js/ui/format.js",
+            "index.html",
+            "css/ui-components.css"
+          ],
+          "tests": [
+            "tests/new-feature-ui.test.cjs",
+            "tests/new-feature-models.test.mjs",
+            "tests/ui-foundations.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Vorgegebene Wasserwerte bleiben unverändert gespeichert; Dezimalkomma in der Anzeige, aria-pressed, klare Auswahlkontur und bisherige Statusfarben mit ausreichendem Textkontrast.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "56.2",
           "requirement": "MTG: im Review war nur eine Überschrift sichtbar; prüfen, ob bewusst leer/Platzhalter oder Ladefehler. Wenn noch nicht umgesetzt, neutralen Leerzustand statt leerem Screen anzeigen; keine neuen MTG-Funktionen erfinden.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/features/fishing.js",
+            "js/watertest/watertest.js",
+            "js/ui/format.js",
+            "index.html",
+            "css/ui-components.css"
+          ],
+          "tests": [
+            "tests/new-feature-ui.test.cjs",
+            "tests/new-feature-models.test.mjs",
+            "tests/ui-foundations.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "MTG war ein nicht angebundener Platzhalter. Neutraler Hinweis ergänzt, keine neuen Funktionen oder Abrufe erfunden.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "56.3",
           "requirement": "Angeln: vier Unterbereiche (PBs & Fischarten, Ausrüstung, Hochseeangeln, Forellensee) als konsistente Navigationskacheln statt gleichrangiger kleiner Primärbuttons.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/features/fishing.js",
+            "js/watertest/watertest.js",
+            "js/ui/format.js",
+            "index.html",
+            "css/ui-components.css"
+          ],
+          "tests": [
+            "tests/new-feature-ui.test.cjs",
+            "tests/new-feature-models.test.mjs",
+            "tests/ui-foundations.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Vier Angel-Unterbereiche als einheitliche SVG-Navigationskacheln.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "56.4",
           "requirement": "PBs: sinnvoller Leerzustand mit Aktion Fischart hinzufügen; bestehende optionale PBs/Bilder erhalten.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/features/fishing.js",
+            "js/watertest/watertest.js",
+            "js/ui/format.js",
+            "index.html",
+            "css/ui-components.css"
+          ],
+          "tests": [
+            "tests/new-feature-ui.test.cjs",
+            "tests/new-feature-models.test.mjs",
+            "tests/ui-foundations.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "PB-Leerzustand mit Aktion Fischart hinzufügen; optionale Werte und vorhandene Bildlogik erhalten.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "56.5",
           "requirement": "Ausrüstung: Ruten/Rollen/Kombinationen und freie Ausrüstung klar gruppieren; Frei/Zugeordnet gut erkennbar (nicht allein durch Farbe). Bearbeiten/Löschen konsistent ausrichten; bei gesperrtem Löschen Grund verständlich machen. Bestehende Zuordnungslogik und Schutzzustände erhalten (#14).",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/features/fishing.js",
+            "js/watertest/watertest.js",
+            "js/ui/format.js",
+            "index.html",
+            "css/ui-components.css"
+          ],
+          "tests": [
+            "tests/new-feature-ui.test.cjs",
+            "tests/new-feature-models.test.mjs",
+            "tests/ui-foundations.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Frei/Zugeordnet als Text, Zuordnungsname und verständlicher Löschschutz. Bearbeiten/Löschen erst in offenen Objekten; Backend-Schutz unverändert.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "56.6",
           "requirement": "Hochsee/Forellensee: freie Notizfelder ohne erzwungene Checklisten; Speichern primär, Abbrechen sekundär.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/features/fishing.js",
+            "js/watertest/watertest.js",
+            "js/ui/format.js",
+            "index.html",
+            "css/ui-components.css"
+          ],
+          "tests": [
+            "tests/new-feature-ui.test.cjs",
+            "tests/new-feature-models.test.mjs",
+            "tests/ui-foundations.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Hochsee-/Forellensee-Notizen bleiben freie Textfelder mit primärem Speichern und neutralem Abbrechen.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "56.7",
           "requirement": "Abnahme: alle Hobby-Untermenüs und Formulare öffnen, keine Testwerte speichern; bestehende Kombinationen nicht auflösen. Fitness-Visualisierung in separatem Issue.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/features/fishing.js",
+            "js/watertest/watertest.js",
+            "js/ui/format.js",
+            "index.html",
+            "css/ui-components.css"
+          ],
+          "tests": [
+            "tests/new-feature-ui.test.cjs",
+            "tests/new-feature-models.test.mjs",
+            "tests/ui-foundations.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Hobby-Untermenüs und Formulare in Browser-/DOM-Tests geöffnet; keine produktiven Werte gespeichert oder Kombinationen aufgelöst.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "56.8",
           "requirement": "„Meine Ausrüstung“ nicht mehr als eine lange Ansicht mit allen Daten zu Ruten, Rollen und Kombinationen darstellen. Stattdessen eigene Navigationspunkte/Kacheln „Ruten“, „Rollen“ und „Kombinationen“ anbieten. Freie und zugeordnete Ausrüstung in den jeweiligen Listen eindeutig kennzeichnen bzw. gruppieren, ohne redundante zusätzliche lange Listen.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/features/fishing.js",
+            "js/watertest/watertest.js",
+            "js/ui/format.js",
+            "index.html",
+            "css/ui-components.css"
+          ],
+          "tests": [
+            "tests/new-feature-ui.test.cjs",
+            "tests/new-feature-models.test.mjs",
+            "tests/ui-foundations.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Eigene Ausrüstungs-Navigation für Ruten, Rollen und Kombinationen; redundante freie Sammellisten entfernt.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "56.9",
           "requirement": "In jeder Liste zunächst nur kompakte, standardmäßig eingeklappte Einträge mit Bezeichnung/Überschrift und Chevron anzeigen. Optional knapper Frei/Zugeordnet-Status, wenn dies die Orientierung verbessert.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/features/fishing.js",
+            "js/watertest/watertest.js",
+            "js/ui/format.js",
+            "index.html",
+            "css/ui-components.css"
+          ],
+          "tests": [
+            "tests/new-feature-ui.test.cjs",
+            "tests/new-feature-models.test.mjs",
+            "tests/ui-foundations.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Einträge standardmäßig geschlossen, mit Bezeichnung, Chevron und knappem Status.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "56.10",
           "requirement": "Erst beim Aufklappen Details (Länge, Wurfgewicht, Rolle/Spule, Schnur, Kommentare, Zuordnung etc. je nach Typ) sowie zugehörige Aktionen Bearbeiten, Löschen bzw. Kombination auflösen anzeigen. Kein vollständiger Datensatz und keine Bearbeiten-/Löschen-Buttons in geschlossenen Einträgen.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/features/fishing.js",
+            "js/watertest/watertest.js",
+            "js/ui/format.js",
+            "index.html",
+            "css/ui-components.css"
+          ],
+          "tests": [
+            "tests/new-feature-ui.test.cjs",
+            "tests/new-feature-models.test.mjs",
+            "tests/ui-foundations.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Details und Aktionen ausschließlich im geöffneten Eintrag; typgerechte Angaben zu Rute, Rolle, Schnur und Kombination erhalten.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "56.11",
           "requirement": "Je Unteransicht passende Aktion zum Hinzufügen (Rute, Rolle oder Kombination) anbieten; vorhandene Sperrregeln für zugeordnete Ausrüstung und bestehende Kombinationen erhalten. Zurück/Home und vorhandenes Designsystem einhalten.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/features/fishing.js",
+            "js/watertest/watertest.js",
+            "js/ui/format.js",
+            "index.html",
+            "css/ui-components.css"
+          ],
+          "tests": [
+            "tests/new-feature-ui.test.cjs",
+            "tests/new-feature-models.test.mjs",
+            "tests/ui-foundations.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Passende Hinzufügen-Aktion je Liste; Kombination nur bei freier Rute und Rolle. Zugeordnete Gegenstände bleiben gegen Löschen gesperrt.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "56.12",
           "requirement": "Ergänzende Abnahme: alle drei Unteransichten, standardmäßig eingeklappte Einträge, Öffnen/Schließen, richtige Detailfelder und Aktionen, Status sowie Schutz vor Löschen zugeordneter Gegenstände prüfen. Keine Migration mit Datenverlust, keine Änderung bestehender Ausrüstungszuordnung.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/features/fishing.js",
+            "js/watertest/watertest.js",
+            "js/ui/format.js",
+            "index.html",
+            "css/ui-components.css"
+          ],
+          "tests": [
+            "tests/new-feature-ui.test.cjs",
+            "tests/new-feature-models.test.mjs",
+            "tests/ui-foundations.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Alle drei Listen, Öffnen/Schließen, Felder, Aktionen und Löschschutz in synthetischen Browser-/DOM-Tests geprüft. Keine Ausrüstungs-/Zuordnungsmigration.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         }
       ]
     },
@@ -605,44 +1705,122 @@
         {
           "id": "57.1",
           "requirement": "Packlisten: numerischen Gesamtfortschritt (erledigt/gesamt) durch dezenten Fortschrittsbalken ergänzen; bei jeder Kategorie zusätzlich eigene Fortschrittsanzeige (Anzahl erledigt/gesamt), sinnvoller Zustand bei leerer Kategorie; konsistente Aufklapp-Pfeile.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/features/fitness.js",
+            "js/packlists/packlist-run.js",
+            "js/packlists/packlist-editor.js",
+            "js/ui/components.js",
+            "css/ui-components.css"
+          ],
+          "tests": [
+            "tests/ui-foundations.test.cjs",
+            "tests/new-feature-models.test.mjs",
+            "tests/new-feature-ui.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Packlisten zeigen Gesamt- und Kategorie-Fortschritt mit Zahlen und Balken; leere Kategorie zeigt 0/0 mit neutralem Hinweis.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "57.2",
           "requirement": "Fitness: Wochen- und Monatsfortschritt visuell in kompakten, getrennten Reihen für Training, Eiweißziel und Trinken darstellen (Piktogramm, erreicht/geplant, dezenter Balken oder Segmente).",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/features/fitness.js",
+            "js/packlists/packlist-run.js",
+            "js/packlists/packlist-editor.js",
+            "js/ui/components.js",
+            "css/ui-components.css"
+          ],
+          "tests": [
+            "tests/ui-foundations.test.cjs",
+            "tests/new-feature-models.test.mjs",
+            "tests/new-feature-ui.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Einheitliche zugängliche Chevron-Umschalter; gespeicherte Aufklappzustände bleiben erhalten.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "57.3",
           "requirement": "Keine neuen Ziele, Kalorienvorgaben, Streaks, Bestrafung oder komplexe Motivationslogik. Drei bzw. zwei tägliche Häkchen und bestehende Trainingstage/Push-Regeln unverändert (#28).",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/features/fitness.js",
+            "js/packlists/packlist-run.js",
+            "js/packlists/packlist-editor.js",
+            "js/ui/components.js",
+            "css/ui-components.css"
+          ],
+          "tests": [
+            "tests/ui-foundations.test.cjs",
+            "tests/new-feature-models.test.mjs",
+            "tests/new-feature-ui.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Fitness zeigt Training, Eiweiß und Trinken je Woche/Monat als getrennte Piktogrammzeilen und Balken.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "57.4",
           "requirement": "Nenner anhand der bestehenden fachlichen Zählregeln (geplante Trainingstage bzw. relevante Tage für Ziele); Monatslogik bei Teilmonaten und fehlenden Einträgen prüfen, nicht stillschweigend neu definieren. Null-Nenner korrekt behandeln und keine Fortschrittswerte erfinden.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/features/fitness.js",
+            "js/packlists/packlist-run.js",
+            "js/packlists/packlist-editor.js",
+            "js/ui/components.js",
+            "css/ui-components.css"
+          ],
+          "tests": [
+            "tests/ui-foundations.test.cjs",
+            "tests/new-feature-models.test.mjs",
+            "tests/new-feature-ui.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Vorhandene Nenner unverändert: geplante Trainingstage, sieben Wochentage für Eiweiß/Trinken bzw. eingerichtete Monatstage. Keine neuen Ziele.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "57.5",
           "requirement": "Farben nicht allein als Information nutzen; Zahlen bleiben lesbar. Keine automatische Änderung von Häkchen oder Historie durch die Anzeige.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/features/fitness.js",
+            "js/packlists/packlist-run.js",
+            "js/packlists/packlist-editor.js",
+            "js/ui/components.js",
+            "css/ui-components.css"
+          ],
+          "tests": [
+            "tests/ui-foundations.test.cjs",
+            "tests/new-feature-models.test.mjs",
+            "tests/new-feature-ui.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Zahlen und Bezeichnungen zusätzlich zur Farbe. Darstellungsfunktionen ändern keine Historie; Null-Nenner ohne irreführenden Balken.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "57.6",
           "requirement": "Abnahme: leer, teilweise erledigt, voll erledigt; Packlisten fortsetzen/neu starten nur mit Testdaten. Fitness an Trainings-/Nichttrainingstagen und KW-/Monatswechsel prüfen.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/features/fitness.js",
+            "js/packlists/packlist-run.js",
+            "js/packlists/packlist-editor.js",
+            "js/ui/components.js",
+            "css/ui-components.css"
+          ],
+          "tests": [
+            "tests/ui-foundations.test.cjs",
+            "tests/new-feature-models.test.mjs",
+            "tests/new-feature-ui.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "0/0, teilweise und voll in Komponententests und Packlisten-Browserreise; Fitness-Trainings-/freie Tage, Planhistorie und Jahres-/Monatsgrenzen durch Modelle/Regressionen geprüft.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         }
       ]
     },
@@ -654,51 +1832,170 @@
         {
           "id": "58.1",
           "requirement": "Für die drei aktuell vorhandenen Spiele konsistentes Erstellen-Formular, Spielübersicht und Aktionshierarchie (keine Änderung an jeweils unterschiedlichen fachlichen Eingaben).",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/games/list-ui.js",
+            "js/games/admin-ui.js",
+            "js/games/buzzer-admin.js",
+            "js/games/celebrity-admin.js",
+            "js/games/host-portal.js",
+            "js/games/host-ui-entry.js",
+            "imposter-host.html",
+            "css/ui-components.css"
+          ],
+          "tests": [
+            "tests/imposter-admin.test.cjs",
+            "tests/imposter-host-ui.test.cjs",
+            "tests/celebrity-admin.test.cjs",
+            "tests/buzzer-public.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Gemeinsame Listen-/Archivkomponente und einheitliche Formulargestaltung für alle drei Spiele; unterschiedliche Konfigurationsfelder bleiben erhalten.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "58.2",
           "requirement": "Laufende Spiele oben eindeutig als aktiv kennzeichnen; laufende/abgeschlossene Zustände durch Text und nicht nur Farbe unterscheidbar.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/games/list-ui.js",
+            "js/games/admin-ui.js",
+            "js/games/buzzer-admin.js",
+            "js/games/celebrity-admin.js",
+            "js/games/host-portal.js",
+            "js/games/host-ui-entry.js",
+            "imposter-host.html",
+            "css/ui-components.css"
+          ],
+          "tests": [
+            "tests/imposter-admin.test.cjs",
+            "tests/imposter-host-ui.test.cjs",
+            "tests/celebrity-admin.test.cjs",
+            "tests/buzzer-public.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Aktive Spiele zuerst mit sichtbarem Aktiv-Text, danach Einrichtungen. Status nicht allein durch Farbe.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "58.3",
           "requirement": "Beendete Spiele in aufklappbarem Archiv mit lesbarer Beschriftung; Statistik und Zugriff auf bestehende abgeschlossene Spiele soweit vorgesehen behalten. Keine Altdaten löschen.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/games/list-ui.js",
+            "js/games/admin-ui.js",
+            "js/games/buzzer-admin.js",
+            "js/games/celebrity-admin.js",
+            "js/games/host-portal.js",
+            "js/games/host-ui-entry.js",
+            "imposter-host.html",
+            "css/ui-components.css"
+          ],
+          "tests": [
+            "tests/imposter-admin.test.cjs",
+            "tests/imposter-host-ui.test.cjs",
+            "tests/celebrity-admin.test.cjs",
+            "tests/buzzer-public.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Beendete Spiele im standardmäßig geschlossenen Archiv mit Anzahl; bestehende Statistik und Detailaufrufe erhalten.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "58.4",
           "requirement": "Imposter-Host-Link separat und verständlich von Spieler-Link/Spielverwaltung unterscheiden; keine Änderung der Host-Berechtigungslogik.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/games/list-ui.js",
+            "js/games/admin-ui.js",
+            "js/games/buzzer-admin.js",
+            "js/games/celebrity-admin.js",
+            "js/games/host-portal.js",
+            "js/games/host-ui-entry.js",
+            "imposter-host.html",
+            "css/ui-components.css"
+          ],
+          "tests": [
+            "tests/imposter-admin.test.cjs",
+            "tests/imposter-host-ui.test.cjs",
+            "tests/celebrity-admin.test.cjs",
+            "tests/buzzer-public.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Host-Verwaltung und Spieler-Link eindeutig bezeichnet; separater Host-Einstieg nutzt gleiche Admin-Darstellung, unveränderte Berechtigungsprüfung.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "58.5",
           "requirement": "Promi-Raten-Statistik und Buzzer-Konfiguration erhalten; vorhandene finale Spieleroberflächen als gestalterische Referenz nutzen.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/games/list-ui.js",
+            "js/games/admin-ui.js",
+            "js/games/buzzer-admin.js",
+            "js/games/celebrity-admin.js",
+            "js/games/host-portal.js",
+            "js/games/host-ui-entry.js",
+            "imposter-host.html",
+            "css/ui-components.css"
+          ],
+          "tests": [
+            "tests/imposter-admin.test.cjs",
+            "tests/imposter-host-ui.test.cjs",
+            "tests/celebrity-admin.test.cjs",
+            "tests/buzzer-public.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Promi-Statistik und Buzzer-Konfiguration erhalten; gemeinsame Styles auf Verwaltung beschränkt, Spieleroberflächen fachlich unverändert.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "58.6",
           "requirement": "Keine Änderung an Realtime, Rollenzuweisung, Wiedereinstieg, Buzzer-Punkten oder Konfetti/Emoji-Regeln; #34, #37, #41, #44, #45 auf Überschneidungen prüfen. Kein Spotify-Feature oder weiteres Spiel in diesem Issue (#42 separat).",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/games/list-ui.js",
+            "js/games/admin-ui.js",
+            "js/games/buzzer-admin.js",
+            "js/games/celebrity-admin.js",
+            "js/games/host-portal.js",
+            "js/games/host-ui-entry.js",
+            "imposter-host.html",
+            "css/ui-components.css"
+          ],
+          "tests": [
+            "tests/imposter-admin.test.cjs",
+            "tests/imposter-host-ui.test.cjs",
+            "tests/celebrity-admin.test.cjs",
+            "tests/buzzer-public.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Realtime, Rollen, Wiedereinstieg, Wertung und Effekte unverändert. #34/#37/#41/#44/#45 bleiben separate Funktions-/Geräteabnahmen; kein Spotify-Feature.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         },
         {
           "id": "58.7",
           "requirement": "Abnahme: Host-Menüs für leer/laufend/beendet sowie Archiv, Statistik und Links in autorisierten Testspielen prüfen. Live-Mehrspielertest separat gemäß #37; keine produktive Runde beenden oder zurücksetzen.",
-          "status": "offen",
-          "files": [],
-          "tests": []
+          "status": "Prüfung offen",
+          "files": [
+            "js/games/list-ui.js",
+            "js/games/admin-ui.js",
+            "js/games/buzzer-admin.js",
+            "js/games/celebrity-admin.js",
+            "js/games/host-portal.js",
+            "js/games/host-ui-entry.js",
+            "imposter-host.html",
+            "css/ui-components.css"
+          ],
+          "tests": [
+            "tests/imposter-admin.test.cjs",
+            "tests/imposter-host-ui.test.cjs",
+            "tests/celebrity-admin.test.cjs",
+            "tests/buzzer-public.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Leere, aktive und beendete Listen aller drei Spiele, Archiv, Links, Statistiken und Host-Einstieg mit synthetischen Browserdaten sowie Admin-Regressionen geprüft.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         }
       ]
     }

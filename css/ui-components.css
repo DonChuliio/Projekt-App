@@ -100,3 +100,6 @@
 
 #app .packlist-open {width:100%;text-align:left;}
 #app .ui-nav-grid > div > .ui-nav-tile {width:100%;}
+#app .watertest-value.selected.status-green {background:#1b4e37;color:var(--ui-text);border-color:var(--ui-success);}
+#app .watertest-value.selected.status-orange {background:#5c3c0d;color:var(--ui-text);border-color:#e2af62;}
+#app .watertest-value.selected.status-red {background:#5b2225;color:var(--ui-text);border-color:var(--ui-danger);}

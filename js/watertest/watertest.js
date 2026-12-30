@@ -597,7 +597,7 @@ async function saveWatertest() {
         getISOWeekYear(today);
 
 
-    saving=true;const owner=getSession()?.user?.id;waterFeedback("Speichert …");
+    saving=true;const owner=getSession()?.user?.id,controls=Array.from(document.getElementById("watertest-form").querySelectorAll("input,button"),n=>[n,n.disabled]);controls.forEach(([n])=>n.disabled=true);waterFeedback("Speichert …");
     try {
         await saveWaterTest(year, week, { ...currentValues });
         if(owner!==getSession()?.user?.id)return;
@@ -605,7 +605,7 @@ async function saveWatertest() {
         console.warn("Wassertest konnte nicht gespeichert werden.");
         if(owner===getSession()?.user?.id)waterFeedback("Speichern fehlgeschlagen. Deine Eingaben bleiben erhalten. Bitte erneut versuchen.");
         return;
-    } finally {saving=false;}
+    } finally {saving=false;controls.forEach(([n,disabled])=>n.disabled=disabled);}
 
 
     /*
