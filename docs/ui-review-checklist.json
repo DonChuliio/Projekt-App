@@ -341,6 +341,186 @@
           ],
           "change": "UI-Konventionen in docs/ui-guidelines.md und AGENTS.md dokumentiert, einschließlich zusätzlicher Navigationsebene und geschlossener Objektlisten.",
           "result": "Implementiert; abschließender Lauf steht aus"
+        },
+        {
+          "id": "50.9",
+          "requirement": "Zentrale versionierte UI-Richtlinie im Repository anlegen, bevorzugt `docs/ui-design-guidelines.md` (bestehende gleichwertige Dokumentation ggf. erweitern statt duplizieren). Dort Entscheidungskriterien, Beispiele, Komponentenübersicht, Design-Tokens und Anwendungsmethoden dokumentieren. Mit Umsetzung synchron halten.",
+          "status": "Prüfung offen",
+          "files": [
+            "css/ui-tokens.css",
+            "css/ui-components.css",
+            "js/ui/components.js",
+            "js/ui/enhance.js",
+            "js/ui/format.js",
+            "docs/ui-guidelines.md",
+            "AGENTS.md"
+          ],
+          "tests": [
+            "tests/ui-foundations.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Versionierte Richtlinie v1.122 mit Entscheidungskriterien, Komponentenübersicht und mindestens einem konkreten Beispiel pro zentralem Muster erweitert; bestehende gleichwertige docs/ui-guidelines.md weiterverwendet.",
+          "result": "Implementiert; abschließender Lauf steht aus"
+        },
+        {
+          "id": "50.10",
+          "requirement": "In der bestehenden Repository-`AGENTS.md` (bzw. an der Stelle der verbindlichen Projektanweisungen; falls noch nicht vorhanden, geeignete Projektanweisung ergänzen) einen klaren Verweis setzen: Vor jeder neuen oder veränderten UI die zentrale Richtlinie lesen und beachten; Abweichungen bewusst begründen. Bestehende Projektanweisungen erhalten.",
+          "status": "Prüfung offen",
+          "files": [
+            "css/ui-tokens.css",
+            "css/ui-components.css",
+            "js/ui/components.js",
+            "js/ui/enhance.js",
+            "js/ui/format.js",
+            "docs/ui-guidelines.md",
+            "AGENTS.md"
+          ],
+          "tests": [
+            "tests/ui-foundations.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "AGENTS.md verlangt vor jeder UI-Änderung das vollständige Lesen der zentralen Richtlinie, begründete Abweichungen und dokumentierte Abnahme; bestehende Projektregeln erhalten.",
+          "result": "Implementiert; abschließender Lauf steht aus"
+        },
+        {
+          "id": "50.11",
+          "requirement": "Wiederverwendbare generische UI-Bausteine bereitstellen und dokumentieren: Navigationskachel, Zurück/Home-Header, kompakter Listeneintrag, aufklappbare Objektkarte (Accordion mit Chevron, Titel, ggf. Kurzstatus, Detailbereich und Aktionen), Kontextmenü, Text-/Zahlen-/Datum-/Uhrzeit-/Mehrzeilen-/Dropdown-/Checkbox-Felder einschließlich Labels und Validierung, primäre/sekundäre/destruktive Buttons, Icon-Button, Lade-/Leer-/Fehlerzustand und Speicherfeedback, Fortschrittsanzeige, Dialog/Bestätigung. Bestehende Implementierung und Framework/CSS berücksichtigen; unnötige neue Abhängigkeiten vermeiden.",
+          "status": "Prüfung offen",
+          "files": [
+            "css/ui-tokens.css",
+            "css/ui-components.css",
+            "js/ui/components.js",
+            "js/ui/enhance.js",
+            "js/ui/format.js",
+            "docs/ui-guidelines.md",
+            "AGENTS.md"
+          ],
+          "tests": [
+            "tests/ui-foundations.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Generische Header, kompakte Zeilen, native Objektkarten mit echter Schaltfläche, Kontextmenü, alle geforderten Feldtypen, Dialoge sowie vorhandene Zustands-/Fortschrittsbausteine bereitgestellt und als Browser-Komponentenvertrag geprüft.",
+          "result": "Implementiert; abschließender Lauf steht aus"
+        },
+        {
+          "id": "50.12",
+          "requirement": "Progressive Disclosure als Standard: Übersichten zeigen nur die für Orientierung und unmittelbare Nutzung nötigen Angaben (Titel, optional relevanter Status oder nächste Fälligkeit). Listen mit vielen Objektinformationen standardmäßig kompakt/eingeklappt; erst nach Aufklappen Details, Kommentare und objektspezifische Aktionen Bearbeiten/Löschen usw. zeigen. Keine permanent sichtbaren Verwaltungsbuttons auf jedem geschlossenen Eintrag. Neue Einträge und globale Hauptaktionen weiterhin gut sichtbar; sicherheitsrelevante Statusinformationen nicht verstecken.",
+          "status": "Prüfung offen",
+          "files": [
+            "css/ui-tokens.css",
+            "css/ui-components.css",
+            "js/ui/components.js",
+            "js/ui/enhance.js",
+            "js/ui/format.js",
+            "docs/ui-guidelines.md",
+            "AGENTS.md"
+          ],
+          "tests": [
+            "tests/ui-foundations.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Progressive Disclosure als Standard dokumentiert und bei Notizen, Ausrüstung, Spielarchiv sowie Kachel-Verwaltungsmodus angewandt; zentrale Hinzufügen-Aktionen und Sicherheitsstatus bleiben sichtbar.",
+          "result": "Implementiert; abschließender Lauf steht aus"
+        },
+        {
+          "id": "50.13",
+          "requirement": "Informationsarchitektur: Bei mehreren klar unterscheidbaren Objektarten oder überladenen Screens bevorzugt eigene Unterkacheln bzw. eine zusätzliche logisch benannte Navigationsebene prüfen (Beispiel Angeln → Meine Ausrüstung → Ruten / Rollen / Kombinationen → aufklappbare Einträge, siehe #56). Keine zusätzliche Ebene um ihrer selbst willen; häufige einfache Abläufe wie To-do-Abhaken, Fitness-Häkchen oder Wassertest ohne überflüssige Klicks belassen. Keine globale Suche hinzufügen.",
+          "status": "Prüfung offen",
+          "files": [
+            "css/ui-tokens.css",
+            "css/ui-components.css",
+            "js/ui/components.js",
+            "js/ui/enhance.js",
+            "js/ui/format.js",
+            "docs/ui-guidelines.md",
+            "AGENTS.md"
+          ],
+          "tests": [
+            "tests/ui-foundations.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Entscheidungsregeln für zusätzliche Unterebenen dokumentiert und bei Ruten/Rollen/Kombinationen angewandt. To-dos, Fitness-Haken und Wasserwerte bleiben direkt bedienbar.",
+          "result": "Implementiert; abschließender Lauf steht aus"
+        },
+        {
+          "id": "50.14",
+          "requirement": "Zugängliche Accordion-Semantik: echte Schaltfläche für den Header, `aria-expanded`, sinnvolle Fokus-/Tastaturbedienung, eindeutige Labels; Zustand klar erkennbar, auch bei Touch. Abbruch/Löschen und irreversible Aktionen gemäß bestehender Sicherheitslogik bestätigen.",
+          "status": "Prüfung offen",
+          "files": [
+            "css/ui-tokens.css",
+            "css/ui-components.css",
+            "js/ui/components.js",
+            "js/ui/enhance.js",
+            "js/ui/format.js",
+            "docs/ui-guidelines.md",
+            "AGENTS.md"
+          ],
+          "tests": [
+            "tests/ui-foundations.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Objektkarten besitzen eine tatsächliche Header-Schaltfläche mit aria-expanded/aria-controls. Enter und Leertaste, Chevron und Touch synchronisieren den Zustand; vorhandene fachliche Löschbestätigungen erhalten.",
+          "result": "Implementiert; abschließender Lauf steht aus"
+        },
+        {
+          "id": "50.15",
+          "requirement": "Unterkachel-Verwaltungen bei individuellen Kategorien (z. B. Wünsche/Empfehlungen, siehe #53) nach demselben Prinzip: Übersicht kompakt, Verwaltung per Bearbeitungsmodus/Kontextmenü, vorhandene Inhalte schützen.",
+          "status": "Prüfung offen",
+          "files": [
+            "css/ui-tokens.css",
+            "css/ui-components.css",
+            "js/ui/components.js",
+            "js/ui/enhance.js",
+            "js/ui/format.js",
+            "docs/ui-guidelines.md",
+            "AGENTS.md"
+          ],
+          "tests": [
+            "tests/ui-foundations.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Wünsche/Empfehlungen folgen demselben kompakten Muster mit Bearbeitungsmodus, stabilen IDs, expliziter Inhaltswarnung und verlustfreier Migration.",
+          "result": "Implementiert; abschließender Lauf steht aus"
+        },
+        {
+          "id": "50.16",
+          "requirement": "Für neue Features gilt eine UI-Abnahmecheckliste in der Richtlinie: passende Navigationsebene, nur relevante Informationen sichtbar, generische Komponenten wiederverwendet, konsistente Aktionen/Feedback, mobile sowie Desktop-Darstellung, zugängliche Interaktion, keine unnötigen Klicks und keine Regression. Head Developer prüft die Liste vor Abschluss jedes UI-Issues.",
+          "status": "Prüfung offen",
+          "files": [
+            "css/ui-tokens.css",
+            "css/ui-components.css",
+            "js/ui/components.js",
+            "js/ui/enhance.js",
+            "js/ui/format.js",
+            "docs/ui-guidelines.md",
+            "AGENTS.md"
+          ],
+          "tests": [
+            "tests/ui-foundations.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Verbindliche neun Punkte umfassende Abnahmecheckliste für kommende UI-Issues in der Richtlinie ergänzt; vor Abschluss von #49–#59 anhand der Einzelbelege geprüft.",
+          "result": "Implementiert; abschließender Lauf steht aus"
+        },
+        {
+          "id": "50.17",
+          "requirement": "Abnahme: Richtlinie, AGENTS-Verweis und tatsächlich wiederverwendbare Komponenten existieren im Repo; mindestens ein konkretes Beispiel pro zentralem Muster dokumentieren und bei den Folge-Issues anwenden. Keine neue Geschäftslogik allein aus dieser Richtlinie ableiten.",
+          "status": "Prüfung offen",
+          "files": [
+            "css/ui-tokens.css",
+            "css/ui-components.css",
+            "js/ui/components.js",
+            "js/ui/enhance.js",
+            "js/ui/format.js",
+            "docs/ui-guidelines.md",
+            "AGENTS.md"
+          ],
+          "tests": [
+            "tests/ui-foundations.test.cjs",
+            "tests/browser/ui-review.cjs"
+          ],
+          "change": "Richtlinie, AGENTS-Verweis, Beispiele und wiederverwendbare Komponenten vorhanden. Muster in Folge-Modulen angewandt; zentraler Browservertrag prüft zusätzlich Header, Zeile, Accordion, Menü, Felder und Dialog.",
+          "result": "Implementiert; abschließender Lauf steht aus"
         }
       ]
     },

@@ -34,8 +34,8 @@
 #app .ui-disclosure {border:1px solid var(--ui-border);border-radius:var(--ui-card-radius);background:var(--ui-surface);margin-block:var(--ui-space-3);}
 #app .ui-disclosure > summary {display:flex;align-items:center;gap:var(--ui-space-2);list-style:none;padding:var(--ui-space-3);min-height:var(--ui-hit);cursor:pointer;color:var(--ui-text);}
 #app .ui-disclosure > summary::-webkit-details-marker {display:none;}
-#app .ui-disclosure > summary > .ui-chevron {margin-left:auto;transition:transform .15s;}
-#app .ui-disclosure[open] > summary > .ui-chevron {transform:rotate(90deg);}
+#app .ui-disclosure > summary .ui-chevron {margin-left:auto;transition:transform .15s;}
+#app .ui-disclosure[open] > summary .ui-chevron {transform:rotate(90deg);}
 #app .ui-disclosure-body {padding:0 var(--ui-space-3) var(--ui-space-3);}
 #app .ui-disclosure:not([open]) > .ui-disclosure-body {display:none;}
 #app .ui-progress {margin-block:var(--ui-space-3);}
@@ -57,10 +57,10 @@
 #app button:has(>.ui-icon):not(.ui-nav-tile){display:inline-flex;align-items:center;justify-content:center;gap:8px;}
 #app button[data-ui-direction="previous"]>.ui-icon{transform:rotate(180deg);}
 #app button.ui-toggle[aria-expanded="true"]>.ui-icon{transform:rotate(90deg);}
-#app details>summary:not(:has(>.ui-chevron)){list-style:none;display:flex;align-items:center;gap:12px;}
-#app details>summary:not(:has(>.ui-chevron))::-webkit-details-marker{display:none;}
-#app details>summary:not(:has(>.ui-chevron))::after{content:"";display:block;flex:none;width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin-left:auto;margin-right:6px;}
-#app details[open]>summary:not(:has(>.ui-chevron))::after{transform:rotate(45deg);}
+#app details>summary:not(.documents-context-trigger):not(:has(.ui-chevron)){list-style:none;display:flex;align-items:center;gap:12px;}
+#app details>summary:not(.documents-context-trigger):not(:has(.ui-chevron))::-webkit-details-marker{display:none;}
+#app details>summary:not(.documents-context-trigger):not(:has(.ui-chevron))::after{content:"";display:block;flex:none;width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin-left:auto;margin-right:6px;}
+#app details[open]>summary:not(.documents-context-trigger):not(:has(.ui-chevron))::after{transform:rotate(45deg);}
 
 #app .dashboard-title{flex-wrap:wrap;gap:12px;}
 #app .quick-morning-button{display:inline-flex;align-items:center;gap:8px;min-height:44px;background:var(--ui-surface);color:var(--ui-text);border:1px solid var(--ui-border);padding:8px 10px;}
@@ -103,3 +103,18 @@
 #app .watertest-value.selected.status-green {background:#1b4e37;color:var(--ui-text);border-color:var(--ui-success);}
 #app .watertest-value.selected.status-orange {background:#5c3c0d;color:var(--ui-text);border-color:#e2af62;}
 #app .watertest-value.selected.status-red {background:#5b2225;color:var(--ui-text);border-color:var(--ui-danger);}
+
+#app button.ui-disclosure-trigger {display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:transparent;color:var(--ui-text);border:0;padding:0;}
+#app .ui-disclosure-trigger .ui-chevron {margin-left:auto;}
+#app .ui-disclosure > summary {padding-block:6px;}
+#app .ui-check-field {display:flex;align-items:center;gap:12px;}
+#app .ui-check-field > span {margin:0;}
+#app button.ui-compact-row {display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px;}
+#app .ui-row-text {flex:1;min-width:0;}
+#app .ui-row-text :where(strong,small) {display:block;}
+#app .ui-context-menu {position:relative;}
+#app .ui-context-menu > summary::after {display:none!important;}
+#app .ui-context-actions {position:absolute;right:0;z-index:20;display:grid;gap:8px;min-width:min(280px,calc(100vw - 48px));padding:12px;background:var(--ui-surface);border:1px solid var(--ui-border);border-radius:var(--ui-card-radius);}
+#app .ui-confirm-dialog {width:min(580px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;background:var(--ui-bg);color:var(--ui-text);border:1px solid var(--ui-border);border-radius:var(--ui-card-radius);padding:20px;}
+#app .ui-confirm-dialog::backdrop {background:#000b;}
+#app .ui-context-menu:not([open]) > .ui-context-actions {display:none;}
